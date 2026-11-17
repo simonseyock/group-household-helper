@@ -58,8 +58,30 @@ Stop the stack with `docker compose down`. Add `-v` to also delete the database 
 ```bash
 cd client
 npm install
-npm run web      # Expo dev server in the browser
+npm run web        # Expo dev server in the browser
+npm run typecheck  # TypeScript check
 ```
+
+The dev server runs on its own port and does not forward `/api`, so it can't reach the API yet (that needs CORS on the server, tracked in #19). To try the UI against the API, use the `web` container: `docker compose up -d --build web`.
+
+#### Client structure
+
+- `src/orders/`: the orders feature (screen, plus the `OrdersRepository` interface it uses for data access)
+- `src/data/RepositoriesContext.tsx`: provides the repositories to all features. Each platform or test supplies its own implementations (ADR 0004).
+- `src/api/`: the API client. `generated/` is generated code, so don't edit it by hand.
+
+#### Regenerating the API client
+
+The client is generated from `client/openapi.json`, a committed snapshot of the server's OpenAPI spec. After changing the API:
+
+```bash
+docker compose up -d --build   # the server with the API change must be running
+cd client
+npm run api:fetch              # download the spec into openapi.json (OPENAPI_URL overrides the default http://localhost:8080/api/v3/api-docs)
+npm run api:generate           # regenerate src/api/generated/
+```
+
+Commit `openapi.json` and `src/api/generated/` together with the server change.
 
 ### Test
 
