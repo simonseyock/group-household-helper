@@ -1,6 +1,6 @@
 # Mission Statement
 
-This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share.
+This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share. It is meant for **bigger households of 10 or more people**, where many members shop, order and pay into the pot independently of each other.
 
 ## What it does
 
