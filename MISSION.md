@@ -34,7 +34,8 @@ The flow:
 5. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
 6. **Review (any time):** tapping the button lists all question marks. Each line can be dealt with easily:
    - **dismissed:** not for the pot, for example a private purchase on the same receipt
-   - **assigned to an item,** with suggestions
+   - **assigned to an order,** with suggestions, which closes the order
+   - **marked as a group expense without an order,** so it is charged to the pot without closing anything
 
 A line the app is unsure about is never charged to the pot on a guess, because it may be a private expense.
 
