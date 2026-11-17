@@ -1,24 +1,27 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
-import { ServicesProvider, type Services } from './src/services/ServicesContext';
-import { apiOrdersService } from './src/orders/apiOrdersService';
+import { useColorScheme } from 'react-native';
+import { PaperProvider } from 'react-native-paper';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 import { OrdersScreen } from './src/orders/OrdersScreen';
+import { apiOrdersService } from './src/orders/apiOrdersService';
+import { ServicesProvider, type Services } from './src/services/ServicesContext';
+import { themeFor } from './src/theme';
 
 const services: Services = {
   orders: apiOrdersService,
 };
 
 export default function App() {
+  const theme = themeFor(useColorScheme());
   return (
-    <ServicesProvider value={services}>
-      <View style={styles.container}>
-        <OrdersScreen />
-        <StatusBar style="auto" />
-      </View>
-    </ServicesProvider>
+    <SafeAreaProvider>
+      <PaperProvider theme={theme}>
+        <ServicesProvider value={services}>
+          <OrdersScreen />
+          <StatusBar style={theme.dark ? 'light' : 'dark'} />
+        </ServicesProvider>
+      </PaperProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-});

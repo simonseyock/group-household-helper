@@ -1,7 +1,7 @@
 # AGENTS.md
 
 - Project mission: [MISSION.md](MISSION.md). Read it first.
-- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. New or edited ADRs are always **"Proposed — pending user review"**. Only the user accepts them.
+- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. Agents may set an ADR's status to **Accepted** themselves, typically once the decision has been agreed in discussion with the user. An ADR only takes effect when it reaches `main`, and only the user merges it there (see below).
 
 ## Task tracking
 
@@ -14,18 +14,37 @@ The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-hous
 - **Blocked:** if an issue needs a decision only the user can make, comment with a one-line reason and leave it open (add the `blocked` label if it exists). Don't guess.
 - **Ideas:** every line in a user message that starts with `idea:` goes into the ideas issue ([#3](https://github.com/simonseyock/group-household-helper/issues/3)). Add each one as a `- [ ]` item under `## Ideas` in the issue body (`gh issue edit 3 --body-file …`), in the user's own words. Don't elaborate or reinterpret it, and don't treat it as a task to build.
 
+## Work in your own worktree
+
+The main checkout belongs to the user. Never switch branches, commit, stash or edit files there. Each agent task runs in its own git worktree, a sibling folder of the main checkout:
+
+```bash
+git fetch origin
+git worktree add ../group-household-helper-worktrees/<branch> -b <branch> origin/main
+```
+
+- Do all edits, builds, tests and commits inside that worktree.
+- **Isolate Docker.** `docker-compose.yml` has a fixed project name and port, so running it unchanged from a worktree would take over the user's containers and database. Always pass your own project name and a free port:
+
+  ```bash
+  WEB_PORT=<free port, e.g. 18080> docker compose -p ghh-<branch> up -d --build
+  ```
+
+  Tear it down with `docker compose -p ghh-<branch> down -v` when you're done.
+- After the branch is pushed and the PR is open, remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
+
 ## Commits and pull requests
 
 Commit each finished, verified slice without pausing to ask. Never push straight to `main`:
 
-1. Branch off `main` (`issue-<N>-short-name`).
+1. In your worktree, branch off `origin/main` (`issue-<N>-short-name`).
 2. Commit and push to that branch.
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
 
 In both the PR description and your reply, give test instructions: the branch name, the exact build/run/test commands, and manual steps with the expected result wherever a command can't prove the change.
 
-Ask the user to accept any architecture decision (ADR) before committing it.
+ADRs follow the same branch → PR flow, and agents may commit them, including with status Accepted, without asking first. **Never merge a PR that adds or changes an ADR, and never push ADR changes to `main` directly.** The user's merge is what makes the decision final.
 
 ## Work in tracer bullets
 

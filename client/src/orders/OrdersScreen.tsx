@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { Appbar, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
+
 import { useServices } from '../services/ServicesContext';
+import { useAppTheme } from '../theme';
 import type { Order } from './OrdersService';
 
 export function OrdersScreen() {
   const { orders } = useServices();
+  const { colors, spacing } = useAppTheme();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');
   const [amount, setAmount] = useState('1');
@@ -43,63 +47,78 @@ export function OrdersScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title} accessibilityRole="header">
-        Open orders
-      </Text>
+    <View style={[styles.fill, { backgroundColor: colors.background }]}>
+      <Appbar.Header elevated>
+        <Appbar.Content title="Group Household Helper" />
+      </Appbar.Header>
 
-      <View style={styles.form}>
-        <TextInput
-          style={[styles.input, styles.itemInput]}
-          placeholder="Item, e.g. Penne"
-          placeholderTextColor="#888"
-          accessibilityLabel="Item"
-          value={item}
-          onChangeText={setItem}
-          onSubmitEditing={submit}
-        />
-        <TextInput
-          style={[styles.input, styles.amountInput]}
-          accessibilityLabel="Amount"
-          keyboardType="number-pad"
-          value={amount}
-          onChangeText={setAmount}
-          onSubmitEditing={submit}
-        />
-        <Button title="Add order" onPress={submit} disabled={!canSubmit} />
-      </View>
-
-      {error && (
-        <Text style={styles.error} accessibilityRole="alert">
-          {error}
+      <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
+        <Text variant="titleLarge" accessibilityRole="header">
+          Open orders
         </Text>
-      )}
 
-      <FlatList
-        data={openOrders}
-        keyExtractor={(order) => order.id}
-        ListEmptyComponent={<Text style={styles.empty}>Nothing to buy right now.</Text>}
-        renderItem={({ item: order }) => (
-          <View style={styles.row} accessibilityLabel={`${order.item}, ${order.amount}`}>
-            <Text style={styles.rowItem}>{order.item}</Text>
-            <Text style={styles.rowAmount}>× {order.amount}</Text>
-          </View>
-        )}
-      />
+        <View style={[styles.form, { gap: spacing.sm }]}>
+          <TextInput
+            mode="outlined"
+            label="Item"
+            placeholder="e.g. Penne"
+            accessibilityLabel="Item"
+            style={styles.itemInput}
+            value={item}
+            onChangeText={setItem}
+            onSubmitEditing={submit}
+          />
+          <TextInput
+            mode="outlined"
+            label="Amount"
+            accessibilityLabel="Amount"
+            keyboardType="number-pad"
+            style={styles.amountInput}
+            value={amount}
+            onChangeText={setAmount}
+            onSubmitEditing={submit}
+          />
+          <Button mode="contained" icon="plus" onPress={submit} disabled={!canSubmit} loading={saving}>
+            Add order
+          </Button>
+        </View>
+
+        <HelperText type="error" visible={error !== null} accessibilityRole="alert">
+          {error}
+        </HelperText>
+
+        <FlatList
+          data={openOrders}
+          keyExtractor={(order) => order.id}
+          ItemSeparatorComponent={Divider}
+          ListEmptyComponent={
+            <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
+              Nothing to buy right now.
+            </Text>
+          }
+          renderItem={({ item: order }) => (
+            <List.Item
+              title={order.item}
+              accessibilityLabel={`${order.item}, ${order.amount}`}
+              left={(props) => <List.Icon {...props} icon="cart-outline" />}
+              right={() => (
+                <Text variant="titleMedium" style={[styles.amount, { color: colors.onSurfaceVariant }]}>
+                  × {order.amount}
+                </Text>
+              )}
+            />
+          )}
+        />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 12, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  title: { fontSize: 24, fontWeight: '600' },
-  form: { flexDirection: 'row', gap: 8, alignItems: 'center' },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 8, fontSize: 16 },
+  fill: { flex: 1 },
+  content: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  form: { flexDirection: 'row', alignItems: 'center' },
   itemInput: { flex: 1 },
-  amountInput: { width: 64, textAlign: 'center' },
-  error: { color: '#b00020' },
-  empty: { color: '#666', paddingVertical: 8 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#eee' },
-  rowItem: { fontSize: 16 },
-  rowAmount: { fontSize: 16, color: '#444' },
+  amountInput: { width: 96 },
+  amount: { alignSelf: 'center' },
 });

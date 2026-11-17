@@ -83,6 +83,17 @@ npm run api:generate           # regenerate src/api/generated/
 
 Commit `openapi.json` and `src/api/generated/` together with the server change.
 
+#### Theme
+
+The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/0005-ui-theme.md).
+
+- Theme code lives in `client/src/theme/`. Screens read colors and spacing with `useAppTheme()` instead of hard-coding them.
+- The light and dark color schemes in `client/src/theme/colors.ts` are generated from three seed colors. Don't edit that file by hand. To change the palette, edit `SEEDS` in `client/scripts/generate-theme-colors.ts` and run:
+
+  ```bash
+  npm run theme:colors
+  ```
+
 ### Test
 
 There are no tests yet. The test setup is tracked in #9.
