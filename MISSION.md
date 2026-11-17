@@ -6,13 +6,20 @@ This project builds an app for a **shared household** (flatmates or a family liv
 
 ### One shared pot
 
-The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household, and they pay in or get back the difference. At any time anyone can see:
+The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
+
+Each household chooses how the pot works:
+
+- **Bank account:** a shared account holds the money. Members pay into it, and buyers are reimbursed from it.
+- **Virtual ledger:** there is no shared money. At the end of a cycle the app calculates the transfers between members that even out the bill.
+
+At any time anyone can see:
 
 - the balance of the pot
 - what each member has paid in and spent for the household
 - what the money was spent on
 
-The pot is the only balance. Working out who owes whom (Splitwise-style debts between members) is not part of the model.
+During a cycle, nobody owes anything to another member. Spending only counts as spent for the household. Transfers between members exist only at settlement, in the virtual ledger mode.
 
 ### Scannable receipts
 
@@ -64,6 +71,6 @@ Expenses and orders are linked, not two separate tools. When someone scans the r
 
 ## Non-goals
 
-- Debts between members (who owes whom)
+- Running debts between members (Splitwise-style). Transfers between members happen only at settlement.
 - An accurate inventory of what is currently in storage (no tracking of consumption or stock levels)
 - Native iOS app (for now)
