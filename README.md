@@ -62,6 +62,16 @@ npm run web      # Expo dev server in the browser
 npm run typecheck
 ```
 
+The Expo dev server runs on its own origin (http://localhost:8081 by default), so it can't use the relative `/api` path that the `web` container proxies. To develop against the running stack, start the stack with that origin allowed and point the client at the API:
+
+```bash
+ALLOWED_ORIGINS=http://localhost:8081 docker compose up -d   # or set it in .env
+cd client
+EXPO_PUBLIC_API_BASE_URL=http://localhost:8080/api npm run web
+```
+
+`ALLOWED_ORIGINS` takes a comma-separated list and is empty by default. Production needs no CORS, because nginx serves the web UI and the API from the same origin.
+
 #### Theme
 
 The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/0005-ui-theme.md).
