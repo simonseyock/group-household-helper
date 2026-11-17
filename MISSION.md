@@ -6,10 +6,10 @@ This project builds an app for a **shared household** (flatmates or a family liv
 
 ### One shared pot
 
-The household has a single common fund. Members pay money into the pot and shared purchases are paid out of it. At any time anyone can see:
+The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household, and they pay in or get back the difference. At any time anyone can see:
 
-- how much is left in the pot
-- what each member has paid in
+- the balance of the pot
+- what each member has paid in and spent for the household
 - what the money was spent on
 
 The pot is the only balance. Working out who owes whom (Splitwise-style debts between members) is not part of the model.
@@ -30,6 +30,8 @@ The flow:
    - **assigned to an item,** with suggestions
 
 A line the app is unsure about is never charged to the pot on a guess, because it may be a private expense.
+
+One or two weeks before a cycle is balanced, the app notifies members who still have many unresolved lines, so they can sort them out in time.
 
 ### Ticking off in the shop
 
@@ -64,5 +66,4 @@ Expenses and orders are linked, not two separate tools. When someone scans the r
 
 - Debts between members (who owes whom)
 - An accurate inventory of what is currently in storage (no tracking of consumption or stock levels)
-- Bank account connections or importing bank statements
 - Native iOS app (for now)
