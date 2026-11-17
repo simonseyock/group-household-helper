@@ -60,6 +60,7 @@ cd client
 npm install
 npm run web        # Expo dev server in the browser
 npm run typecheck  # TypeScript check
+npm test           # Jest tests
 ```
 
 The Expo dev server runs on its own origin (http://localhost:8081 by default), so it can't use the relative `/api` path that the `web` container proxies. To develop against the running stack, start the stack with that origin allowed and point the client at the API:
@@ -106,11 +107,14 @@ The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/
 
 ```bash
 cd server && ./gradlew test   # server tests
+cd client && npm test         # client tests (Jest + React Native Testing Library)
 ```
 
 The server's integration tests start a throwaway PostgreSQL with [Testcontainers](https://testcontainers.com/), so Docker must be running. Nothing else is needed: the container is started and removed automatically.
 
-Client tests (#27) and the end-to-end test (#28) are still to come.
+Client tests sit next to the code they test (`*.test.tsx`). Screens get a fake repository through `RepositoriesProvider` instead of calling the API.
+
+The end-to-end test (#28) is still to come.
 
 ## Project docs
 
