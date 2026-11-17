@@ -36,6 +36,21 @@ Only `web` is published on the host, on port `8080` by default (`WEB_PORT`). It 
 - Web UI: http://localhost:8080/
 - Health check: http://localhost:8080/api/actuator/health. This should return `"status":"UP"` with `db` UP.
 
+### API
+
+The API is served under `/api`. Its OpenAPI spec is at http://localhost:8080/api/v3/api-docs.
+
+```bash
+# create an order
+curl -X POST http://localhost:8080/api/orders \
+  -H 'Content-Type: application/json' -d '{"item":"Penne","amount":2}'
+
+# list open orders (status: open | fulfilled; omit for all)
+curl 'http://localhost:8080/api/orders?status=open'
+```
+
+Database schema changes are Flyway migrations in `server/src/main/resources/db/migration/`. They are applied automatically when the server starts.
+
 Stop the stack with `docker compose down`. Add `-v` to also delete the database volume.
 
 ### Develop the client
