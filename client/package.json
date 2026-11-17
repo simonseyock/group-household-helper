@@ -17,8 +17,13 @@
   "devDependencies": {
     "@hey-api/openapi-ts": "0.99.0",
     "@material/material-color-utilities": "^0.4.0",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/jest": "30.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "~19.3.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.15",
+    "test-renderer": "^1.3.1",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
@@ -29,7 +34,11 @@
     "theme:colors": "tsx scripts/generate-theme-colors.ts",
     "api:fetch": "node scripts/fetch-openapi.mjs",
     "api:generate": "openapi-ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo"
+  }
 }
