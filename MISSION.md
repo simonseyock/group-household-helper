@@ -1,6 +1,6 @@
 # Mission Statement
 
-This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share. It is meant for **bigger households of 10 or more people**, where many members shop, order and pay into the pot independently of each other.
+This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share. It is meant for **bigger households of 10 or more people**, where many members shop, order and pay into the pot independently of each other. It targets the **European market**, where shopping on foot or by bike is more common than by car.
 
 ## What it does
 
@@ -16,7 +16,23 @@ The pot is the only balance. Working out who owes whom (Splitwise-style debts be
 
 ### Scannable receipts
 
-After a shopping trip a member scans the receipt. The app reads the individual line items and their prices and books the purchase against the pot. Members can review and correct what was recognised before saving it.
+After a shopping trip a member scans the receipt. The app reads the individual line items and their prices and books them against the pot. It links each line to what was ticked off in the shop, so nothing is asked twice.
+
+The flow:
+
+1. **Take a picture** of the receipt.
+2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment.
+3. **Result:** the app shows the picture of the receipt. All marks appear at once: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
+4. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
+5. **Review (any time):** tapping the button lists all question marks. Each line can be dealt with easily:
+   - **dismissed:** not for the pot, for example a private purchase on the same receipt
+   - **assigned to an item,** with suggestions
+
+A line the app is unsure about is never charged to the pot on a guess, because it may be a private expense.
+
+### Ticking off in the shop
+
+Whoever is in the shop ticks off what they bought from the open orders. Ticking off is a single tap and asks nothing else. The supermarket is busy, and the shopper has a basket or bags in hand.
 
 ### Household storage
 
@@ -30,6 +46,11 @@ The household keeps a list of basic goods it always wants at home, such as food 
 ### Pot and orders are one flow
 
 Expenses and orders are linked, not two separate tools. When someone scans the receipt after shopping, that one action charges the pot **and** counts the recognised items towards open orders, fulfilling them when enough has been bought.
+
+## Principles
+
+- **Ticking off is as easy and seamless as possible, and every decision the app asks for must be valuable.** The app never asks for something it already knows, and it never makes a question block the user.
+  - Rationale: after getting home with full bags, you still have to carry everything in, and you've already made a lot of decisions in the shop. You want to get on with your day as fast as possible.
 
 ## Platforms
 
