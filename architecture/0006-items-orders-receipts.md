@@ -20,7 +20,8 @@ Forces, from [MISSION.md](../MISSION.md):
 ### Desired items
 
 - The household keeps a list of **desired items**: things it wants regularly. Anyone can edit the list for now.
-- A desired item has a name and optional details, and can be broad or specific. "Penne" means any penne. "Barilla Penne 500g from Lidl" is specific. Buying "Barilla Penne 500g" fulfils "Penne".
+- A desired item has a name, optional details and an optional **count** (for example 2). The count prefills the amount when someone orders the item, and can be changed in the order.
+- A desired item can be broad or specific. "Penne" means any penne. "Barilla Penne 500g from Lidl" is specific. Buying "Barilla Penne 500g" fulfils "Penne".
 
 ### Orders
 
@@ -50,7 +51,7 @@ Forces, from [MISSION.md](../MISSION.md):
 ### Sketch
 
 ```
-DesiredItem   name · details?
+DesiredItem   name · details? · count? (prefills the order amount)
 Order         DesiredItem or free text · amount · status (open / fulfilled / closed by hand)
 Receipt       photo · buyer · taken at · status (captured / analysed) · list area · lines
 ReceiptLine   text · price · quantity · position on the photo
@@ -60,6 +61,7 @@ ReceiptLine   text · price · quantity · position on the photo
 
 ## Rationale
 
+- **Count on the desired item:** the usual amount is known in advance, so ordering stays a single tap in the common case.
 - **Desired items plus free text:** recurring needs come from a shared list, so ten people don't type ten spellings of "Penne". One-time needs still don't require editing the list first.
 - **Broad items, matched by people:** "any penne" is what the household means. A rule-based matcher can't reliably tell that `BARILLA PENNE RIG. 500G` fulfils "Penne" but a private pack of fusilli doesn't. Because a person confirms, a rough suggestion method is good enough, and it can be swapped later.
 - **No ticking off in the shop:** the shop is busy and the shopper's hands are full. A tick would only sync at home anyway (offline, [0003](0003-offline-first-sync.md)), so it wouldn't stop a second shopper from buying the same thing. The buyer scans the receipt to get their money back, so the receipt already carries the information.
