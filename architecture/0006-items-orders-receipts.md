@@ -20,7 +20,7 @@ Forces, from [MISSION.md](../MISSION.md):
 ### Desired items
 
 - The household keeps a list of **desired items**: things it wants regularly. Anyone can edit the list for now.
-- A desired item has a name, optional details and an optional **count** (for example 2). The count prefills the amount when someone orders the item, and can be changed in the order.
+- A desired item has a name, optional details and an optional **count** (for example 2). The count prefills the amount when someone orders the item, and can be changed in the order. Counts and amounts are plain numbers of the item ("2" means two of whatever the item is). There are no units for now.
 - A desired item can be broad or specific. "Penne" means any penne. "Barilla Penne 500g from Lidl" is specific. Buying "Barilla Penne 500g" fulfils "Penne".
 
 ### Orders
@@ -76,4 +76,5 @@ ReceiptLine   text · price · quantity · position on the photo
 - **Unresolved lines matter at balancing.** Members with many unresolved lines are notified one or two weeks before a cycle is balanced (MISSION.md). What happens to lines still unresolved at balancing is open, and belongs to the pot ADR.
 - **Regular unordered purchases cost a tap each time** (for example weekly bananas), unless someone adds them to the desired items list.
 - **The current `orders` table changes:** it has free-text `item` only, and no link to desired items or receipt lines. Migrating it is part of implementing this ADR.
+- **Units may come later** (for example kg or litres). Counts and amounts are plain numbers now, so adding a unit later means a new optional field, with "no unit" meaning "pieces of the item" as today.
 - **Open for later ADRs:** members (identity, joining and leaving, shares), the pot and balancing cycles, and how all of this is stored and synced (event log or state tables).
