@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRepositories } from '../data/RepositoriesContext';
-import type { Order } from './OrdersRepository';
+import { useServices } from '../services/ServicesContext';
+import type { Order } from './OrdersService';
 
 export function OrdersScreen() {
-  const { orders } = useRepositories();
+  const { orders } = useServices();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');
   const [amount, setAmount] = useState('1');
