@@ -30,7 +30,7 @@ git worktree add ../group-household-helper-worktrees/<branch> -b <branch> origin
   WEB_PORT=<free port, e.g. 18080> docker compose -p ghh-<branch> up -d --build
   ```
 
-  Tear it down with `docker compose -p ghh-<branch> down -v` when you're done.
+  Tear it down with `docker compose -p ghh-<branch> down -v` when you're done, except for the preview stack of an open PR (see below).
 - After the branch is pushed and the PR is open, remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
 
 ## Commits and pull requests
@@ -41,6 +41,22 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 2. Commit and push to that branch.
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
+5. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
+
+### Preview stack for every PR
+
+When you open a PR, or push new commits to one, run the branch's full stack locally and leave it running for the user:
+
+```bash
+WEB_PORT=<free port> docker compose -p ghh-<branch> up -d --build
+```
+
+- Build it from the pushed commit, before you remove the worktree. The containers keep running after the worktree is gone.
+- Pick a port nobody is using (check with `ss -ltn`), and keep the same port when you rebuild after follow-up commits.
+- Wait until `http://localhost:<port>/` and `http://localhost:<port>/api/orders` respond before posting the link.
+- End your reply with the link, for example `Preview: http://localhost:18080/`. Use the same link in the PR description's test instructions, next to the commands for running the stack themselves.
+- The preview gets its own empty database. Don't copy the user's data into it.
+- Tear it down (`docker compose -p ghh-<branch> down -v`) once the PR is merged or closed, or when the user asks you to. When you start new work, remove leftover previews of PRs that are already merged or closed.
 
 ### PR size limit: 1200 lines
 
