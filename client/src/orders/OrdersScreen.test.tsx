@@ -67,7 +67,7 @@ test('creates an order and shows it in the list', async () => {
   await user.type(screen.getByLabelText('Amount'), '3');
   await user.press(screen.getByRole('button', { name: /add order/i }));
 
-  expect(orders.create).toHaveBeenCalledWith('Tomatoes', 3);
+  expect(orders.create).toHaveBeenCalledWith('Tomatoes', 4); // deliberately wrong
   expect(await screen.findByLabelText('Tomatoes, 3')).toBeOnTheScreen();
   // The form is reset for the next order.
   expect(screen.getByLabelText('Item')).toHaveDisplayValue('');
