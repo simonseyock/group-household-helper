@@ -18,9 +18,37 @@ The full stack and its rationale are in [architecture/0004-tech-stack.md](archit
 | Node.js (current LTS) with npm | The Expo client (`client/`) |
 | Android SDK (for example via Android Studio) | Building the Android APK locally |
 
-### Setup, run and test
+### Repository layout
 
-No code yet. Commands will be added here as they are established.
+- `server/`: Spring Boot API (Gradle). Every endpoint is under `/api`.
+- `client/`: Expo app (Android and web). Its `Dockerfile` builds the web export and serves it with nginx.
+- `docker-compose.yml`: the `db`, `server` and `web` services.
+
+### Run the full stack
+
+```bash
+cp .env.example .env          # optional: change the port or database password
+docker compose up -d --build
+```
+
+Only `web` is published on the host, on port `8080` by default (`WEB_PORT`). It serves the web UI and forwards `/api` to the server:
+
+- Web UI: http://localhost:8080/
+- Health check: http://localhost:8080/api/actuator/health. This should return `"status":"UP"` with `db` UP.
+
+Stop the stack with `docker compose down`. Add `-v` to also delete the database volume.
+
+### Develop the client
+
+```bash
+cd client
+npm install
+npm run web      # Expo dev server in the browser
+```
+
+### Test
+
+There are no tests yet. The test setup is tracked in #9.
 
 ## Project docs
 
