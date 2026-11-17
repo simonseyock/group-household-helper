@@ -74,7 +74,7 @@ Invite   created by: Member · expires at
 ## Rationale
 
 - **Device binding instead of passwords:** nothing to remember or type for everyday use, which keeps to the seamless principle. Scanning a code is one action.
-- **Trusting physical presence:** a household is a group of people who know each other and share a space. PINs or passwords for every member would add friction to protect against a rare risk. Tampering is handled after the fact instead (invalidation), which the event history makes possible.
+- **Trusting physical presence:** a household is a group of people who know each other and share a space. PINs or passwords for every member would add friction to protect against a rare risk. Tampering is handled after the fact instead, by invalidating the account's actions.
 - **Recording who invited whom:** cheap, and it helps trace an unwanted account back to its origin.
 - **Admins with passwords for the rare, powerful actions:** these actions can remove people or rewrite history, so they get one extra check. Admins are trusted members, not a separate class of users.
 - **Leaving at the end of the cycle:** settlement already happens per cycle, so a leaver needs no special calculation. Settling right away is a future goal.
