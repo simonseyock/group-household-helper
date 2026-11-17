@@ -114,7 +114,19 @@ The server's integration tests start a throwaway PostgreSQL with [Testcontainers
 
 Client tests sit next to the code they test (`*.test.tsx`). Screens get a fake repository through `RepositoriesProvider` instead of calling the API.
 
-The end-to-end test (#28) is still to come.
+#### End-to-end test
+
+```bash
+cd e2e
+npm ci
+npm test   # downloads Chromium on first run, then builds and starts the stack and runs the browser test
+```
+
+This builds and starts the real Compose stack (`db`, `server`, `web`) under its own project name (`ghh-e2e-<pid>`), on a free port and with a fresh database. It doesn't touch a stack you already have running. Playwright then drives the web UI through nginx in Chromium: it creates an order, reloads, and checks the order through `/api/orders`. Afterwards the stack's containers, volume and built images are removed, whether the test passed or not.
+
+To run the test against a stack that is already up instead, set its address: `E2E_BASE_URL=http://localhost:8080 npm test`. That stack is left running.
+
+If Chromium fails to start on Linux because of missing system libraries, install them once with `sudo npx playwright install-deps chromium`.
 
 ## Project docs
 

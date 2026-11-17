@@ -1,0 +1,15 @@
+{
+  "name": "group-household-helper-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "playwright install chromium",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.3"
+  }
+}
