@@ -1,4 +1,4 @@
-package io.github.simonseyock.groupbudgeting;
+package io.github.simonseyock.grouphouseholdhelper;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

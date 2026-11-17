@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Group Budgeting",
-    "slug": "group-budgeting",
+    "name": "Group Household Helper",
+    "slug": "group-household-helper",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,7 +16,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "io.github.simonseyock.grouphouseholdhelper"
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -1,11 +1,13 @@
+name: group-household-helper
+
 services:
   db:
     image: postgres:18
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-budgeting}
-      POSTGRES_USER: ${DB_USER:-budgeting}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-budgeting}
+      POSTGRES_DB: ${DB_NAME:-household}
+      POSTGRES_USER: ${DB_USER:-household}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-household}
     volumes:
       - db-data:/var/lib/postgresql
     healthcheck:
@@ -19,9 +21,9 @@ services:
     restart: unless-stopped
     environment:
       DB_HOST: db
-      DB_NAME: ${DB_NAME:-budgeting}
-      DB_USER: ${DB_USER:-budgeting}
-      DB_PASSWORD: ${DB_PASSWORD:-budgeting}
+      DB_NAME: ${DB_NAME:-household}
+      DB_USER: ${DB_USER:-household}
+      DB_PASSWORD: ${DB_PASSWORD:-household}
     depends_on:
       db:
         condition: service_healthy

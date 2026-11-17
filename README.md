@@ -1,4 +1,4 @@
-# group-budgeting
+# group-household-helper
 
 A self-hosted app for a shared household. It manages a common money pot, reads line items from scanned receipts, and keeps a list of orders for household supplies ("buy 2 packages of penne"), which are fulfilled automatically once receipts show the items were bought. The data stays on the household's own server. See [MISSION.md](MISSION.md).
 
