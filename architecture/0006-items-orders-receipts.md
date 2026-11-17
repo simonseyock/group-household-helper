@@ -10,7 +10,7 @@ Issue #15 designs the domain model before more features build on the first order
 
 Forces, from [MISSION.md](../MISSION.md):
 
-- **Big households** (10 or more people) where many members order and shop independently.
+- **Households of 5 to 25 people,** where many members order and shop independently.
 - **Seamless recording:** after shopping, people want to get on with their day. Every decision the app asks for must be valuable, and the app never asks for something it already knows.
 - **Buyers pay with their own money,** and accounts are balanced per cycle. A receipt can mix household and private purchases.
 - **Offline:** the Android app works offline ([0003](0003-offline-first-sync.md)). Shopping often happens on foot or by bike.
