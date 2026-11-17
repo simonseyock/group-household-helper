@@ -23,7 +23,7 @@ During a cycle, nobody owes anything to another member. Spending only counts as 
 
 ### Scannable receipts
 
-After a shopping trip a member scans the receipt. The app reads the individual line items and their prices and books them against the pot. It links each line to what was ticked off in the shop, so nothing is asked twice.
+After a shopping trip a member scans the receipt, at home or already on the way home, so scanning works without a connection. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
 
 The flow:
 
@@ -40,18 +40,14 @@ A line the app is unsure about is never charged to the pot on a guess, because i
 
 One or two weeks before a cycle is balanced, the app notifies members who still have many unresolved lines, so they can sort them out in time.
 
-### Ticking off in the shop
-
-Whoever is in the shop ticks off what they bought from the open orders. Ticking off is a single tap and asks nothing else. The supermarket is busy, and the shopper has a basket or bags in hand.
-
 ### Household storage
 
 The household keeps a list of basic goods it always wants at home, such as food and hygiene products, each with a target amount as a guide (for example "2 packages of penne"). The app does **not** track how much of anything is currently in storage. Nobody records what gets used up. The real cupboard is the source of truth, and the app only handles what needs to be bought:
 
 1. **Notice:** a member sees in the real cupboard that something is running low.
 2. **Order:** they create an order in the app, for example "we have too little penne, buy 2 packages".
-3. **Buy:** whoever is at the supermarket opens the app, sees the open orders and buys what's needed.
-4. **Fulfil:** once purchases show that at least the ordered amount has been bought (2 packages of penne, possibly across several trips or members), the app marks the order as fulfilled and the item counts as sufficient again.
+3. **Buy:** whoever is at the supermarket opens the app, sees the open orders and buys what's needed. The app asks nothing in the shop: the supermarket is busy, and the shopper has a basket or bags in hand.
+4. **Fulfil:** the buyer scans the receipt. Once purchases show that at least the ordered amount has been bought (2 packages of penne, possibly across several trips or members), the app marks the order as fulfilled and the item counts as sufficient again.
 
 ### Pot and orders are one flow
 
@@ -59,13 +55,13 @@ Expenses and orders are linked, not two separate tools. When someone scans the r
 
 ## Principles
 
-- **Ticking off is as easy and seamless as possible, and every decision the app asks for must be valuable.** The app never asks for something it already knows, and it never makes a question block the user.
+- **Recording a purchase is as easy and seamless as possible, and every decision the app asks for must be valuable.** The app never asks for something it already knows, and it never makes a question block the user.
   - Rationale: after getting home with full bags, you still have to carry everything in, and you've already made a lot of decisions in the shop. You want to get on with your day as fast as possible.
 
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network.
-- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list and tick off purchases from that copy, and the changes sync once they are back home.
+- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list from that copy. Receipts scanned on the way home sync once the phone reaches the server.
 - **Web UI:** served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
