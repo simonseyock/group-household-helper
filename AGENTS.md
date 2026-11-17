@@ -12,6 +12,7 @@ The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-budg
 - **Discovering work:** if you find a gap, bug or follow-up while working, open a new issue for it straight away.
 - **Finishing:** close an issue only once its testable target passes. Leave a one-line closing comment saying what proved it (a test name, a command or a manual check).
 - **Blocked:** if an issue needs a decision only the user can make, comment with a one-line reason and leave it open (add the `blocked` label if it exists). Don't guess.
+- **Ideas:** every line in a user message that starts with `idea:` goes into the ideas issue ([#3](https://github.com/simonseyock/group-budgeting/issues/3)). Add each one as a `- [ ]` item under `## Ideas` in the issue body (`gh issue edit 3 --body-file …`), in the user's own words. Don't elaborate or reinterpret it, and don't treat it as a task to build.
 
 ## Commits and pull requests
 
