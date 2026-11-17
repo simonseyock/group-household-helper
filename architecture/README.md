@@ -16,8 +16,8 @@ This folder records the architectural decisions behind this project and why they
 
 ## Index
 
-| ADR | Title | Status |
-|-----|-------|--------|
-| [0001](0001-local-server.md) | Start with a household-owned local server | Proposed — pending user review |
-| [0002](0002-client-platforms.md) | Android app plus server-hosted web UI | Proposed — pending user review |
-| [0003](0003-offline-first-sync.md) | Offline-first Android app that syncs at home | Proposed — pending user review |
+| ADR | Title | Status                         |
+|-----|-------|--------------------------------|
+| [0001](0001-local-server.md) | Start with a household-owned local server | Accepted                       |
+| [0002](0002-client-platforms.md) | Android app plus server-hosted web UI | Accepted |
+| [0003](0003-offline-first-sync.md) | Offline-first Android app that syncs at home | Accepted |
