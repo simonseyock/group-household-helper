@@ -23,7 +23,7 @@ During a cycle, nobody owes anything to another member. Spending only counts as 
 
 ### Scannable receipts
 
-After a shopping trip a member scans the receipt, at home or already on the way home, so scanning works without a connection. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
+After a shopping trip a member scans the receipt. Taking the photo always works without a connection. Analysing it right away on the way home, without a connection, is nice to have. Otherwise the photo is analysed once the phone reaches the server. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
 
 The flow:
 
@@ -61,7 +61,7 @@ Expenses and orders are linked, not two separate tools. When someone scans the r
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network.
-- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list from that copy. Receipts scanned on the way home sync once the phone reaches the server.
+- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list from that copy. Receipt photos taken without a connection sync once the phone reaches the server.
 - **Web UI:** served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
