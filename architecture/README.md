@@ -23,4 +23,4 @@ This folder records the architectural decisions behind this project and why they
 | [0003](0003-offline-first-sync.md) | Offline-first Android app that syncs at home | Accepted |
 | [0004](0004-tech-stack.md) | Tech stack: Spring Boot + PostgreSQL backend, Expo client for Android and web | Accepted |
 | [0005](0005-ui-theme.md) | UI theme: React Native Paper (Material Design 3) with generated light and dark color schemes | Accepted |
-| [0006](0006-items-orders-receipts.md) | Domain model: desired items, orders and receipts | Proposed — pending user review |
+| [0006](0006-items-orders-receipts.md) | Domain model: desired items, orders and receipts | Accepted |
