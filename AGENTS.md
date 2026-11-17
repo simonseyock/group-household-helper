@@ -1,7 +1,7 @@
 # AGENTS.md
 
 - Project mission: [MISSION.md](MISSION.md). Read it first.
-- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. New or edited ADRs are always **"Proposed — pending user review"**. Only the user accepts them.
+- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. Agents may set an ADR's status to **Accepted** themselves, typically once the decision has been agreed in discussion with the user. An ADR only takes effect when it reaches `main`, and only the user merges it there (see below).
 
 ## Task tracking
 
@@ -25,7 +25,7 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 
 In both the PR description and your reply, give test instructions: the branch name, the exact build/run/test commands, and manual steps with the expected result wherever a command can't prove the change.
 
-Ask the user to accept any architecture decision (ADR) before committing it.
+ADRs follow the same branch → PR flow, and agents may commit them, including with status Accepted, without asking first. **Never merge a PR that adds or changes an ADR, and never push ADR changes to `main` directly.** The user's merge is what makes the decision final.
 
 ## Work in tracer bullets
 
