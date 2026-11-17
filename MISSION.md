@@ -28,7 +28,7 @@ After a shopping trip a member scans the receipt. Taking the photo always works 
 The flow:
 
 1. **Take a picture** of the receipt.
-2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment.
+2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment. If the photo can't be analysed yet (no connection and no analysis on the phone), the app keeps it as an icon showing the last photo. Back home, the buyer taps that icon to continue the flow from here.
 3. **Crop:** in a transition, the picture crops itself to the actual list of line items.
 4. **Marks:** all marks appear at once on the cropped picture: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
 5. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
