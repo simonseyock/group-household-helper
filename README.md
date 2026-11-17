@@ -85,7 +85,11 @@ The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/
 
 ### Test
 
-There are no tests yet. The test setup is tracked in #9.
+```bash
+cd server && ./gradlew test   # server tests (no database needed yet)
+```
+
+The full test setup (Testcontainers, client tests, end-to-end) is tracked in #9.
 
 ## Project docs
 
