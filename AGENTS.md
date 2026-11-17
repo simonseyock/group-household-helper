@@ -1,0 +1,36 @@
+# AGENTS.md
+
+- Project mission: [MISSION.md](MISSION.md). Read it first.
+- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. New or edited ADRs are always **"Proposed — pending user review"**. Only the user accepts them.
+
+## Task tracking
+
+The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-budgeting/issues`, not in a file in this repo. Use the `gh` CLI.
+
+- **Starting work:** pick one open issue and assign it to yourself (or comment to claim it) before starting.
+- **Splitting:** if an issue doesn't fit one tracer-bullet slice, open new issues for the parts, each with its own testable target and a link to the original. Then close the original with a comment pointing at them.
+- **Discovering work:** if you find a gap, bug or follow-up while working, open a new issue for it straight away.
+- **Finishing:** close an issue only once its testable target passes. Leave a one-line closing comment saying what proved it (a test name, a command or a manual check).
+- **Blocked:** if an issue needs a decision only the user can make, comment with a one-line reason and leave it open (add the `blocked` label if it exists). Don't guess.
+
+## Commits and pull requests
+
+Commit each finished, verified slice without pausing to ask. Never push straight to `main`:
+
+1. Branch off `main` (`issue-<N>-short-name`).
+2. Commit and push to that branch.
+3. Open a PR against `main` that references the issue (`Closes #N`).
+4. Leave the PR open for the user to review and merge. Don't self-merge.
+
+In both the PR description and your reply, give test instructions: the branch name, the exact build/run/test commands, and manual steps with the expected result wherever a command can't prove the change.
+
+Ask the user to accept any architecture decision (ADR) before committing it.
+
+## Work in tracer bullets
+
+Ship every change as a **tracer bullet**: a small, self-contained slice that runs end-to-end and proves itself with a concrete test (an automated test, a repro command or a runnable check) before the next slice starts.
+
+- State the slice's testable target in one sentence before writing code for it.
+- Size each slice so it can be reviewed in one sitting.
+- Verify a slice (run its test and confirm it passes) before starting the next one. Never stack a second unverified slice on top of a first.
+- When work doesn't fit one slice, write the ordered list of slices up front, each with its own target and test, instead of one large change with a test at the end.

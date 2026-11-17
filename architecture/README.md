@@ -1,0 +1,23 @@
+# Architecture Decision Records
+
+This folder records the architectural decisions behind this project and why they were made. Check here before assuming how a technical choice was made, or before re-deciding one.
+
+## Convention
+
+- One decision per file, named `NNNN-short-title.md` with a zero-padded, incrementing number (`0001-...`, `0002-...`).
+- Each ADR has these sections:
+  - **Status:** see below
+  - **Context:** the situation and forces that call for a decision
+  - **Decision:** what was decided
+  - **Rationale:** why this option over the alternatives
+  - **Consequences:** what follows from it, good and bad
+- **Status lifecycle:** every new or edited ADR is written with status **"Proposed — pending user review"**. Only the user marks an ADR **Accepted**. Agents never self-approve an architecture decision. Later statuses are **Superseded by NNNN** or **Rejected**.
+- Don't rewrite an Accepted decision in place. Write a new ADR that supersedes it.
+
+## Index
+
+| ADR | Title | Status |
+|-----|-------|--------|
+| [0001](0001-local-server.md) | Start with a household-owned local server | Proposed — pending user review |
+| [0002](0002-client-platforms.md) | Android app plus server-hosted web UI | Proposed — pending user review |
+| [0003](0003-offline-first-sync.md) | Offline-first Android app that syncs at home | Proposed — pending user review |
