@@ -42,6 +42,19 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
 
+### PR size limit: 1200 lines
+
+A PR changes at most **1200 lines of code and configuration**, counting added plus removed lines. Files nobody reviews line by line don't count: lockfiles (`package-lock.json`), SVGs and other images, binaries (for example the Gradle wrapper JAR), generated files (for example `client/src/theme/colors.ts` and the generated API client `*.gen.ts`), exports such as `client/openapi.json`, build output and prose docs (`*.md`). Check the count before opening a PR:
+
+```bash
+git diff --numstat origin/main...HEAD -- . \
+  ':(exclude)*.md' ':(exclude)*.svg' ':(exclude)**/package-lock.json' \
+  ':(exclude)*.gen.ts' ':(exclude)client/openapi.json' ':(exclude)client/src/theme/colors.ts' \
+  | awk '{n += $1 + $2} END {print n + 0}'
+```
+
+Add new generated or exported paths to the exclude list as they appear. If a slice would go over the limit, split it into smaller slices before coding (see the tracer-bullet rules below), one PR each.
+
 In both the PR description and your reply, give test instructions: the branch name, the exact build/run/test commands, and manual steps with the expected result wherever a command can't prove the change.
 
 ADRs follow the same branch → PR flow, and agents may commit them, including with status Accepted, without asking first. **Never merge a PR that adds or changes an ADR, and never push ADR changes to `main` directly.** The user's merge is what makes the decision final.
