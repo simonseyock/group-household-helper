@@ -128,6 +128,16 @@ To run the test against a stack that is already up instead, set its address: `E2
 
 If Chromium fails to start on Linux because of missing system libraries, install them once with `sudo npx playwright install-deps chromium`.
 
+### Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`, with three jobs:
+
+- **Server:** `./gradlew build` on JDK 25, including the Testcontainers tests
+- **Client:** `npm ci`, `npm run typecheck`, `npm test` and `npx expo export --platform web`
+- **End-to-end:** builds the Compose images, starts the stack and runs the Playwright test
+
+Gradle and npm dependencies are cached. The workflow can also be started by hand from the Actions tab.
+
 ## Project docs
 
 - [MISSION.md](MISSION.md): what the project is for and its principles
