@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { Appbar, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
 
-import { useServices } from '../services/ServicesContext';
+import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
-import type { Order } from './OrdersService';
+import type { Order } from './OrdersRepository';
 
 export function OrdersScreen() {
-  const { orders } = useServices();
+  const { orders } = useRepositories();
   const { colors, spacing } = useAppTheme();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');

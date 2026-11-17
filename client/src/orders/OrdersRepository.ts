@@ -7,7 +7,7 @@ export type { Order };
  * interface: on the web it is backed by direct API calls, on Android it will later be backed by a
  * local store plus sync (ADR 0003).
  */
-export interface OrdersService {
+export interface OrdersRepository {
   listOpen(): Promise<Order[]>;
   create(item: string, amount: number): Promise<Order>;
 }

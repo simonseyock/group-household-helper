@@ -66,8 +66,8 @@ The dev server runs on its own port and does not forward `/api`, so it can't rea
 
 #### Client structure
 
-- `src/orders/`: the orders feature (screen, plus the `OrdersService` interface it uses for data access)
-- `src/services/ServicesContext.tsx`: provides the services to all features. Each platform or test supplies its own implementations (ADR 0004).
+- `src/orders/`: the orders feature (screen, plus the `OrdersRepository` interface it uses for data access)
+- `src/data/RepositoriesContext.tsx`: provides the repositories to all features. Each platform or test supplies its own implementations (ADR 0004).
 - `src/api/`: the API client. `generated/` is generated code, so don't edit it by hand.
 
 #### Regenerating the API client

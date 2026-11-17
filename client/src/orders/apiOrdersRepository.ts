@@ -1,9 +1,9 @@
 import '../api/client';
 import { createOrder, listOrders } from '../api/generated';
-import type { OrdersService } from './OrdersService';
+import type { OrdersRepository } from './OrdersRepository';
 
-/** OrdersService that talks to the server API directly (used by the web UI). */
-export const apiOrdersService: OrdersService = {
+/** OrdersRepository that talks to the server API directly (used by the web UI). */
+export const apiOrdersRepository: OrdersRepository = {
   async listOpen() {
     const { data } = await listOrders({ query: { status: 'open' }, throwOnError: true });
     return data;

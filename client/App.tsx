@@ -4,12 +4,12 @@ import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { OrdersScreen } from './src/orders/OrdersScreen';
-import { apiOrdersService } from './src/orders/apiOrdersService';
-import { ServicesProvider, type Services } from './src/services/ServicesContext';
+import { apiOrdersRepository } from './src/orders/apiOrdersRepository';
+import { RepositoriesProvider, type Repositories } from './src/data/RepositoriesContext';
 import { themeFor } from './src/theme';
 
-const services: Services = {
-  orders: apiOrdersService,
+const repositories: Repositories = {
+  orders: apiOrdersRepository,
 };
 
 export default function App() {
@@ -17,10 +17,10 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <PaperProvider theme={theme}>
-        <ServicesProvider value={services}>
+        <RepositoriesProvider value={repositories}>
           <OrdersScreen />
           <StatusBar style={theme.dark ? 'light' : 'dark'} />
-        </ServicesProvider>
+        </RepositoriesProvider>
       </PaperProvider>
     </SafeAreaProvider>
   );
