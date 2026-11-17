@@ -1,22 +1,45 @@
 # Mission Statement
 
-This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share.
+This project builds an app for a **shared household** (flatmates or a family living together) to manage the money and supplies they share. It is meant for **households of 5 to 25 people**, where many members shop, order and pay into the pot independently of each other. It targets the **European market**, where shopping on foot or by bike is more common than by car.
 
 ## What it does
 
 ### One shared pot
 
-The household has a single common fund. Members pay money into the pot and shared purchases are paid out of it. At any time anyone can see:
+The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
 
-- how much is left in the pot
-- what each member has paid in
+Each household chooses how the pot works:
+
+- **Bank account:** a shared account holds the money. Members pay into it, and buyers are reimbursed from it.
+- **Virtual ledger:** there is no shared money. At the end of a cycle the app calculates the transfers between members that even out the bill.
+
+At any time anyone can see:
+
+- the balance of the pot
+- what each member has paid in and spent for the household
 - what the money was spent on
 
-The pot is the only balance. Working out who owes whom (Splitwise-style debts between members) is not part of the model.
+During a cycle, nobody owes anything to another member. Spending only counts as spent for the household. Transfers between members exist only at settlement, in the virtual ledger mode.
 
 ### Scannable receipts
 
-After a shopping trip a member scans the receipt. The app reads the individual line items and their prices and books the purchase against the pot. Members can review and correct what was recognised before saving it.
+After a shopping trip a member scans the receipt. Taking the photo always works without a connection. Analysing it right away on the way home, without a connection, is nice to have. Otherwise the photo is analysed once the phone reaches the server. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
+
+The flow:
+
+1. **Take a picture** of the receipt.
+2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment. If the photo can't be analysed yet (no connection and no analysis on the phone), the app keeps it as an icon showing the photo, one icon per photo (for example two shops on one trip). Back home, the buyer taps an icon to continue that photo's flow from here.
+3. **Crop:** in a transition, the picture crops itself to the actual list of line items.
+4. **Marks:** all marks appear at once on the cropped picture: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
+5. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
+6. **Review (any time):** tapping the button lists all question marks. Each line can be dealt with easily:
+   - **dismissed:** not for the pot, for example a private purchase on the same receipt
+   - **assigned to an order,** with suggestions, which closes the order
+   - **marked as a group expense without an order,** so it is charged to the pot without closing anything
+
+A line the app is unsure about is never charged to the pot on a guess, because it may be a private expense.
+
+One or two weeks before a cycle is balanced, the app notifies members who still have many unresolved lines, so they can sort them out in time.
 
 ### Household storage
 
@@ -24,23 +47,27 @@ The household keeps a list of basic goods it always wants at home, such as food 
 
 1. **Notice:** a member sees in the real cupboard that something is running low.
 2. **Order:** they create an order in the app, for example "we have too little penne, buy 2 packages".
-3. **Buy:** whoever is at the supermarket opens the app, sees the open orders and buys what's needed.
-4. **Fulfil:** once purchases show that at least the ordered amount has been bought (2 packages of penne, possibly across several trips or members), the app marks the order as fulfilled and the item counts as sufficient again.
+3. **Buy:** whoever is at the supermarket opens the app, sees the open orders and buys what's needed. The app asks nothing in the shop: the supermarket is busy, and the shopper has a basket or bags in hand.
+4. **Fulfil:** the buyer scans the receipt. Once purchases show that at least the ordered amount has been bought (2 packages of penne, possibly across several trips or members), the app marks the order as fulfilled and the item counts as sufficient again.
 
 ### Pot and orders are one flow
 
 Expenses and orders are linked, not two separate tools. When someone scans the receipt after shopping, that one action charges the pot **and** counts the recognised items towards open orders, fulfilling them when enough has been bought.
 
+## Principles
+
+- **Recording a purchase is as easy and seamless as possible, and every decision the app asks for must be valuable.** The app never asks for something it already knows, and it never makes a question block the user.
+  - Rationale: after getting home with full bags, you still have to carry everything in, and you've already made a lot of decisions in the shop. You want to get on with your day as fast as possible.
+
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network.
-- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list and tick off purchases from that copy, and the changes sync once they are back home.
+- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list from that copy. Receipt photos taken without a connection sync once the phone reaches the server.
 - **Web UI:** served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
 ## Non-goals
 
-- Debts between members (who owes whom)
+- Running debts between members (Splitwise-style). Transfers between members happen only at settlement.
 - An accurate inventory of what is currently in storage (no tracking of consumption or stock levels)
-- Bank account connections or importing bank statements
 - Native iOS app (for now)
