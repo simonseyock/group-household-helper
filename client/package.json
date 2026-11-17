@@ -15,6 +15,7 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
     "@material/material-color-utilities": "^0.4.0",
     "@types/node": "^24.19.2",
     "@types/react": "~19.3.0",
@@ -26,6 +27,8 @@
     "android": "expo start --android",
     "web": "expo start --web",
     "theme:colors": "tsx scripts/generate-theme-colors.ts",
+    "api:fetch": "node scripts/fetch-openapi.mjs",
+    "api:generate": "openapi-ts",
     "typecheck": "tsc --noEmit"
   },
   "private": true
