@@ -24,6 +24,7 @@ services:
       DB_NAME: ${DB_NAME:-household}
       DB_USER: ${DB_USER:-household}
       DB_PASSWORD: ${DB_PASSWORD:-household}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
     depends_on:
       db:
         condition: service_healthy
