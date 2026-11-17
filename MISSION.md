@@ -22,9 +22,10 @@ The flow:
 
 1. **Take a picture** of the receipt.
 2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment.
-3. **Result:** the app shows the picture of the receipt. All marks appear at once: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
-4. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
-5. **Review (any time):** tapping the button lists all question marks. Each line can be dealt with easily:
+3. **Crop:** in a transition, the picture crops itself to the actual list of line items.
+4. **Marks:** all marks appear at once on the cropped picture: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
+5. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
+6. **Review (any time):** tapping the button lists all question marks. Each line can be dealt with easily:
    - **dismissed:** not for the pot, for example a private purchase on the same receipt
    - **assigned to an item,** with suggestions
 
