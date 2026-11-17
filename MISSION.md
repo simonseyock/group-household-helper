@@ -20,25 +20,27 @@ After a shopping trip a member scans the receipt. The app reads the individual l
 
 ### Household storage
 
-The household defines the stock it wants to keep of basic goods such as food and hygiene products, for example "2 cans of tomatoes at all times". The app then supports a simple loop:
+The household keeps a list of basic goods it always wants at home, such as food and hygiene products, each with a target amount as a guide (for example "2 packages of penne"). The app does **not** track how much of anything is currently in storage. Nobody records what gets used up. The real cupboard is the source of truth, and the app only handles what needs to be bought:
 
-1. **Check:** members look at the storage to see what is there and what is below its target amount.
-2. **Order:** a member marks a missing item as needed, adding it to the shopping list.
-3. **Buy:** whoever is at the supermarket opens the app, sees what is missing and buys it.
+1. **Notice:** a member sees in the real cupboard that something is running low.
+2. **Order:** they create an order in the app, for example "we have too little penne, buy 2 packages".
+3. **Buy:** whoever is at the supermarket opens the app, sees the open orders and buys what's needed.
+4. **Fulfil:** once purchases show that at least the ordered amount has been bought (2 packages of penne, possibly across several trips or members), the app marks the order as fulfilled and the item counts as sufficient again.
 
-### Pot and storage are one flow
+### Pot and orders are one flow
 
-Expenses and storage are linked, not two separate tools. When someone buys missing items and scans the receipt, that one action charges the pot and restocks the matching storage items.
+Expenses and orders are linked, not two separate tools. When someone scans the receipt after shopping, that one action charges the pot **and** counts the recognised items towards open orders, fulfilling them when enough has been bought.
 
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network.
-- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot, storage and shopping list and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list and tick off purchases from that copy, and the changes sync once they are back home.
+- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list and tick off purchases from that copy, and the changes sync once they are back home.
 - **Web UI:** served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
 ## Non-goals
 
 - Debts between members (who owes whom)
+- An accurate inventory of what is currently in storage (no tracking of consumption or stock levels)
 - Bank account connections or importing bank statements
 - Native iOS app (for now)
