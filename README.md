@@ -105,10 +105,12 @@ The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/
 ### Test
 
 ```bash
-cd server && ./gradlew test   # server tests (no database needed yet)
+cd server && ./gradlew test   # server tests
 ```
 
-The full test setup (Testcontainers, client tests, end-to-end) is tracked in #9.
+The server's integration tests start a throwaway PostgreSQL with [Testcontainers](https://testcontainers.com/), so Docker must be running. Nothing else is needed: the container is started and removed automatically.
+
+Client tests (#27) and the end-to-end test (#28) are still to come.
 
 ## Project docs
 
