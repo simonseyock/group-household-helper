@@ -6,21 +6,23 @@ Accepted
 
 ## Context
 
-Members of a household use different devices. Receipt scanning and checking the shopping list in a supermarket are phone tasks. Some members may not use Android, and some tasks (reviewing spending, setting storage targets) are comfortable on a larger screen.
+Receipt scanning and shopping are phone tasks. Some members don't use Android, and some tasks are easier on a large screen.
 
 ## Decision
 
-- An **Android app** is the primary client, especially for scanning receipts and shopping.
-- The local server also serves a **web UI**, so members without Android, or at a desk, can take part.
-- A native iOS app is out of scope for now.
+- An **Android app** is the primary client.
+- The local server also serves a **web UI** for everyone else.
+- No native iOS app for now.
 
 ## Rationale
 
-- Android covers the camera-heavy, on-the-go use cases.
-- A web UI served by the household's own server reaches every other device without a second native app, and it runs on the same household server ([0001](0001-local-server.md)).
+Android covers the camera-heavy, on-the-go tasks. A web UI on the household server ([0001](0001-local-server.md)) reaches every other device without a second native app.
 
 ## Consequences
 
-- There are two client codebases (Android and web) unless a shared or cross-platform approach is chosen. The technology stack is a separate, later decision.
-- The server's API has to serve both clients equally.
-- iOS users depend on the web UI, which may limit features like receipt scanning to whatever a mobile browser supports.
+- One API serves both clients equally. The client stack is decided in [0004](0004-tech-stack.md).
+- iOS users depend on the web UI and whatever a mobile browser supports.
+
+## Changelog
+
+- 2026-11-18: Distilled to about half the length. No decision changed. (#40)
