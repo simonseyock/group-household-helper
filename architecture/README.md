@@ -33,5 +33,5 @@ This folder records the architectural decisions behind this project and why they
 | [0004](0004-tech-stack.md) | Tech stack: Spring Boot + PostgreSQL backend, Expo client for Android and web | Accepted |
 | [0005](0005-ui-theme.md) | UI theme: React Native Paper (Material Design 3) with generated light and dark color schemes | Accepted |
 | [0006](0006-items-orders-receipts.md) | Domain model: desired items, orders and receipts | Accepted |
-| [0007](0007-members-devices-admins.md) | Domain model: members, devices and admins | Accepted (bidding-time point superseded by 0008) |
+| [0007](0007-members-devices-admins.md) | Domain model: members, devices and admins | Accepted |
 | [0008](0008-pot-cycles-settlement.md) | Domain model: pot, cycles and settlement | Proposed — pending user review |
