@@ -51,7 +51,7 @@ Forces, from [MISSION.md](../MISSION.md):
 
 - A shared bank account holds the money. Members pay into it, and buyers are reimbursed from it.
 - **Monthly payments** into the account are possible with a longer cycle (for example monthly payments, balanced every three months), **only with equal shares.** An admin sets the monthly amount. At settlement, what each member paid in is set against their share.
-- **No bank import.** The app generates **SEPA credit transfer orders** (ISO 20022 `pain.001` XML) for the reimbursements. An admin downloads the file and imports it into the account's online banking. The export is visible only to admins.
+- **No bank import for now** (a future goal, see Consequences). The app generates **SEPA credit transfer orders** (ISO 20022 `pain.001` XML) for the reimbursements. An admin downloads the file and imports it into the account's online banking. The export is visible only to admins.
 - **An IBAN is required to be reimbursed.** Members who bought for the household but have no IBAN are reminded, for example together with the reminder before closing. If there is still no IBAN at settlement, their reimbursement **waits** until one is entered. It is not dropped.
 
 **Virtual ledger:**
@@ -102,10 +102,12 @@ ReceiptLine (added)  state: … · expired
 ## Consequences
 
 - **Several cycles can be open at once:** one running, and earlier ones closed but not yet settled. Views and notifications need to show which cycle something belongs to.
-- **Bank account mode needs a way to record money coming into the account,** for example monthly payments. Since there's no bank import, someone has to record it (probably an admin). How exactly is still open.
+- **Bank account mode needs a way to record money coming into the account,** for example monthly payments. Until bank imports exist, someone has to record it (probably an admin). How exactly is still open.
 - **Bidding needs its own UI and notifications:** rounds, who has bid, and how far the bids are from the total.
 - **SEPA `pain.001` and EPC QR code generation** are new server or client features, with formats to follow exactly.
 - **IBANs are personal data** on the server. They must not appear in API responses for other members, in logs, or in exports other than the admin's payment orders.
 - **Reminder notifications** (unresolved lines, missing IBAN) need a notification mechanism, which doesn't exist yet.
 - **Edits and history:** fixes during a running cycle, expired lines and confirmed payments all need to be traceable. That's a requirement for the storage ADR (event log or state tables), together with invalidation from [0007](0007-members-devices-admins.md).
-- **Future goal, not worked towards now:** settling right away when a member leaves ([0007](0007-members-devices-admins.md)).
+- **Future goals, not worked towards now:**
+  - **Bank imports** in bank account mode: importing the account's transactions (for example monthly payments coming in, and reimbursements going out), so nobody has to record them by hand. See the bank account idea in #3.
+  - **Settling right away** when a member leaves ([0007](0007-members-devices-admins.md)).
