@@ -25,4 +25,4 @@ Android covers the camera-heavy, on-the-go tasks. A web UI on the household serv
 
 ## Changelog
 
-- 2026-11-18: Distilled to about half the length. No decision changed. (#PR)
+- 2026-11-18: Distilled to about half the length. No decision changed. (#40)

@@ -49,4 +49,4 @@ Receipt recognition gets its own ADR.
 
 ## Changelog
 
-- 2026-11-18: Distilled to about half the length. No decision changed. (#PR)
+- 2026-11-18: Distilled to about half the length. No decision changed. (#40)

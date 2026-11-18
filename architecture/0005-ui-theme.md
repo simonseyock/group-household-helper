@@ -34,4 +34,4 @@ The Expo client ([0004](0004-tech-stack.md)) needs a shared visual foundation be
 
 ## Changelog
 
-- 2026-11-18: Distilled to about half the length. No decision changed. (#PR)
+- 2026-11-18: Distilled to about half the length. No decision changed. (#40)
