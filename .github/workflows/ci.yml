@@ -29,8 +29,12 @@ jobs:
           java-version: 25
       # Caches Gradle dependencies and the wrapper distribution.
       - uses: gradle/actions/setup-gradle@v6
-      # Includes the tests. Testcontainers uses the runner's Docker.
-      - run: ./gradlew build
+      # Testcontainers uses the runner's Docker.
+      - name: Test
+        run: ./gradlew test
+      # The jar the server Dockerfile ships.
+      - name: Package (bootJar)
+        run: ./gradlew bootJar
 
   client:
     name: Client (typecheck, test, web export)
