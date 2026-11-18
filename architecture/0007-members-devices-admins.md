@@ -4,6 +4,8 @@
 
 Accepted
 
+The bidding-time point under **Shares** (start or end of a cycle) is superseded by [0008](0008-pot-cycles-settlement.md): solidary bidding happens only at the end.
+
 ## Context
 
 The second concept from the #15 design discussion (after items, orders and receipts in 0006): **who** uses the app, how they join, log in and leave, and who can do what.
