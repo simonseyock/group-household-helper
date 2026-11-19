@@ -2,6 +2,8 @@
 
 A self-hosted app for a shared household. It manages a common money pot, reads line items from scanned receipts, and keeps a list of orders for household supplies ("buy 2 packages of penne"), which are fulfilled automatically once receipts show the items were bought. The data stays on the household's own server. See [MISSION.md](MISSION.md).
 
+This project is mainly a way to learn about agentic coding workflows: most of the code and docs are written by AI agents, following [AGENTS.md](AGENTS.md). The goal is still a working app that a household can actually use.
+
 - **Clients:** Android app and web UI from one Expo (React Native, TypeScript) codebase
 - **Server:** Spring Boot (Java) + PostgreSQL, run with Docker Compose on household hardware (Pi, NAS, home PC)
 
