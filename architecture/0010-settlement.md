@@ -21,6 +21,18 @@ From #15, after storage ([0009](0009-storage-pot-events.md)). [0008](0008-pot-cy
 
 **Cash box:** members put cash into a dedicated physical place. This is the only fully anonymous way. The app only knows the counted total, entered and confirmed by whoever counts it.
 
+**What a share is:** the part of the costs a participant carries, set by the split. That is a different question from who paid: Bob may do all the shopping, but everyone eats the penne. A pot cycle ends in three steps:
+
+1. **Purchases** (during the cycle) record who spent.
+2. **Shares** (at settlement) record who carries how much.
+3. **Payments** (after settlement) even it out with real money.
+
+| Booking | Bob | Anna | Pot |
+|---|---|---|---|
+| Purchases: Bob → pot €360 | +360 | | −360 |
+| Equal shares: pot → Bob €180, pot → Anna €180 | +180 | −180 | 0 |
+| Payment: Anna → Bob €180 | 0 | 0 | 0 |
+
 **Shares are bookings** ([0009](0009-storage-pot-events.md)). When a settlement is calculated, each participant's share is booked from the recipient to the participant (recipient → Anna €180): receiving the share lowers Anna's balance. Paying it is a booking back (Anna → recipient €180), which raises it again. Shares paid into the cash box are booked as one total, without members: recipient → cash box for the shares, cash box → recipient for the counted cash.
 
 **Visibility:** purchases and equal-share settlements are visible to all members. Solidary shares and payments are visible only to the payer and the parties involved. With bank transfers or transfers between members, some people (the account holder, admins, the receiver) still see all or part. That's accepted.
@@ -54,3 +66,4 @@ Payment      settlement · from · to · amount · status    (or one cash box to
 ## Changelog
 
 - 2026-11-19: Shares are bookings from the recipient to the participant (was: transactions from the participant to the recipient); paying a share books it back. See 0009. (#57)
+- 2026-11-19: Explains what a share is, the three steps of a pot cycle (purchases, shares, payments) and a worked example. No decision changed. (#57)
