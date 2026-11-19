@@ -3,7 +3,7 @@ package io.github.simonseyock.grouphouseholdhelper.pot;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Who money moves between in a {@link Transaction} (ADR 0009, 0010). */
+/** Who value goes between in a {@link Booking} (ADR 0009, 0010). */
 public sealed interface Party {
 
     /** A member of the household. */

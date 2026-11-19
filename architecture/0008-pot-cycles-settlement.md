@@ -65,10 +65,11 @@ ReceiptLine (added)  state: … · expired
 - `pain.001` and EPC QR generation must follow the formats exactly.
 - IBANs are personal data: never in other members' API responses, logs or other exports.
 - Reminders need a notification mechanism, which doesn't exist yet.
-- Fixes and payments are traceable as transactions ([0009](0009-storage-pot-events.md)).
+- Fixes and payments are traceable as bookings ([0009](0009-storage-pot-events.md)).
 - **Future goals:** bank imports in bank account mode (see #3), and settling right away when a member leaves.
 
 ## Changelog
 
 - 2026-11-19: Monthly payments are assumed and recorded by the app; joiners pay from the next month. See 0009. (#52)
 - 2026-11-19: Bids and settlement payments move to the settlement model; solidary bids can be paid into a cash box. See 0010. (#52)
+- 2026-11-19: Pot fixes and payments are bookings (was: transactions). See 0009. (#57)

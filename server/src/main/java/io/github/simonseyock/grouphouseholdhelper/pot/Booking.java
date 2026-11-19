@@ -5,19 +5,22 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * A movement of money from one party to another. Transactions are never removed or changed: mistakes are undone by
- * a new transaction with a {@link Cause.Cancellation} cause. Balances are derived from all transactions (ADR 0009).
+ * A change in what parties owe each other: value goes from one party to another, whether or not money changes hands
+ * at that moment. A purchase, for example, goes from the buyer to the pot and stays a difference until settlement.
+ * Bookings are never removed or changed: mistakes are undone by a new booking with a {@link Cause.Cancellation}
+ * cause. Balances are derived from all bookings: a member's balance is what they gave minus what they received
+ * (ADR 0009).
  *
- * @param id the transaction's ID
- * @param from who the money comes from
- * @param to who the money goes to
+ * @param id the booking's ID
+ * @param from who gives the value
+ * @param to who receives it
  * @param amountCents the amount in cents, always more than zero
- * @param cause why the money moved
+ * @param cause why it was booked
  * @param by who recorded it
  * @param at when the server recorded it
  * @param cycleId the pot cycle it belongs to, or {@code null} for a standalone settlement
  */
-public record Transaction(
+public record Booking(
         UUID id,
         Party from,
         Party to,
@@ -27,7 +30,7 @@ public record Transaction(
         Instant at,
         UUID cycleId) {
 
-    public Transaction {
+    public Booking {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(from, "from");
         Objects.requireNonNull(to, "to");

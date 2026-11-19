@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Why money moved in a {@link Transaction} (ADR 0009, 0010). */
+/** Why a {@link Booking} was made (ADR 0009, 0010). */
 public sealed interface Cause {
 
     /** A receipt line matched to an order (including green lines) or added as a group expense. */
@@ -46,10 +46,10 @@ public sealed interface Cause {
         }
     }
 
-    /** Cancels an earlier transaction, for example a withdrawn line or the old price of a fixed one. */
-    record Cancellation(UUID cancelledTransactionId) implements Cause {
+    /** Cancels an earlier booking, for example a withdrawn line or the old price of a fixed one. */
+    record Cancellation(UUID cancelledBookingId) implements Cause {
         public Cancellation {
-            Objects.requireNonNull(cancelledTransactionId, "cancelledTransactionId");
+            Objects.requireNonNull(cancelledBookingId, "cancelledBookingId");
         }
     }
 }
