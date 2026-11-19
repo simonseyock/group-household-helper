@@ -23,17 +23,17 @@ This folder records the architectural decisions behind this project and why they
 
 - **Keep ADRs short:** aim for under 500 words. State the decision and the reasons that decided it. Leave out restated context from other ADRs, implementation detail that belongs in code or `README.md`, and minor alternatives. Link instead of repeating.
 
-## Domain model diagram
+## Diagrams
 
-[`domain-model.drawio.svg`](domain-model.drawio.svg) shows the domain model: entities, their fields and how they relate, with plain state, immutable events and settings in different colours. It's an SVG with the draw.io diagram embedded, so it displays anywhere and can be edited in [draw.io](https://app.diagrams.net/) (or the draw.io VS Code extension) without exporting.
+Three diagrams describe the system. The number in front of each file name is its zoom level: 0 is the furthest out, and each higher number zooms further in.
 
-**Keep it current:** every change to the domain model, in an ADR or in code, updates the diagram in the same PR.
+- `0-system-context.svg`: the system from outside
+- `1-containers.svg`: its parts and the devices they run on
+- `2-domain-model.drawio.svg`: the domain model inside the server
 
-![Domain model](domain-model.drawio.svg)
+### System context and containers (0, 1)
 
-## System context and container diagrams
-
-Two [C4](https://c4model.com/) diagrams show the system from outside. They are plain SVG files, edited as text or in any SVG editor. The number in front of each file name is its zoom level: 0 is the furthest out, and each higher number zooms further in.
+Two [C4](https://c4model.com/) diagrams show the system from outside. They are plain SVG files, edited as text or in any SVG editor.
 
 - [`0-system-context.svg`](0-system-context.svg) (C4 level 1): the people, the devices they use, the app as one box, and the external systems it talks to.
 - [`1-containers.svg`](1-containers.svg) (C4 level 2): the parts of the app (containers) inside dashed frames for the devices they run on, and the same external systems.
@@ -51,6 +51,14 @@ Two [C4](https://c4model.com/) diagrams show the system from outside. They are p
 ![System context](0-system-context.svg)
 
 ![Containers](1-containers.svg)
+
+### Domain model (2)
+
+[`2-domain-model.drawio.svg`](2-domain-model.drawio.svg) shows the domain model: entities, their fields and how they relate, with plain state, immutable events and settings in different colours. It's an SVG with the draw.io diagram embedded, so it displays anywhere and can be edited in [draw.io](https://app.diagrams.net/) (or the draw.io VS Code extension) without exporting.
+
+**Keep it current:** every change to the domain model, in an ADR or in code, updates the diagram in the same PR.
+
+![Domain model](2-domain-model.drawio.svg)
 
 ## Index
 
