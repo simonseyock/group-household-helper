@@ -7,7 +7,7 @@ This project is mainly a way to learn about agentic coding workflows: most of th
 - **Clients:** Android app and web UI from one Expo (React Native, TypeScript) codebase
 - **Server:** Spring Boot (Java) + PostgreSQL, run with Docker Compose on household hardware (Pi, NAS, home PC)
 
-The full stack and its rationale are in [architecture/0004-tech-stack.md](architecture/0004-tech-stack.md).
+The full stack and its rationale are in [architecture/decisions/0004-tech-stack.md](architecture/decisions/0004-tech-stack.md).
 
 ## Development
 
@@ -97,7 +97,7 @@ Commit `openapi.json` and `src/api/generated/` together with the server change.
 
 #### Theme
 
-The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/0005-ui-theme.md).
+The UI uses React Native Paper (Material Design 3). See [ADR 0005](architecture/decisions/0005-ui-theme.md).
 
 - Theme code lives in `client/src/theme/`. Screens read colors and spacing with `useAppTheme()` instead of hard-coding them.
 - The light and dark color schemes in `client/src/theme/colors.ts` are generated from three seed colors. Don't edit that file by hand. To change the palette, edit `SEEDS` in `client/scripts/generate-theme-colors.ts` and run:
@@ -145,4 +145,4 @@ Gradle and npm dependencies are cached. The workflow can also be started by hand
 
 - [MISSION.md](MISSION.md): what the project is for and its principles
 - [AGENTS.md](AGENTS.md): how agents (and humans) work on this repo
-- [architecture/](architecture/): architecture decision records
+- [architecture/](architecture/): architecture decision records (`decisions/`) and diagrams (`diagrams/`)
