@@ -14,7 +14,7 @@ The first concept from the #15 design discussion: items, and the orders and rece
 
 **Orders:** refer to a desired item (recurring) or free text (one-time). They have an amount and a status: open, fulfilled or closed by hand. The app doesn't work out substitutes. There's no ticking off in the shop: there, the app only shows open orders.
 
-**Receipts:** the buyer photographs the receipt, which always works offline. Analysis may run on the phone or the server. A receipt is **captured** or **analysed**. Once analysed, it has the area of its line-item list and its lines. A **line** has text, price, quantity, position on the photo, and a state:
+**Receipts:** the buyer photographs the receipt, which always works offline. Analysis runs on the server ([0009](0009-storage-pot-events.md)). A receipt is **captured** or **analysed**. Once analysed, it has the area of its line-item list and its lines. A **line** has text, price, quantity, position on the photo, and a state:
 
 - **imported** (green): clearly matches an open order and closes it
 - **unclear** (blue): anything else. Not charged to the pot until resolved, because it may be private.
@@ -45,7 +45,6 @@ ReceiptLine   text · price · quantity · position · state · fulfils: Order?
 
 ## Consequences
 
-- On-phone analysis matches against a stale copy of the orders. Double closes are harmless, and orders created after leaving home stay blue.
 - Receipt recognition needs its own ADR. It must find the list area and line positions.
 - Unresolved lines at balancing belong to the pot ADR.
 - Regular unordered purchases cost a tap each time unless added to the list.
@@ -55,3 +54,4 @@ ReceiptLine   text · price · quantity · position · state · fulfils: Order?
 ## Changelog
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
+- 2026-11-19: Analysis runs only on the server (was: on the phone or the server). See 0009. (#52)

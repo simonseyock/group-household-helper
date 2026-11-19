@@ -10,7 +10,7 @@ The fourth part of #15, after [0006](0006-items-orders-receipts.md)–[0008](000
 
 ## Decision
 
-**Offline is narrow.** Without a connection, the app only shows the cached order list and takes receipt photos. Everything else needs the server, which is the only place where data changes. Photos get their ID on the phone, so a re-sent photo is recognised.
+**Offline is narrow.** Without a connection, the app only shows the cached order list and takes receipt photos. Everything else needs the server, which is the only place where data changes. Photos get their ID on the phone, so a re-sent photo is recognised. Receipts are analysed only on the server, against the current orders.
 
 **Pot transactions are events,** never removed or changed:
 
@@ -47,4 +47,4 @@ Cycle (added)    balances per party at closing
 - Most of 0003's sync design falls away: a read-only order cache and a photo queue remain.
 - Without per-account history, tamper invalidation is replaced by blocking an account and fixing data by hand ([0007](0007-members-devices-admins.md), #50).
 - The `orders` table stays plain state, reshaped as in 0006.
-- **Still open:** money, IDs and timestamps, the event table schema and event format changes. Whether on-phone analysis (0006) is still worth having.
+- **Still open:** money, IDs and timestamps, the event table schema and event format changes.

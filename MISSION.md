@@ -23,12 +23,12 @@ During a cycle, nobody owes anything to another member. Spending only counts as 
 
 ### Scannable receipts
 
-After a shopping trip a member scans the receipt. Taking the photo always works without a connection. Analysing it right away on the way home, without a connection, is nice to have. Otherwise the photo is analysed once the phone reaches the server. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
+After a shopping trip a member scans the receipt. Taking the photo always works without a connection. The photo is analysed on the server, once the phone reaches it. The app reads the individual line items and their prices and books them against the pot. It links each line to the open orders it fulfils. A line that clearly matches an open order closes it on its own, without asking.
 
 The flow:
 
 1. **Take a picture** of the receipt.
-2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment. If the photo can't be analysed yet (no connection and no analysis on the phone), the app keeps it as an icon showing the photo, one icon per photo (for example two shops on one trip). Back home, the buyer taps an icon to continue that photo's flow from here.
+2. **Analysis:** the app analyses it, with a waiting animation if that takes a moment. If the photo can't be analysed yet (no connection), the app keeps it as an icon showing the photo, one icon per photo (for example two shops on one trip). Back home, the buyer taps an icon to continue that photo's flow from here.
 3. **Crop:** in a transition, the picture crops itself to the actual list of line items.
 4. **Marks:** all marks appear at once on the cropped picture: a **green tick** after each line it imported successfully, and a **blue question mark** after each line it is unsure about.
 5. **Morph:** after a short moment the picture morphs into a button for reviewing the questionable lines. A member who has no time can stop here.
