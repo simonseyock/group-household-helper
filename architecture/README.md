@@ -31,6 +31,27 @@ This folder records the architectural decisions behind this project and why they
 
 ![Domain model](domain-model.drawio.svg)
 
+## System context and container diagrams
+
+Two [C4](https://c4model.com/) diagrams show the system from outside. They are plain SVG files, edited as text or in any SVG editor.
+
+- [`system-context.svg`](system-context.svg) (level 1): the people, the devices they use, the app as one box, and the external systems it talks to.
+- [`containers.svg`](containers.svg) (level 2): the parts of the app (containers) inside dashed frames for the devices they run on, and the same external systems.
+
+**Conventions**
+
+- **C4 colours:** people `#08427b`, the software system `#1168bd`, containers `#438dd5`, external systems `#8c8c8c`. Devices are white boxes in level 1 and dashed frames in level 2.
+- **Planned parts** that aren't decided yet are light grey with a dashed border, and so are their arrows. Once decided, they become solid or are removed.
+- **Arrows** say what flows, with the technology in grey brackets, for example "Syncs orders, uploads photos [REST/JSON, home Wi-Fi]".
+- **Software only:** physical things such as the cash box or paper receipts stay out. Outsiders that never appear in bookings stay out too.
+- Each diagram has a title, a subtitle naming its C4 level, and a legend.
+
+**Keep them current:** a PR that adds, removes or changes a person, a device type, a container (or its technology), an external system or a connection between them updates the diagrams in the same PR.
+
+![System context](system-context.svg)
+
+![Containers](containers.svg)
+
 ## Index
 
 | ADR | Title | Status   |

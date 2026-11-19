@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700">
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .person rect, .person circle { fill: #08427b; stroke: #052e56; stroke-width: 1.5; }
+    .person text { fill: #ffffff; }
+    .sys rect { fill: #1168bd; stroke: #0b4884; stroke-width: 1.5; }
+    .sys text { fill: #ffffff; }
+    .cont rect, .cont path, .cont ellipse { fill: #438dd5; stroke: #2e6295; stroke-width: 1.5; }
+    .cont text { fill: #ffffff; }
+    .ext rect { fill: #8c8c8c; stroke: #6b6b6b; stroke-width: 1.5; }
+    .ext text { fill: #ffffff; }
+    .planned rect { fill: #f2f2f2; stroke: #8c8c8c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .planned text { fill: #444444; }
+    .device rect.box { fill: #ffffff; stroke: #6b6b6b; stroke-width: 1.3; }
+    .device .icon { fill: none; stroke: #444444; stroke-width: 1.4; }
+    .device text { fill: #222222; }
+    .node { fill: none; stroke: #6b6b6b; stroke-width: 1.4; stroke-dasharray: 9 5; }
+    .ntext { fill: #333333; }
+    .rel { stroke: #555555; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .rel.dashed { stroke-dasharray: 5 4; }
+    .arrowhead { fill: #555555; }
+    .lbl { fill: #333333; font-size: 11.5px; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tech { font-size: 10.5px; fill: #666666; }
+    .t { font-size: 14.5px; font-weight: bold; }
+    .k { font-size: 10.5px; }
+    .d { font-size: 11.5px; }
+    .title { font-size: 18px; font-weight: bold; fill: #222222; }
+    .sub { font-size: 12px; fill: #555555; }
+    .legend text { fill: #444444; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="700"/>
+  <text class="title" x="24" y="34">Group Household Helper: system context</text>
+  <text class="sub" x="24" y="54">C4 level 1 · who uses the app, on which devices, and what it talks to</text>
+
+  <g class="person">
+    <circle cx="230" cy="92" r="22"/>
+    <rect x="140" y="110" width="180" height="84" rx="18"/>
+    <text x="230" y="140" text-anchor="middle" class="t">Member</text>
+    <text x="230" y="156" text-anchor="middle" class="k">[Person]</text>
+    <text x="230" y="176" text-anchor="middle" class="d">Orders, scans receipts, bids</text>
+  </g>
+  <g class="person">
+    <circle cx="730" cy="92" r="22"/>
+    <rect x="640" y="110" width="180" height="84" rx="18"/>
+    <text x="730" y="140" text-anchor="middle" class="t">Admin</text>
+    <text x="730" y="156" text-anchor="middle" class="k">[Person, a member]</text>
+    <text x="730" y="176" text-anchor="middle" class="d">Settings, reimbursements</text>
+  </g>
+
+  <g class="device">
+    <rect class="box" x="180" y="246" width="250" height="56" rx="10"/>
+<g class="icon"><rect class="icon" x="196" y="264" width="12" height="20" rx="2"/><line class="icon" x1="200" y1="281" x2="204" y2="281"/></g>
+    <text x="222" y="270" class="t">Android phone</text>
+    <text x="222" y="288" class="k">[Device] Android app, works offline</text>
+  </g>
+  <g class="device">
+    <rect class="box" x="520" y="246" width="270" height="56" rx="10"/>
+<g class="icon"><rect class="icon" x="532" y="264" width="12" height="20" rx="2"/><line class="icon" x1="536" y1="281" x2="540" y2="281"/></g>
+<g class="icon"><rect class="icon" x="551" y="268" width="18" height="12" rx="1.5"/><path class="icon" d="M548,284 L572,284"/></g>
+    <text x="582" y="270" class="t">Any browser</text>
+    <text x="582" y="288" class="k">[Device] Phone, tablet or laptop, at home</text>
+  </g>
+
+  <g class="sys">
+    <rect x="300" y="370" width="360" height="118" rx="8"/>
+    <text x="480" y="404" text-anchor="middle" class="t">Group Household Helper</text>
+    <text x="480" y="421" text-anchor="middle" class="k">[Software system]</text>
+    <text x="480" y="446" text-anchor="middle" class="d">Shared pot, orders, receipts and settlement.</text>
+    <text x="480" y="463" text-anchor="middle" class="d">Runs on a household server: Raspberry Pi, NAS or PC.</text>
+  </g>
+
+  <g class="ext">
+    <rect x="40" y="566" width="240" height="88" rx="8"/>
+    <text x="160" y="596" text-anchor="middle" class="t">Pot's online banking</text>
+    <text x="160" y="613" text-anchor="middle" class="k">[External system]</text>
+    <text x="160" y="634" text-anchor="middle" class="d">Bank account mode only</text>
+  </g>
+  <g class="ext">
+    <rect x="360" y="566" width="240" height="88" rx="8"/>
+    <text x="480" y="596" text-anchor="middle" class="t">Members' banking apps</text>
+    <text x="480" y="613" text-anchor="middle" class="k">[External system]</text>
+    <text x="480" y="634" text-anchor="middle" class="d">Pay settlement transfers</text>
+  </g>
+  <g class="planned">
+    <rect x="680" y="566" width="240" height="88" rx="8"/>
+    <text x="800" y="596" text-anchor="middle" class="t">Push service</text>
+    <text x="800" y="613" text-anchor="middle" class="k">[External system, planned]</text>
+    <text x="800" y="634" text-anchor="middle" class="d">Notifications (milestone 4)</text>
+  </g>
+  <g class="planned">
+    <rect x="740" y="384" width="190" height="90" rx="8"/>
+    <text x="835" y="414" text-anchor="middle" class="t">Calendar apps</text>
+    <text x="835" y="431" text-anchor="middle" class="k">[External, planned]</text>
+    <text x="835" y="453" text-anchor="middle" class="d">Household calendar</text>
+  </g>
+
+  <path class="rel" d="M240,194 L290,244"/>
+  <text class="lbl" x="272" y="220" text-anchor="start">Uses</text>
+  <path class="rel" d="M300,194 L560,244"/>
+  <text class="lbl" x="430" y="212" text-anchor="middle">or uses</text>
+  <path class="rel" d="M720,194 L670,244"/>
+  <text class="lbl" x="704" y="222" text-anchor="start">Uses</text>
+  <path class="rel" d="M320,302 L390,368"/>
+  <text class="lbl" x="346" y="330" text-anchor="end">Syncs orders, uploads photos
+    <tspan class="tech" x="346" dy="14">[REST/JSON, home Wi-Fi]</tspan></text>
+  <path class="rel" d="M630,302 L570,368"/>
+  <text class="lbl" x="614" y="332" text-anchor="start">Opens the web UI
+    <tspan class="tech" x="614" dy="14">[HTTP, home network]</tspan></text>
+  <path class="rel" d="M380,488 L190,564"/>
+  <text class="lbl" x="276" y="520" text-anchor="end">SEPA pain.001 file
+    <tspan class="tech" x="276" dy="14">[imported by an admin]</tspan></text>
+  <path class="rel" d="M480,488 L480,564"/>
+  <text class="lbl" x="488" y="530" text-anchor="start">EPC QR code per transfer</text>
+  <path class="rel dashed" d="M600,488 L770,564"/>
+  <text class="lbl" x="690" y="520" text-anchor="start">Sends notifications</text>
+  <path class="rel dashed" d="M660,429 L738,429"/>
+  <text class="lbl" x="699" y="420" text-anchor="middle">iCal feed</text>
+  <g class="legend" transform="translate(24,674)">
+    <rect x="0" y="0" width="16" height="11" fill="#08427b"/><text x="22" y="10">Person</text>
+    <rect x="80" y="0" width="16" height="11" fill="#1168bd"/><text x="102" y="10">Software system</text>
+    <rect x="210" y="0" width="16" height="11" fill="#8c8c8c"/><text x="232" y="10">External system</text>
+    <rect x="340" y="0" width="16" height="11" fill="#f2f2f2" stroke="#8c8c8c" stroke-dasharray="3 2"/><text x="362" y="10">Planned, not decided</text>
+    <rect x="500" y="0" width="16" height="11" fill="#ffffff" stroke="#6b6b6b"/><text x="522" y="10">Device</text>
+  </g>
+</svg>
