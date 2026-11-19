@@ -62,6 +62,7 @@ cd client
 npm install
 npm run web        # Expo dev server in the browser
 npm run typecheck  # TypeScript check
+npm run lint       # ESLint (Expo config), fails on any warning
 npm test           # Jest tests
 ```
 
@@ -135,7 +136,7 @@ If Chromium fails to start on Linux because of missing system libraries, install
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`, with three jobs:
 
 - **Server:** `./gradlew test` (including the Testcontainers tests), then `./gradlew bootJar`, on JDK 25
-- **Client:** `npm ci`, `npm run typecheck`, `npm test` and `npx expo export --platform web`
+- **Client:** `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` and `npx expo export --platform web`
 - **End-to-end:** builds the Compose images, starts the stack and runs the Playwright test
 
 Gradle and npm dependencies are cached. The workflow can also be started by hand from the Actions tab.
