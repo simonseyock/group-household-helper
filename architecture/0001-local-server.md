@@ -6,22 +6,24 @@ Accepted
 
 ## Context
 
-Several members on several devices need a shared, consistent view of the household's pot, receipts and storage, so the data has to live somewhere central. The options were a self-hosted server, a hosted cloud service, a hybrid of both, or phones syncing with each other and no server at all.
+Members on several devices need one shared view of the pot, receipts and storage. Options: self-hosted server, cloud service, hybrid, or phone-to-phone sync without a server.
 
 ## Decision
 
-The first version stores the shared data on a server that the household runs on its own hardware, such as a Raspberry Pi, NAS or home PC. The server is reachable on the home network only. Clients (the Android app and the web UI) talk to that server.
-
-This decision covers where the data lives. It does not rule out using external services for individual features, such as receipt recognition. Each of those is its own decision.
+The shared data lives on a server the household runs on its own hardware (Raspberry Pi, NAS, home PC), reachable on the home network only. The Android app and web UI talk to it. External services for single features (such as receipt recognition) are separate decisions.
 
 ## Rationale
 
-- It's the simplest way to start: no hosting costs, no accounts or multi-tenant handling, and no data from other households to be responsible for.
-- A central server gives every member the same view of the pot and storage, which phone-to-phone sync makes hard.
-- A hosted option can be added later if the project grows beyond single households.
+- Simplest start: no hosting costs, no accounts or multi-tenancy, no other households' data.
+- A central server gives everyone the same view, which phone-to-phone sync makes hard.
+- Hosting can be added later.
 
 ## Consequences
 
-- Someone in the household has to run the server, so installation must be simple (for example a single container).
-- The server can't be reached away from home (for example at the supermarket). [0003](0003-offline-first-sync.md) handles that.
-- Backups are the household's responsibility. The project should make them easy.
+- Installation must be simple (for example one container).
+- Not reachable away from home. [0003](0003-offline-first-sync.md) handles that.
+- Backups are the household's job. The project should make them easy.
+
+## Changelog
+
+- 2026-11-18: Distilled to about half the length. No decision changed. (#40)

@@ -11,8 +11,17 @@ This folder records the architectural decisions behind this project and why they
   - **Decision:** what was decided
   - **Rationale:** why this option over the alternatives
   - **Consequences:** what follows from it, good and bad
-- **Status lifecycle:** an ADR starts as **"Proposed — pending user review"** and becomes **Accepted** once the decision is agreed. Agents may set Accepted themselves, but an ADR only takes effect when it is merged into `main`, and **only the user merges ADR changes into `main`**. Agents never merge them or push them there directly. Later statuses are **Superseded by NNNN** or **Rejected**.
-- Don't rewrite an Accepted decision in place. Write a new ADR that supersedes it.
+  - **Changelog:** only once an Accepted ADR has been changed (see below)
+- **Status lifecycle:** an ADR starts as **"Proposed — pending user review"** and becomes **Accepted** once the decision is agreed. Agents may set Accepted themselves, but an ADR only takes effect when it is merged into `main`, and **only the user merges ADR changes into `main`**. Agents never merge them or push them there directly. A proposal that isn't taken up becomes **Rejected**.
+- **Changing a decision:** edit the ADR in place, including Accepted ones, so each file always states the current decision. There are no superseding ADRs. Every change to an Accepted ADR adds a line to a `## Changelog` section at the end of the file: the date, what changed in a few words, and the PR. The exact earlier wording is in git. If a change affects another ADR, edit that one in place too, with its own changelog line.
+
+  ```markdown
+  ## Changelog
+
+  - 2026-11-18: Solidary bidding happens only at the end of a cycle (was: start or end). See 0008. (#39)
+  ```
+
+- **Keep ADRs short:** aim for under 500 words. State the decision and the reasons that decided it. Leave out restated context from other ADRs, implementation detail that belongs in code or `README.md`, and minor alternatives. Link instead of repeating.
 
 ## Index
 
