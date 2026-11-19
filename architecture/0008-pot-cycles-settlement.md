@@ -22,7 +22,7 @@ The third concept from #15, after [0006](0006-items-orders-receipts.md) (items, 
 **Shares (household setting)**
 
 - **Equal:** joiners carry a part share by days (joined on day 45 of 90 → half). Leavers carry a full share.
-- **Solidary:** after closing, members bid what they carry, in rounds, until the bids cover the total. Only at the end of a cycle. No fallback: if it doesn't add up, members sort it out by talking.
+- **Solidary:** after closing, members bid what they carry, in rounds, until the bids cover the total. Only at the end of a cycle. No fallback: if it doesn't add up, members sort it out by talking. Bids can be paid anonymously into a cash box ([0010](0010-settlement.md)).
 
 **Pot mode (household setting)**
 
@@ -32,7 +32,7 @@ The third concept from #15, after [0006](0006-items-orders-receipts.md) (items, 
   - Reimbursement needs an IBAN. Without one, members are reminded, and the reimbursement waits until it's entered.
 - **Virtual ledger:** at settlement the app calculates transfers between members. The payer gets an EPC QR code (GiroCode) for each transfer. Cash is possible.
 
-**Settlement payments:** each one goes pending → paid → confirmed by the receiver. A settlement can be partly done.
+**Settlement:** closing a cycle starts a settlement ([0010](0010-settlement.md)), which holds the bids and payments. Each payment goes pending → paid → confirmed by the receiver. A settlement can be partly done.
 
 **IBAN:** optional and visible only to its owner, except in the admin export and in the payer's QR code for one payment.
 
@@ -40,9 +40,8 @@ The third concept from #15, after [0006](0006-items-orders-receipts.md) (items, 
 Household settings   pot mode · cycle length · share mode · monthly amount?
 Cycle                start · end · status (running / closed / settled)
 Member (added)       IBAN?
-Bid                  cycle · member · round · amount
 Monthly payment      member · cycle · amount · date
-Settlement payment   cycle · from (member or account) · to · amount · status
+Settlement           see 0010, linked to the cycle
 ReceiptLine (added)  state: … · expired
 ```
 
@@ -72,3 +71,4 @@ ReceiptLine (added)  state: … · expired
 ## Changelog
 
 - 2026-11-19: Monthly payments are assumed and recorded by the app; joiners pay from the next month. See 0009. (#52)
+- 2026-11-19: Bids and settlement payments move to the settlement model; solidary bids can be paid into a cash box. See 0010. (#52)
