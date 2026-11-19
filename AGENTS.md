@@ -14,6 +14,13 @@ The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-hous
 - **Blocked:** if an issue needs a decision only the user can make, comment with a one-line reason and leave it open (add the `blocked` label if it exists). Don't guess.
 - **Ideas:** every line in a user message that starts with `idea:` goes into the ideas issue ([#3](https://github.com/simonseyock/group-household-helper/issues/3)). Add each one as a `- [ ]` item under `## Ideas` in the issue body (`gh issue edit 3 --body-file …`), in the user's own words. Don't elaborate or reinterpret it, and don't treat it as a task to build.
 
+## Milestones
+
+Features are grouped into [GitHub milestones](https://github.com/simonseyock/group-household-helper/milestones). Each milestone is a group of features, such as storage management or the pot.
+
+- **Start with goals.** Work on a milestone always starts by defining its goals: what a household can do once the milestone is reached, in a few sentences. Agree them with the user and write them into the milestone's description before any feature work.
+- **Test first.** Ideally, set up the milestone's acceptance test next, before the features: an end-to-end test in `e2e/` that checks the goals. Until the milestone is reached, mark the test as expected to fail (`test.fail()` in Playwright), so CI stays green and flags the moment it starts passing. The milestone's feature issues then make it pass piece by piece. If a goal can't be tested automatically yet, write manual acceptance steps into the milestone's description instead.
+
 ## Work in your own worktree
 
 The main checkout belongs to the user. Never switch branches, commit, stash or edit files there. Each agent task runs in its own git worktree, a sibling folder of the main checkout:
