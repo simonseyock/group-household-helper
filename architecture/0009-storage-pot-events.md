@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed — pending user review
+Accepted
 
 ## Context
 
