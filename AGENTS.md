@@ -1,7 +1,7 @@
 # AGENTS.md
 
 - Project mission: [MISSION.md](MISSION.md). Read it first.
-- Architecture decisions and their rationale: [architecture/](architecture/). Check there before assuming how a technical choice was made, or before re-deciding one. Agents may set an ADR's status to **Accepted** themselves, typically once the decision has been agreed in discussion with the user. An ADR only takes effect when it reaches `main`, and only the user merges it there (see below).
+- Architecture decisions and their rationale: [architecture/](architecture/). It also holds the domain model diagram, `architecture/domain-model.drawio.svg`, which every PR that changes the domain model updates. Check there before assuming how a technical choice was made, or before re-deciding one. Agents may set an ADR's status to **Accepted** themselves, typically once the decision has been agreed in discussion with the user. An ADR only takes effect when it reaches `main`, and only the user merges it there (see below).
 
 ## Task tracking
 
