@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '@testing-library/react-native';
+import { act, render, screen, userEvent } from '@testing-library/react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -90,4 +90,33 @@ test('shows an error when the orders cannot be loaded', async () => {
   await renderScreen(orders);
 
   expect(await screen.findByText('Could not load orders.')).toBeOnTheScreen();
+});
+
+test('shows a loading indicator, not the empty state, while the orders are loading', async () => {
+  const orders = fakeOrdersRepository();
+  let resolveList: (list: Order[]) => void = () => {};
+  jest.mocked(orders.listOpen).mockReturnValue(
+    new Promise<Order[]>((resolve) => {
+      resolveList = resolve;
+    }),
+  );
+  await renderScreen(orders);
+
+  expect(screen.getByLabelText('Loading orders')).toBeOnTheScreen();
+  expect(screen.queryByText('Nothing to buy right now.')).not.toBeOnTheScreen();
+
+  await act(async () => resolveList([]));
+
+  expect(await screen.findByText('Nothing to buy right now.')).toBeOnTheScreen();
+  expect(screen.queryByLabelText('Loading orders')).not.toBeOnTheScreen();
+});
+
+test('does not show the empty state when the orders cannot be loaded', async () => {
+  const orders = fakeOrdersRepository();
+  jest.mocked(orders.listOpen).mockRejectedValue(new Error('offline'));
+  await renderScreen(orders);
+
+  expect(await screen.findByText('Could not load orders.')).toBeOnTheScreen();
+  expect(screen.queryByText('Nothing to buy right now.')).not.toBeOnTheScreen();
+  expect(screen.queryByLabelText('Loading orders')).not.toBeOnTheScreen();
 });

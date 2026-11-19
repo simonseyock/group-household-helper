@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { Appbar, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
+import { ActivityIndicator, Appbar, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
 
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
@@ -14,12 +14,18 @@ export function OrdersScreen() {
   const [amount, setAmount] = useState('1');
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Whether the open orders have been fetched yet. Until then an empty list
+  // only means "not loaded", not "nothing to buy".
+  const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
 
   const load = useCallback(async () => {
     try {
       setOpenOrders(await orders.listOpen());
+      setListState('loaded');
       setError(null);
     } catch {
+      // A failed reload keeps the list that was already shown.
+      setListState((state) => (state === 'loaded' ? state : 'failed'));
       setError('Could not load orders.');
     }
   }, [orders]);
@@ -92,9 +98,13 @@ export function OrdersScreen() {
           keyExtractor={(order) => order.id}
           ItemSeparatorComponent={Divider}
           ListEmptyComponent={
-            <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
-              Nothing to buy right now.
-            </Text>
+            listState === 'loading' ? (
+              <ActivityIndicator accessibilityLabel="Loading orders" style={{ padding: spacing.md }} />
+            ) : listState === 'loaded' ? (
+              <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
+                Nothing to buy right now.
+              </Text>
+            ) : undefined
           }
           renderItem={({ item: order }) => (
             <List.Item
