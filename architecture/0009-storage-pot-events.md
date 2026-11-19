@@ -53,4 +53,4 @@ Code: [`Transaction`](../server/src/main/java/io/github/simonseyock/grouphouseho
 
 ## Changelog
 
-- 2026-11-19: Sketch links to the code; the cash box is a party; cancelling is a cause instead of a separate field. (#PR)
+- 2026-11-19: Sketch links to the code; the cash box is a party; cancelling is a cause instead of a separate field. (#57)
