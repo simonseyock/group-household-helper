@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .bg { fill: #ffffff; }
+    .person rect, .person circle { fill: #08427b; stroke: #052e56; stroke-width: 1.5; }
+    .person text { fill: #ffffff; }
+    .sys rect { fill: #1168bd; stroke: #0b4884; stroke-width: 1.5; }
+    .sys text { fill: #ffffff; }
+    .cont rect, .cont path, .cont ellipse { fill: #438dd5; stroke: #2e6295; stroke-width: 1.5; }
+    .cont text { fill: #ffffff; }
+    .ext rect { fill: #8c8c8c; stroke: #6b6b6b; stroke-width: 1.5; }
+    .ext text { fill: #ffffff; }
+    .planned rect { fill: #f2f2f2; stroke: #8c8c8c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .planned text { fill: #444444; }
+    .device rect.box { fill: #ffffff; stroke: #6b6b6b; stroke-width: 1.3; }
+    .device .icon { fill: none; stroke: #444444; stroke-width: 1.4; }
+    .device text { fill: #222222; }
+    .node { fill: none; stroke: #6b6b6b; stroke-width: 1.4; stroke-dasharray: 9 5; }
+    .ntext { fill: #333333; }
+    .rel { stroke: #555555; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .rel.dashed { stroke-dasharray: 5 4; }
+    .arrowhead { fill: #555555; }
+    .lbl { fill: #333333; font-size: 11.5px; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tech { font-size: 10.5px; fill: #666666; }
+    .t { font-size: 14.5px; font-weight: bold; }
+    .k { font-size: 10.5px; }
+    .d { font-size: 11.5px; }
+    .title { font-size: 18px; font-weight: bold; fill: #222222; }
+    .sub { font-size: 12px; fill: #555555; }
+    .legend text { fill: #444444; font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1000" height="800"/>
+  <text class="title" x="24" y="34">Group Household Helper: containers</text>
+  <text class="sub" x="24" y="54">C4 level 2 · the parts of the app and the devices they run on</text>
+
+  <g class="person">
+    <circle cx="250" cy="92" r="22"/>
+    <rect x="165" y="110" width="170" height="70" rx="18"/>
+    <text x="250" y="140" text-anchor="middle" class="t">Member</text>
+    <text x="250" y="158" text-anchor="middle" class="k">[Person]</text>
+  </g>
+  <g class="person">
+    <circle cx="760" cy="92" r="22"/>
+    <rect x="675" y="110" width="170" height="70" rx="18"/>
+    <text x="760" y="140" text-anchor="middle" class="t">Admin</text>
+    <text x="760" y="158" text-anchor="middle" class="k">[Person, a member]</text>
+  </g>
+
+  <!-- device: Android phone -->
+  <rect class="node" x="40" y="228" width="280" height="148" rx="12"/>
+  <g class="device">
+<g class="icon"><rect class="icon" x="56" y="240" width="12" height="20" rx="2"/><line class="icon" x1="60" y1="257" x2="64" y2="257"/></g>
+    <text class="ntext t" x="76" y="254">Android phone</text>
+    <text class="ntext k" x="76" y="268">[Device]</text>
+  </g>
+  <g class="cont">
+    <rect x="60" y="282" width="240" height="78" rx="8"/>
+    <text x="180" y="306" text-anchor="middle" class="t">Android app</text>
+    <text x="180" y="322" text-anchor="middle" class="k">[Expo, React Native, SQLite]</text>
+    <text x="180" y="343" text-anchor="middle" class="d">Order cache, receipt photo queue</text>
+  </g>
+
+  <!-- device: browser -->
+  <rect class="node" x="360" y="228" width="320" height="148" rx="12"/>
+  <g class="device">
+<g class="icon"><rect class="icon" x="376" y="240" width="12" height="20" rx="2"/><line class="icon" x1="380" y1="257" x2="384" y2="257"/></g>
+<g class="icon"><rect class="icon" x="395" y="244" width="18" height="12" rx="1.5"/><path class="icon" d="M392,260 L416,260"/></g>
+    <text class="ntext t" x="424" y="254">Any browser</text>
+    <text class="ntext k" x="424" y="268">[Device] Phone, tablet or laptop</text>
+  </g>
+  <g class="cont">
+    <rect x="380" y="282" width="260" height="78" rx="8"/>
+    <text x="510" y="306" text-anchor="middle" class="t">Web UI</text>
+    <text x="510" y="322" text-anchor="middle" class="k">[Expo for web, runs in the browser]</text>
+    <text x="510" y="343" text-anchor="middle" class="d">Mobile first, needs the server</text>
+  </g>
+
+  <!-- device: household server -->
+  <rect class="node" x="40" y="440" width="920" height="176" rx="12"/>
+  <g class="device">
+<g class="icon"><rect class="icon" x="56" y="452" width="18" height="8" rx="1.5"/><rect class="icon" x="56" y="462" width="18" height="8" rx="1.5"/></g>
+    <text class="ntext t" x="82" y="466">Household server</text>
+    <text class="ntext k" x="82" y="480">[Device] Raspberry Pi, NAS or home PC · Docker Compose, arm64 or amd64</text>
+  </g>
+  <g class="cont">
+    <rect x="60" y="500" width="200" height="96" rx="8"/>
+    <text x="160" y="526" text-anchor="middle" class="t">Web server</text>
+    <text x="160" y="542" text-anchor="middle" class="k">[nginx]</text>
+    <text x="160" y="564" text-anchor="middle" class="d">Serves the web UI,</text>
+    <text x="160" y="580" text-anchor="middle" class="d">forwards /api</text>
+  </g>
+  <g class="cont">
+    <rect x="310" y="500" width="230" height="96" rx="8"/>
+    <text x="425" y="526" text-anchor="middle" class="t">API server</text>
+    <text x="425" y="542" text-anchor="middle" class="k">[Spring Boot, Java 25]</text>
+    <text x="425" y="564" text-anchor="middle" class="d">REST API, bookings,</text>
+    <text x="425" y="580" text-anchor="middle" class="d">receipt analysis</text>
+  </g>
+  <g class="cont">
+    <path d="M600,512 L600,584 A70,11 0 0 0 740,584 L740,512"/>
+    <ellipse cx="670" cy="512" rx="70" ry="11"/>
+    <text x="670" y="542" text-anchor="middle" class="t">Database</text>
+    <text x="670" y="558" text-anchor="middle" class="k">[PostgreSQL, Flyway]</text>
+    <text x="670" y="578" text-anchor="middle" class="d">Bookings and state</text>
+  </g>
+  <g class="cont">
+    <rect x="790" y="500" width="150" height="96" rx="8"/>
+    <text x="865" y="526" text-anchor="middle" class="t">Backup</text>
+    <text x="865" y="542" text-anchor="middle" class="k">[scheduled pg_dump]</text>
+    <text x="865" y="564" text-anchor="middle" class="d">Database dumps</text>
+  </g>
+
+  <!-- externals -->
+  <g class="ext">
+    <rect x="40" y="680" width="240" height="80" rx="8"/>
+    <text x="160" y="707" text-anchor="middle" class="t">Pot's online banking</text>
+    <text x="160" y="724" text-anchor="middle" class="k">[External system]</text>
+    <text x="160" y="744" text-anchor="middle" class="d">Bank account mode only</text>
+  </g>
+  <g class="ext">
+    <rect x="330" y="680" width="240" height="80" rx="8"/>
+    <text x="450" y="707" text-anchor="middle" class="t">Members' banking apps</text>
+    <text x="450" y="724" text-anchor="middle" class="k">[External system]</text>
+    <text x="450" y="744" text-anchor="middle" class="d">Pay settlement transfers</text>
+  </g>
+  <g class="planned">
+    <rect x="620" y="680" width="240" height="80" rx="8"/>
+    <text x="740" y="707" text-anchor="middle" class="t">Push service</text>
+    <text x="740" y="724" text-anchor="middle" class="k">[External system, planned]</text>
+    <text x="740" y="744" text-anchor="middle" class="d">Notifications (milestone 4)</text>
+  </g>
+  <g class="planned">
+    <rect x="720" y="262" width="200" height="80" rx="8"/>
+    <text x="820" y="290" text-anchor="middle" class="t">Calendar apps</text>
+    <text x="820" y="307" text-anchor="middle" class="k">[External, planned]</text>
+    <text x="820" y="327" text-anchor="middle" class="d">Household calendar</text>
+  </g>
+
+  <!-- relations -->
+  <path class="rel" d="M230,180 L190,280"/>
+  <text class="lbl" x="196" y="214" text-anchor="end">Uses</text>
+  <path class="rel" d="M290,180 L450,280"/>
+  <text class="lbl" x="372" y="212" text-anchor="start">or uses</text>
+  <path class="rel" d="M740,180 L590,280"/>
+  <text class="lbl" x="676" y="214" text-anchor="start">Uses</text>
+  <path class="rel" d="M150,360 L150,498"/>
+  <text class="lbl" x="158" y="404" text-anchor="start">Syncs, uploads photos
+    <tspan class="tech" x="158" dy="14">[REST/JSON, home Wi-Fi]</tspan></text>
+  <path class="rel" d="M450,360 L230,498"/>
+  <text class="lbl" x="352" y="414" text-anchor="start">Loads the app, calls /api
+    <tspan class="tech" x="352" dy="14">[HTTP, home network]</tspan></text>
+  <path class="rel" d="M260,548 L308,548"/>
+  <text class="lbl" x="284" y="540" text-anchor="middle">/api</text>
+  <path class="rel" d="M540,548 L598,548"/>
+  <text class="lbl" x="569" y="540" text-anchor="middle">JDBC</text>
+  <path class="rel" d="M790,548 L742,548"/>
+  <text class="lbl" x="766" y="540" text-anchor="middle">dumps</text>
+  <path class="rel" d="M360,596 L190,678"/>
+  <text class="lbl" x="262" y="636" text-anchor="end">SEPA pain.001 file
+    <tspan class="tech" x="262" dy="14">[imported by an admin]</tspan></text>
+  <path class="rel" d="M430,596 L445,678"/>
+  <text class="lbl" x="446" y="646" text-anchor="start">EPC QR codes</text>
+  <path class="rel dashed" d="M520,596 L700,678"/>
+  <text class="lbl" x="616" y="634" text-anchor="start">Sends notifications</text>
+  <path class="rel dashed" d="M500,500 C560,440 700,400 780,344"/>
+  <text class="lbl" x="700" y="408" text-anchor="middle">iCal feed</text>
+  <g class="legend" transform="translate(24,780)">
+    <rect x="0" y="0" width="16" height="11" fill="#08427b"/><text x="22" y="10">Person</text>
+    <rect x="80" y="0" width="16" height="11" fill="#1168bd"/><text x="102" y="10">Container</text>
+    <rect x="200" y="0" width="16" height="11" fill="#8c8c8c"/><text x="222" y="10">External system</text>
+    <rect x="330" y="0" width="16" height="11" fill="#f2f2f2" stroke="#8c8c8c" stroke-dasharray="3 2"/><text x="352" y="10">Planned, not decided</text>
+    <rect x="490" y="0" width="16" height="11" fill="#ffffff" stroke="#6b6b6b"/><text x="512" y="10">Device (dashed frame)</text>
+  </g>
+</svg>
