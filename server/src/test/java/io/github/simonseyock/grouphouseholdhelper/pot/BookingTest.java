@@ -50,7 +50,7 @@ class BookingTest {
 
     @Test
     void cycleIdIsEmptyForAStandaloneSettlement() {
-        Booking share = new Booking(UUID.randomUUID(), ANNA_PARTY, new Party.Member(UUID.randomUUID()),
+        Booking share = new Booking(UUID.randomUUID(), new Party.Member(UUID.randomUUID()), ANNA_PARTY,
                 18_000, new Cause.SettlementShare(UUID.randomUUID()), new Actor.App(), AT, null);
 
         assertThat(share.cycleId()).isNull();
@@ -58,10 +58,10 @@ class BookingTest {
 
     @Test
     void cashBoxTotalHasNoMember() {
-        Booking total = new Booking(UUID.randomUUID(), new Party.CashBox(), POT, 240_000,
+        Booking total = new Booking(UUID.randomUUID(), POT, new Party.CashBox(), 240_000,
                 new Cause.SettlementShare(UUID.randomUUID()), BY_ANNA, AT, UUID.randomUUID());
 
-        assertThat(total.from()).isInstanceOf(Party.CashBox.class);
+        assertThat(total.to()).isInstanceOf(Party.CashBox.class);
     }
 
     @Test

@@ -8,12 +8,12 @@ import java.util.UUID;
  * A change in what parties owe each other: value goes from one party to another, whether or not money changes hands
  * at that moment. A purchase, for example, goes from the buyer to the pot and stays a difference until settlement.
  * Bookings are never removed or changed: mistakes are undone by a new booking with a {@link Cause.Cancellation}
- * cause. Balances are derived from all bookings: a member's balance is what they gave minus what they received
- * (ADR 0009).
+ * cause. Balances are derived from all bookings: sending raises a party's balance and receiving lowers it, so a
+ * member's balance is what they sent minus what they received (ADR 0009).
  *
  * @param id the booking's ID
- * @param from who gives the value
- * @param to who receives it
+ * @param from who sends the value; their balance goes up
+ * @param to who receives it; their balance goes down
  * @param amountCents the amount in cents, always more than zero
  * @param cause why it was booked
  * @param by who recorded it

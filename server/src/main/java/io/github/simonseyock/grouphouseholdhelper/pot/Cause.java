@@ -14,7 +14,7 @@ public sealed interface Cause {
         }
     }
 
-    /** A participant's share of a settlement, or the cash box total. */
+    /** A participant's share of a settlement, booked from the recipient to the participant, or the cash box total. */
     record SettlementShare(UUID settlementId) implements Cause {
         public SettlementShare {
             Objects.requireNonNull(settlementId, "settlementId");

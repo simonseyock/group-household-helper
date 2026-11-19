@@ -14,7 +14,7 @@ The fourth part of #15, after [0006](0006-items-orders-receipts.md)–[0008](000
 
 **Pot bookings are events,** never removed or changed. A booking records a change in what parties owe each other, whether or not money changes hands at that moment. A purchase is first only a difference: the buyer is out of pocket until settlement balances it.
 
-- **Two-sided:** value goes from one party to another. A party is a member, a pot or the cash box. One pot for now, but pots have IDs. A member's balance is what they gave minus what they received: positive means the household owes them.
+- **Two-sided:** value goes from one party to another. A party is a member, a pot or the cash box. One pot for now, but pots have IDs. Sending value via a booking raises the sender's balance, and receiving lowers it. A member's balance is what they sent minus what they received: positive means the household owes them.
 - **Linked to who did it:** a member, or the app. Shares paid into a cash box are one total without members ([0010](0010-settlement.md)).
 - **Triggered by actions:** a line matched to an order (green lines by the buyer) or added as a group expense triggers buyer → pot: the buyer gave the household that amount. Settlement shares, reimbursements and transfers are bookings too ([0010](0010-settlement.md)). Bids aren't, because they move no money.
 - **Regular payments are assumed:** in bank account mode, the app records member → pot every payment cycle, which can differ from the settlement cycle. Joiners pay from the next payment cycle.
