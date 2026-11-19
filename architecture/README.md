@@ -33,10 +33,10 @@ This folder records the architectural decisions behind this project and why they
 
 ## System context and container diagrams
 
-Two [C4](https://c4model.com/) diagrams show the system from outside. They are plain SVG files, edited as text or in any SVG editor.
+Two [C4](https://c4model.com/) diagrams show the system from outside. They are plain SVG files, edited as text or in any SVG editor. The number in front of each file name is its zoom level: 0 is the furthest out, and each higher number zooms further in.
 
-- [`system-context.svg`](system-context.svg) (level 1): the people, the devices they use, the app as one box, and the external systems it talks to.
-- [`containers.svg`](containers.svg) (level 2): the parts of the app (containers) inside dashed frames for the devices they run on, and the same external systems.
+- [`0-system-context.svg`](0-system-context.svg) (C4 level 1): the people, the devices they use, the app as one box, and the external systems it talks to.
+- [`1-containers.svg`](1-containers.svg) (C4 level 2): the parts of the app (containers) inside dashed frames for the devices they run on, and the same external systems.
 
 **Conventions**
 
@@ -48,9 +48,9 @@ Two [C4](https://c4model.com/) diagrams show the system from outside. They are p
 
 **Keep them current:** a PR that adds, removes or changes a person, a device type, a container (or its technology), an external system or a connection between them updates the diagrams in the same PR.
 
-![System context](system-context.svg)
+![System context](0-system-context.svg)
 
-![Containers](containers.svg)
+![Containers](1-containers.svg)
 
 ## Index
 
