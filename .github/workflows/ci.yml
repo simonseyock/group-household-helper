@@ -37,7 +37,7 @@ jobs:
         run: ./gradlew bootJar
 
   client:
-    name: Client (typecheck, test, web export)
+    name: Client (typecheck, lint, test, web export)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -51,6 +51,7 @@ jobs:
           cache-dependency-path: client/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test -- --ci
       - run: npx expo export --platform web
 

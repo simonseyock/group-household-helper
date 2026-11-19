@@ -25,6 +25,8 @@ export function OrdersScreen() {
   }, [orders]);
 
   useEffect(() => {
+    // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
 

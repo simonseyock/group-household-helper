@@ -8,7 +8,7 @@ import type { Order, OrdersRepository } from './OrdersRepository';
 import { OrdersScreen } from './OrdersScreen';
 
 /** In-memory OrdersRepository standing in for the API. */
-function fakeOrdersRepository(initial: Array<Pick<Order, 'item' | 'amount'>> = []) {
+function fakeOrdersRepository(initial: Pick<Order, 'item' | 'amount'>[] = []) {
   let nextId = 1;
   const makeOrder = (item: string, amount: number): Order => ({
     id: `order-${nextId++}`,
