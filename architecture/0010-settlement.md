@@ -1,0 +1,52 @@
+# 0010 — Settlement: its own model, for the pot and other payments
+
+## Status
+
+Accepted
+
+## Context
+
+From #15, after storage ([0009](0009-storage-pot-events.md)). [0008](0008-pot-cycles-settlement.md) settles the pot at the end of a cycle. Members also share other costs, for example a washing machine, a holiday or the electricity bill, and solidary payments are normally anonymous. But 0009 links every transaction to a member.
+
+## Decision
+
+**A settlement is its own model.** It can be linked to a pot cycle, or stand alone for other payments.
+
+- **Anyone can start one** and add participants. They don't need to agree.
+- **Recipient:** one or more members, or the pot's bank account. Payments to outsiders (the electricity company) are made by a member or from the pot account. Outsiders never appear in transactions.
+- **Split:** equal, by days (for a pot cycle, see 0008), or solidary.
+- **Paid via:** the pot's bank account, transfers between members (EPC QR code or cash, as in 0008), or a **cash box**.
+
+**Solidary bidding** works as in 0008: rounds until the bids cover the total, no fallback. The server stores the bids, because it has to calculate what's missing. In the app, only the bidder sees their bid. Others see the total covered.
+
+**Cash box:** members put cash into a dedicated physical place. This is the only fully anonymous way. The app only knows the counted total, entered and confirmed by whoever counts it.
+
+**Shares are transactions** ([0009](0009-storage-pot-events.md)). When a settlement is calculated, each participant's share is recorded (Anna → recipient €180). Shares paid into the cash box are recorded as one total, without members.
+
+**Visibility:** purchases and equal-share settlements are visible to all members. Solidary shares and payments are visible only to the payer and the parties involved. With bank transfers or transfers between members, some people (the account holder, admins, the receiver) still see all or part. That's accepted.
+
+**Statuses:** a settlement goes collecting bids (solidary only) → calculated → paid. Each payment goes pending → paid → confirmed by the receiver. For the cash box, the counted total is the confirmation, and the settlement is paid once it covers the total.
+
+```
+Settlement   participants: Members · total · to: Member(s) or Pot
+             split (equal / by days / solidary) · paid via (bank account / transfers / cash box)
+             linked to: Cycle? · started by: Member · status
+Bid          settlement · member · round · amount        (visible only to the bidder)
+Payment      settlement · from · to · amount · status    (or one cash box total)
+```
+
+## Rationale
+
+- **One model for all shared costs:** bidding, transfers and confirmations are the same for a pot cycle and a washing machine.
+- **Cash box:** anonymity is a social promise that bank transfers can't keep. Cash can.
+- **Bids on the server:** without them nobody knows what's missing. Hiding them in the app is enough between people who trust each other.
+- **Shares as transactions:** a balance then shows what each member owes and is owed, and a closed cycle stays frozen without stored balances.
+- **No consent to join:** households agree on costs by talking. The app records the outcome.
+
+## Consequences
+
+- 0008's bids and settlement payments move here. 0009 drops stored cycle balances.
+- Transactions need visibility rules, so API responses can't simply list all of them.
+- Whoever runs the server can read the bids.
+- **Still open:** how cash from the box reaches the recipient.
+- Settlement for other payments belongs to milestone 5 (#48).
