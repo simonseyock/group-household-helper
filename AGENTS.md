@@ -82,6 +82,10 @@ In both the PR description and your reply, give test instructions: the branch na
 
 ADRs follow the same branch → PR flow, and agents may commit them, including with status Accepted, without asking first. **Never merge a PR that adds or changes an ADR, and never push ADR changes to `main` directly.** The user's merge is what makes the decision final.
 
+## Code conventions
+
+- **Units in names:** a number that has a unit always carries the unit in its name, for example `amountCents`, `timeoutSeconds`, `distanceMeters`.
+
 ## Work in tracer bullets
 
 Ship every change as a **tracer bullet**: a small, self-contained slice that runs end-to-end and proves itself with a concrete test (an automated test, a repro command or a runnable check) before the next slice starts.
