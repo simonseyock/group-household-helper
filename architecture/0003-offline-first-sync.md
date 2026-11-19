@@ -33,4 +33,4 @@ The Android app works **offline for the shop**:
 ## Changelog
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
-- 2026-11-19: Offline narrowed to the cached order list and receipt photos (was: local copy of pot, orders and receipts with two-way sync). See 0009. (#PR)
+- 2026-11-19: Offline narrowed to the cached order list and receipt photos (was: local copy of pot, orders and receipts with two-way sync). See 0009. (#52)

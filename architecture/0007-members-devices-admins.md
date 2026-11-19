@@ -47,4 +47,4 @@ Invite   created by: Member · expires at
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
 - 2026-11-18: Solidary bidding happens only at the end of a cycle (was: start or end, as the household chooses). See 0008. (#39)
-- 2026-11-19: Admins block an account and fix data by hand (was: invalidate a tampered account's actions from a point in time). See 0009. (#PR)
+- 2026-11-19: Admins block an account and fix data by hand (was: invalidate a tampered account's actions from a point in time). See 0009. (#52)

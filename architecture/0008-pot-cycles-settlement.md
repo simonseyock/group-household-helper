@@ -71,4 +71,4 @@ ReceiptLine (added)  state: … · expired
 
 ## Changelog
 
-- 2026-11-19: Monthly payments are assumed and recorded by the app; joiners pay from the next month. See 0009. (#PR)
+- 2026-11-19: Monthly payments are assumed and recorded by the app; joiners pay from the next month. See 0009. (#52)
