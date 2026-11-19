@@ -13,9 +13,9 @@ The second concept from #15: who uses the app, how they join, log in and leave, 
 - **Trust:** anyone physically at the space may do all basic tasks. No PINs or passwords for ordinary members.
 - **Joining:** any member can show an invite QR code. Invites expire and work in any browser. Each account records who invited it.
 - **Devices:** an account is bound to the device that scanned the invite. A member can have several devices. A browser is linked by scanning its QR code with an already-bound device. The web UI is mobile first and used at home only.
-- **Admins:** the person who sets up the server is the first admin. Admins can appoint more. They have a password, used only to confirm admin actions. Only admins can show a backup link for a new device, invalidate a tampered account's actions from a point in time (and re-enable it), remove members, and change household settings (pot mode, cycle length, share mode and its bidding time).
+- **Admins:** the person who sets up the server is the first admin. Admins can appoint more. They have a password, used only to confirm admin actions. Only admins can show a backup link for a new device, invalidate a tampered account's actions from a point in time (and re-enable it), remove members, and change household settings (pot mode, cycle length, share mode).
 - **Leaving:** a leaver stays until the current cycle ends and settles with everyone. Then their name is replaced by a number ("Member 7"). Their amounts stay.
-- **Shares:** equal or solidary. With solidary shares, members bid what they put in, in rounds until it fits, at the **start** of a cycle (planned amounts) or at the **end** (actual expenses), as the household chooses. The bidding itself belongs to the pot ADR.
+- **Shares:** equal or solidary. With solidary shares, members bid what they put in, in rounds until it fits, at the end of a cycle. Details in [0008](0008-pot-cycles-settlement.md).
 - **One server, one household:** there's no household entity. A house with several flats runs one instance per flat.
 
 ```
@@ -46,3 +46,4 @@ Invite   created by: Member · expires at
 ## Changelog
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
+- 2026-11-18: Solidary bidding happens only at the end of a cycle (was: start or end, as the household chooses). See 0008. (#39)
