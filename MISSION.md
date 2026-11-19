@@ -62,7 +62,7 @@ Expenses and orders are linked, not two separate tools. When someone scans the r
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network. This is the primary goal. Instances running in the cloud are a future goal.
-- **Android app:** the main client for members. It works **offline-first**: it keeps a local copy of the pot and the open orders and syncs with the server whenever it can reach it. In the supermarket, members read the shopping list from that copy. Receipt photos taken without a connection sync once the phone reaches the server.
+- **Android app:** the main client for members. It works **offline in the shop**: it keeps a copy of the open orders and refreshes it whenever it can reach the server. In the supermarket, members read the shopping list from that copy. Receipt photos taken without a connection sync once the phone reaches the server.
 - **Web UI:** mobile first, served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
