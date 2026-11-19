@@ -28,10 +28,12 @@ The fourth part of #15, after [0006](0006-items-orders-receipts.md)–[0008](000
 **Everything else is plain state,** overwritten without history: desired items, orders, receipts and line states, members (with "joined on" and "left on"), devices, invites.
 
 ```
-Transaction      from: Party · to: Party · amount · cause · by: Member or app · at · cycle · cancels?
-Party            Member or Pot
+Transaction      from: Party · to: Party · amount · cause · by: Member or app · at · cycle?
+Party            Member, Pot or CashBox
 SettingsChange   setting · old · new · by: admin · at
 ```
+
+Code: [`Transaction`](../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Transaction.java), with [`Party`](../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Party.java), [`Cause`](../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Cause.java) and [`Actor`](../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Actor.java). Amounts are plain `long` cents, split with [`Split`](../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Split.java).
 
 ## Rationale
 
@@ -48,3 +50,7 @@ SettingsChange   setting · old · new · by: admin · at
 - Not every member may see every transaction ([0010](0010-settlement.md)).
 - The `orders` table stays plain state, reshaped as in 0006.
 - **Still open:** money, IDs and timestamps, the event table schema and event format changes.
+
+## Changelog
+
+- 2026-11-19: Sketch links to the code; the cash box is a party; cancelling is a cause instead of a separate field. (#PR)
