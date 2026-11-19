@@ -23,6 +23,14 @@ This folder records the architectural decisions behind this project and why they
 
 - **Keep ADRs short:** aim for under 500 words. State the decision and the reasons that decided it. Leave out restated context from other ADRs, implementation detail that belongs in code or `README.md`, and minor alternatives. Link instead of repeating.
 
+## Domain model diagram
+
+[`domain-model.drawio.svg`](domain-model.drawio.svg) shows the domain model: entities, their fields and how they relate, with plain state, immutable events and settings in different colours. It's an SVG with the draw.io diagram embedded, so it displays anywhere and can be edited in [draw.io](https://app.diagrams.net/) (or the draw.io VS Code extension) without exporting.
+
+**Keep it current:** every change to the domain model, in an ADR or in code, updates the diagram in the same PR.
+
+![Domain model](domain-model.drawio.svg)
+
 ## Index
 
 | ADR | Title | Status   |
