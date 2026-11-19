@@ -36,7 +36,7 @@ Invite   created by: Member · expires at
 ## Consequences
 
 - A member who loses their only device needs an admin.
-- Fixing data by hand is its own component (milestone 7, #50). Pot fixes are transactions ([0009](0009-storage-pot-events.md)).
+- Fixing data by hand is its own component (milestone 7, #50). Pot fixes are bookings ([0009](0009-storage-pot-events.md)).
 - The web UI needs a QR camera flow for joining.
 - Admin passwords are stored hashed, and admin actions need a confirmation step.
 - The install guide shows how to run one instance per flat (own Compose project name and port).
@@ -48,3 +48,4 @@ Invite   created by: Member · expires at
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
 - 2026-11-18: Solidary bidding happens only at the end of a cycle (was: start or end, as the household chooses). See 0008. (#39)
 - 2026-11-19: Admins block an account and fix data by hand (was: invalidate a tampered account's actions from a point in time). See 0009. (#52)
+- 2026-11-19: Pot fixes and payments are bookings (was: transactions). See 0009. (#57)
