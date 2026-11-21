@@ -54,6 +54,13 @@ The household keeps a list of basic goods it always wants at home, such as food 
 
 Expenses and orders are linked, not two separate tools. When someone scans the receipt after shopping, that one action charges the pot **and** counts the recognised items towards open orders, fulfilling them when enough has been bought.
 
+### Notifications and calendar
+
+- **Notifications:** the app reminds members of things that need them, such as the reminder about unresolved lines before balancing, bidding rounds, and calendar events.
+- **Calendar:** a shared household calendar for important dates, such as garbage collection, and for scheduling the use of the community space.
+
+The calendar depends on notifications: a date only helps if members are reminded of it.
+
 ## Principles
 
 - **Recording a purchase is as easy and seamless as possible, and every decision the app asks for must be valuable.** The app never asks for something it already knows, and it never makes a question block the user.
