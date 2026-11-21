@@ -85,6 +85,7 @@ ADRs follow the same branch → PR flow, and agents may commit them, including w
 ## Code conventions
 
 - **Units in names:** a number that has a unit always carries the unit in its name, for example `amountCents`, `timeoutSeconds`, `distanceMeters`.
+- **Foreign key names:** a reference to another model always ends with that model's name plus `id`, in database columns (`member_id`, `receipt_line_id`) and in code (`memberId`). A role may come first: `by_member_id`, `cancelled_booking_id`, `cancelledBookingId`. A bare `from_id` or `parent_id` is not allowed.
 
 ## Work in tracer bullets
 
