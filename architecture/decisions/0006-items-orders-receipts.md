@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The first concept from the #15 design discussion: items, and the orders and receipts they connect. Concepts and relations only, not tables or sync. Forces from [MISSION.md](../MISSION.md): households of 5 to 25 people ordering and shopping independently, seamless recording (only ask what's worth asking, never what's known), buyers paying with their own money from receipts that mix household and private items, and offline use ([0003](0003-offline-first-sync.md)).
+The first concept from the #15 design discussion: items, and the orders and receipts they connect. Concepts and relations only, not tables or sync. Forces from [MISSION.md](../../MISSION.md): households of 5 to 25 people ordering and shopping independently, seamless recording (only ask what's worth asking, never what's known), buyers paying with their own money from receipts that mix household and private items, and offline use ([0003](0003-offline-first-sync.md)).
 
 ## Decision
 

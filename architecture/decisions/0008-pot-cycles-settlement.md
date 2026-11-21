@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The third concept from #15, after [0006](0006-items-orders-receipts.md) (items, orders, receipts) and [0007](0007-members-devices-admins.md) (members): how the household's money is tracked and balanced. From [MISSION.md](../MISSION.md): buyers pay with their own money and accounts are balanced in cycles. Each household picks a shared bank account or a virtual ledger. There are no running debts between members, questions never block anyone, and payments use SEPA.
+The third concept from #15, after [0006](0006-items-orders-receipts.md) (items, orders, receipts) and [0007](0007-members-devices-admins.md) (members): how the household's money is tracked and balanced. From [MISSION.md](../../MISSION.md): buyers pay with their own money and accounts are balanced in cycles. Each household picks a shared bank account or a virtual ledger. There are no running debts between members, questions never block anyone, and payments use SEPA.
 
 ## Decision
 
