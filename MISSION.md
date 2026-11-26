@@ -6,7 +6,7 @@ This project builds an app for a **shared household** (flatmates or a family liv
 
 ### One shared pot
 
-The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. Charging the pot is **opt-in**: a purchase only counts as spent once the buyer adds an amount by scanning the receipt. A purchase without an amount means the buyer shopped for the household but doesn't want money for it. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
+The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The pot is **opt-in** for each member: members choose whether they take part in it at all. Charging the pot is opt-in too: a purchase only counts as spent once the buyer adds an amount by scanning the receipt. A purchase without an amount means the buyer shopped for the household but doesn't want money for it. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
 
 The default way to pay is **solidary payment without a bank account**. There is no shared money. At the end of a cycle, members state how much they want to carry, in bidding rounds until the bids cover the total, and the app calculates the transfers between members that even out the bill. A shared bank account that members pay into and buyers are reimbursed from is a future goal, and its features are on hold for now.
 
