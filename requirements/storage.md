@@ -15,4 +15,5 @@ As a member, I want to set up storage places (shelf, fridge) and put each item i
 As a member, I want to add items to the household's storage list with a target amount, so that the household knows how much it wants at home.
 
 - Taken from MISSION.md, not from the walkthrough.
+- The target amount is only a guide. It plays no part in ordering.
 - One-tap ordering is not feasible. Easy ordering of an amount is ORD-4.
