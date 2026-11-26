@@ -12,6 +12,7 @@ As a member, I want to set up storage places (shelf, fridge) and put each item i
 
 **Milestone:** 1. Storage and shopping
 
-As a member, I want to add items to the household's storage list with a target amount, so that ordering them is one tap.
+As a member, I want to add items to the household's storage list with a target amount, so that the household knows how much it wants at home.
 
-- Taken from MISSION.md, not from the walkthrough. Pending confirmation by the user.
+- Taken from MISSION.md, not from the walkthrough.
+- One-tap ordering is not feasible. Easy ordering of an amount is ORD-4.

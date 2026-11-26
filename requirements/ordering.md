@@ -21,3 +21,11 @@ As a member standing at the shelf or the fridge, I want to choose that place in 
 As a member who orders something that's already ordered (penne), I want the app to create no second order, so that it isn't bought twice.
 
 - No feedback is needed.
+
+## ORD-4 · Order two or three of an item easily
+
+**Milestone:** 1. Storage and shopping
+
+As a member ordering an item, I want to order it twice or thrice just as easily as once, no matter whether I found it by search or by choosing its place, so that I don't have to type an amount.
+
+- Replaces the earlier idea of one-tap ordering, which is not feasible.
