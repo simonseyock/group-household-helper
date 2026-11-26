@@ -1,6 +1,7 @@
 # AGENTS.md
 
 - Project mission: [MISSION.md](MISSION.md). Read it first.
+- User stories: [requirements/](requirements/), one file per topic, with stable IDs.
 - Architecture decisions and their rationale: [architecture/](architecture/). It also holds the domain model diagram, `architecture/diagrams/2-domain-model.drawio.svg`, which every PR that changes the domain model updates. It also holds the system context and container diagrams, `architecture/diagrams/0-system-context.svg` and `architecture/diagrams/1-containers.svg`, which every PR that changes people, devices, containers or external systems updates. Check there before assuming how a technical choice was made, or before re-deciding one. Agents may set an ADR's status to **Accepted** themselves, typically once the decision has been agreed in discussion with the user. An ADR only takes effect when it reaches `main`, and only the user merges it there (see below).
 
 ## Task tracking
@@ -18,7 +19,8 @@ The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-hous
 
 Features are grouped into [GitHub milestones](https://github.com/simonseyock/group-household-helper/milestones). Each milestone is a group of features, such as storage management or the pot.
 
-- **Start with goals.** Work on a milestone always starts by defining its goals: what a household can do once the milestone is reached, in a few sentences. Agree them with the user and write them into the milestone's description before any feature work.
+- **Start with user stories.** Work on a milestone always starts by writing its user stories together with the user: who wants what, and why ("As a member who is shopping, I want to tick off items, so that others see what's already bought."). Write them into [requirements/](requirements/), in the user's words, before anything else (conventions in its README), and list the story IDs in the milestone's description with links to the files.
+- **Then goals.** From the user stories, define the milestone's goals: what a household can do once the milestone is reached, in a few sentences. Agree them with the user and write them into the milestone's description before any feature work.
 - **Test first.** Ideally, set up the milestone's acceptance test next, before the features: an end-to-end test in `e2e/` that checks the goals. Until the milestone is reached, mark the test as expected to fail (`test.fail()` in Playwright), so CI stays green and flags the moment it starts passing. The milestone's feature issues then make it pass piece by piece. If a goal can't be tested automatically yet, write manual acceptance steps into the milestone's description instead.
 
 ## Work in your own worktree

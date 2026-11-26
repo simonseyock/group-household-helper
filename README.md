@@ -146,3 +146,4 @@ Gradle and npm dependencies are cached. The workflow can also be started by hand
 - [MISSION.md](MISSION.md): what the project is for and its principles
 - [AGENTS.md](AGENTS.md): how agents (and humans) work on this repo
 - [architecture/](architecture/): architecture decision records (`decisions/`) and diagrams (`diagrams/`)
+- [requirements/](requirements/): user stories, one file per topic
