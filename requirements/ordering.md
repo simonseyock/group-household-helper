@@ -18,8 +18,9 @@ As a member standing at the shelf or the fridge, I want to choose that place in 
 
 **Milestone:** 1. Storage and shopping
 
-As a member about to order an item (penne), I want to see easily on the item whether it's already ordered, so that it isn't ordered twice by accident.
+As a member about to order an item (penne), I want to see easily on the item whether it's already ordered and how many (penne, ordered ×2), so that it isn't ordered twice by accident.
 
+- Tapping an item that's already ordered raises the amount, the same as tapping again in ORD-4.
 - Replaces the earlier version, where the app silently created no second order.
 
 ## ORD-4 · Order more by tapping again
