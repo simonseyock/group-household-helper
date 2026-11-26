@@ -14,13 +14,13 @@ As a member who notices while cooking that several things are running low (penne
 
 As a member standing at the shelf or the fridge, I want to choose that place in the app and pick what's low there (penne on the shelf, mushrooms in the fridge), so that I can order without searching or typing.
 
-## ORD-3 · No double orders
+## ORD-3 · See that an item is already ordered
 
 **Milestone:** 1. Storage and shopping
 
-As a member who orders something that's already ordered (penne), I want the app to create no second order, so that it isn't bought twice.
+As a member about to order an item (penne), I want to see easily on the item whether it's already ordered, so that it isn't ordered twice by accident.
 
-- No feedback is needed.
+- Replaces the earlier version, where the app silently created no second order.
 
 ## ORD-4 · Order more by tapping again
 
