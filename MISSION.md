@@ -51,7 +51,7 @@ The household keeps a list of basic goods it always wants at home, such as food 
 ### Shopping trips
 
 1. **On the way:** the shopper picks the supermarket they're going to, and the shopping list is filtered to what can be bought there.
-2. **Start:** they tap start, which begins the trip. Nobody claims the list: several members can shop at the same time and tick off items from the same list.
+2. **Start:** they tap start, which begins the trip. Nobody claims the list: several members can shop at the same time and tick off items from the same list. Others see that an item was ticked off, but not who ticked it or who is shopping.
 3. **In the shop:** the shopper can tick off items. A ticked item is reported as bought, with no further interaction. Ticking is optional: the app asks nothing in the shop, because the supermarket is busy and the shopper has a basket or bags in hand.
 4. **Finish:** a trip is finished in one of these ways:
    - the shopper confirms the whole shopping list at once at the end
