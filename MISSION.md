@@ -6,7 +6,7 @@ This project builds an app for a **shared household** (flatmates or a family liv
 
 ### One shared pot
 
-The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
+The household has a single common fund. Whoever buys something for the household pays with their own money, and the app records it as spent for the household. Charging the pot is **opt-in**: a purchase only counts as spent once the buyer adds an amount by scanning the receipt. A purchase without an amount means the buyer shopped for the household but doesn't want money for it. The accounts are balanced in **cycles**, for example every three months: at the end of a cycle, each member's share is set against what they spent for the household.
 
 The default way to pay is **solidary payment without a bank account**. There is no shared money. At the end of a cycle, members state how much they want to carry, in bidding rounds until the bids cover the total, and the app calculates the transfers between members that even out the bill. A shared bank account that members pay into and buyers are reimbursed from is a future goal, and its features are on hold for now.
 
@@ -49,7 +49,7 @@ The household keeps a list of basic goods it always wants at home, such as food 
 
 ### Shopping trips
 
-1. **On the way:** the shopper picks the supermarket they're going to.
+1. **On the way:** the shopper picks the supermarket they're going to, and the shopping list is filtered to what can be bought there.
 2. **Start:** they tap start, which begins the trip. Nobody claims the list: several members can shop at the same time and tick off items from the same list.
 3. **In the shop:** the shopper can tick off items. A ticked item is reported as bought, with no further interaction. Ticking is optional: the app asks nothing in the shop, because the supermarket is busy and the shopper has a basket or bags in hand.
 4. **Finish:** a trip is finished in one of these ways:
@@ -58,7 +58,9 @@ The household keeps a list of basic goods it always wants at home, such as food 
    - automatically, 30 minutes after the last tick, if any items were ticked
 5. **Receipt reminder:** if the receipt hasn't been scanned yet, the app sends a notification asking for it.
 
-Open shopping trips are not counted in a cycle.
+Starting a trip and ticking off items work without a connection. The ticks sync once the phone reaches the server.
+
+Open shopping trips are not counted in a cycle. A trip still open when a cycle closes counts in the next one.
 
 ### Pot and orders are one flow
 
@@ -79,7 +81,7 @@ The calendar depends on notifications: a date only helps if members are reminded
 ## Platforms
 
 - **Local server:** runs on hardware the household owns, such as a Raspberry Pi, NAS or home PC, and holds the shared data. It is reachable on the home network. This is the primary goal. Instances running in the cloud are a future goal.
-- **Android app:** the main client for members. It works **offline in the shop**: it keeps a copy of the open orders and refreshes it whenever it can reach the server. In the supermarket, members read the shopping list from that copy. Receipt photos taken without a connection sync once the phone reaches the server.
+- **Android app:** the main client for members. It works **offline in the shop**: it keeps a copy of the open orders and refreshes it whenever it can reach the server. In the supermarket, members read the shopping list from that copy and tick off items, and the ticks sync later. Receipt photos taken without a connection sync once the phone reaches the server.
 - **Web UI:** mobile first, served by the household's server, so members without Android (or at a desk) can take part while at home.
 
 
