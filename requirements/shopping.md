@@ -25,3 +25,19 @@ As a shopper who does nothing more after ticking, I want the trip to finish on i
 As a shopper, I want the shopping list filtered to what can be bought in the supermarket I picked, so that I only see what I can get there.
 
 - From MISSION.md. "The filter can come later."
+
+## SHO-5 · Confirm the whole list at the end
+
+**Milestone:** 1. Storage and shopping
+
+As a shopper, I want to confirm the whole shopping list at once at the end, so that everything counts as bought without ticking each item.
+
+- From MISSION.md, confirmed for milestone 1.
+
+## SHO-6 · Shop offline
+
+**Milestone:** none yet (#74)
+
+As a shopper without a connection in the shop, I want to start a trip and tick off items anyway, so that the ticks reach the others once my phone is back online.
+
+- From MISSION.md. "Offline later."
