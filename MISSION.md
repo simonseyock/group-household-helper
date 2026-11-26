@@ -13,8 +13,9 @@ The default way to pay is **solidary payment without a bank account**. There is 
 At any time anyone can see:
 
 - the balance of the pot
-- what each member has paid in and spent for the household
 - what the money was spent on
+
+Nobody can see who paid how much or who bought what.
 
 During a cycle, nobody owes anything to another member. Spending only counts as spent for the household. Transfers between members exist only at settlement.
 
