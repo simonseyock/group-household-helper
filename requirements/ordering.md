@@ -22,10 +22,12 @@ As a member who orders something that's already ordered (penne), I want the app 
 
 - No feedback is needed.
 
-## ORD-4 · Order two or three of an item easily
+## ORD-4 · Order more by tapping again
 
 **Milestone:** 1. Storage and shopping
 
-As a member ordering an item, I want to order it twice or thrice just as easily as once, no matter whether I found it by search or by choosing its place, so that I don't have to type an amount.
+As a member who has just ordered an item, I want to order it a second or third time by tapping it again, without searching for it or choosing its place again, so that ordering two or three is as quick as ordering one.
+
+- Works the same whether the item was found by search or by choosing its place.
 
 - Replaces the earlier idea of one-tap ordering, which is not feasible.
