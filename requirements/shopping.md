@@ -1,0 +1,27 @@
+# Shopping
+
+## SHO-1 · Start a shopping trip
+
+**Milestone:** 1. Storage and shopping
+
+As a member standing in front of a supermarket (Aldi), I want to start a shopping trip, so that I see what's needed.
+
+## SHO-2 · Tick off items
+
+**Milestone:** 1. Storage and shopping
+
+As a shopper, I want to tick off each item as I put it in the trolley (onions, penne), so that it counts as bought.
+
+## SHO-3 · Trip finishes on its own
+
+**Milestone:** 1. Storage and shopping
+
+As a shopper who does nothing more after ticking, I want the trip to finish on its own, so that I'm done when I leave the shop.
+
+## SHO-4 · Filter the list by supermarket
+
+**Milestone:** none yet (#73)
+
+As a shopper, I want the shopping list filtered to what can be bought in the supermarket I picked, so that I only see what I can get there.
+
+- From MISSION.md. "The filter can come later."
