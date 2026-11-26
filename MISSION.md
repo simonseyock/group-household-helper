@@ -15,7 +15,7 @@ At any time anyone can see:
 - the balance of the pot
 - what the money was spent on
 
-Nobody can see who paid how much or who bought what.
+Nobody can see who paid how much or who bought what, not even admins. Each member sees only their own payments, purchases and balance. At settlement, whoever receives a transfer from another member learns about that one payment, which is accepted. The cash box keeps a payment fully anonymous.
 
 During a cycle, nobody owes anything to another member. Spending only counts as spent for the household. Transfers between members exist only at settlement.
 
