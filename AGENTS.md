@@ -18,7 +18,8 @@ The backlog lives in GitHub Issues at `https://github.com/simonseyock/group-hous
 
 Features are grouped into [GitHub milestones](https://github.com/simonseyock/group-household-helper/milestones). Each milestone is a group of features, such as storage management or the pot.
 
-- **Start with goals.** Work on a milestone always starts by defining its goals: what a household can do once the milestone is reached, in a few sentences. Agree them with the user and write them into the milestone's description before any feature work.
+- **Start with user stories.** Work on a milestone always starts by writing its user stories together with the user: who wants what, and why ("As a member who is shopping, I want to tick off items, so that others see what's already bought."). Write them into the milestone's description, in the user's words, before anything else. How requirements are captured in the long run is still open in #66.
+- **Then goals.** From the user stories, define the milestone's goals: what a household can do once the milestone is reached, in a few sentences. Agree them with the user and write them into the milestone's description before any feature work.
 - **Test first.** Ideally, set up the milestone's acceptance test next, before the features: an end-to-end test in `e2e/` that checks the goals. Until the milestone is reached, mark the test as expected to fail (`test.fail()` in Playwright), so CI stays green and flags the moment it starts passing. The milestone's feature issues then make it pass piece by piece. If a goal can't be tested automatically yet, write manual acceptance steps into the milestone's description instead.
 
 ## Work in your own worktree
