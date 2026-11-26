@@ -32,3 +32,9 @@ As a member who has just ordered an item, I want to order it a second or third t
 - Works the same whether the item was found by search or by choosing its place.
 
 - Replaces the earlier idea of one-tap ordering, which is not feasible.
+
+## ORD-5 · See that an item was just bought
+
+**Milestone:** 1. Storage and shopping
+
+As a member looking at the storage, I want an item that was bought today to show as "just bought" until the end of the day, so that I don't order it again while it's still on its way back from the supermarket.

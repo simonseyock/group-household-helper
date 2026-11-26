@@ -50,6 +50,15 @@ async function expectNotOrdered(page: Page, item: string) {
   await expect(itemEntry(page, item)).not.toContainText('ordered');
 }
 
+/** ORD-5: an item bought today shows as "just bought" until the end of the day. */
+async function expectJustBought(page: Page, item: string) {
+  await expect(itemEntry(page, item)).toContainText('just bought');
+}
+
+async function expectNotJustBought(page: Page, item: string) {
+  await expect(itemEntry(page, item)).not.toContainText('just bought');
+}
+
 // --- Ordering -----------------------------------------------------------------------------------
 
 /** ORD-1: find an item by search. */
@@ -179,10 +188,13 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   await tick(a, onions);
   await tick(a, penne);
 
-  // At the same time, member B sees in storage that onions and penne are no longer ordered.
+  // At the same time, member B sees in storage that onions and penne are no longer ordered, but
+  // just bought (ORD-5), so B doesn't order them again while they're on their way home.
   await openStorage(b);
   await expectNotOrdered(b, onions);
   await expectNotOrdered(b, penne);
+  await expectJustBought(b, onions);
+  await expectJustBought(b, penne);
   await expectOrdered(b, soyCream, 1);
 
   // A does nothing else. The trip is still running after 29 minutes, and finishes on its own
@@ -205,11 +217,20 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   await confirmWholeList(b);
   await expectNoRunningTrip(b);
 
-  // Nothing is ordered any more, for either member.
+  // Nothing is ordered any more, for either member, and everything shows as just bought.
   for (const page of [a, b]) {
     await openStorage(page);
     for (const item of [penne, soyCream, onions, mushrooms]) {
       await expectNotOrdered(page, item);
+      await expectJustBought(page, item);
     }
+  }
+
+  // A day later, "just bought" is gone (ORD-5).
+  await advanceClock(request, 24 * 60);
+  await a.reload();
+  for (const item of [penne, soyCream, onions, mushrooms]) {
+    await expectNotJustBought(a, item);
+    await expectNotOrdered(a, item);
   }
 });
