@@ -38,3 +38,6 @@ As a member who has just ordered an item, I want to order it a second or third t
 **Milestone:** 1. Storage and shopping
 
 As a member looking at the storage, I want an item that was bought today to show as "just bought" until the end of the day, so that I don't order it again while it's still on its way back from the supermarket.
+
+- The end of the day is midnight in the household's local time.
+- Bought means any way an item counts as bought: ticked off, a confirmed list, or (later) a scanned receipt.
