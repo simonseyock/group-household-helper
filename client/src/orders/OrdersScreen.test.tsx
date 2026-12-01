@@ -30,9 +30,6 @@ function fakeOrdersRepository(initial: Pick<Order, 'item' | 'amount'>[] = []) {
   return repository;
 }
 
-// Icons are not under test, and the icon font does not load in Jest.
-const paperSettings = { icon: () => null };
-
 const safeAreaMetrics = {
   frame: { x: 0, y: 0, width: 400, height: 800 },
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
@@ -41,7 +38,7 @@ const safeAreaMetrics = {
 async function renderScreen(orders: OrdersRepository) {
   await render(
     <SafeAreaProvider initialMetrics={safeAreaMetrics}>
-      <PaperProvider theme={lightTheme} settings={paperSettings}>
+      <PaperProvider theme={lightTheme}>
         <RepositoriesProvider value={{ orders }}>
           <OrdersScreen />
         </RepositoriesProvider>

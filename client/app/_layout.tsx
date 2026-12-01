@@ -14,7 +14,7 @@ import { themeFor } from '../src/theme';
 
 // A sub-app opened by URL (a reload or deep link on the web) still gets the start screen below it,
 // so back leads there.
-export const unstable_settings = { initialRouteName: 'index' };
+export const unstable_settings = { anchor: 'index' };
 
 const repositories: Repositories = {
   orders: apiOrdersRepository,
