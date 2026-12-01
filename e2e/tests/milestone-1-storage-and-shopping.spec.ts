@@ -10,12 +10,19 @@
 // like the user stories.
 import { type APIRequestContext, type Page, expect, test } from '@playwright/test';
 
+// --- Start screen -------------------------------------------------------------------------------
+
+/** The app opens on the start screen, which has a big button for each sub-app (#25). */
+async function openSubApp(page: Page, name: 'Buy' | 'Order' | 'Storage') {
+  await page.goto('/');
+  await page.getByRole('link', { name }).click();
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+}
+
 // --- Storage ------------------------------------------------------------------------------------
 
 async function openStorage(page: Page) {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Storage' }).click();
-  await expect(page.getByRole('heading', { name: 'Storage' })).toBeVisible();
+  await openSubApp(page, 'Storage');
 }
 
 /** STO-1: anyone can set up a storage place. */
@@ -61,6 +68,10 @@ async function expectNotJustBought(page: Page, item: string) {
 
 // --- Ordering -----------------------------------------------------------------------------------
 
+async function openOrder(page: Page) {
+  await openSubApp(page, 'Order');
+}
+
 /** ORD-1: find an item by search. */
 async function search(page: Page, query: string) {
   await page.getByRole('searchbox', { name: 'Search items' }).fill(query);
@@ -79,9 +90,8 @@ async function tapToOrder(page: Page, item: string) {
 
 // --- Shopping -----------------------------------------------------------------------------------
 
-async function openShopping(page: Page) {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Shopping' }).click();
+async function openBuy(page: Page) {
+  await openSubApp(page, 'Buy');
 }
 
 /** SHO-1 */
@@ -155,6 +165,7 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
 
   // While cooking, member A notices penne, soy cream and onions are running low and searches
   // for them (ORD-1). Tapping penne twice orders two (ORD-4).
+  await openOrder(a);
   await search(a, penne);
   await tapToOrder(a, penne);
   await tapToOrder(a, penne);
@@ -167,7 +178,7 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   // Member B notices penne and mushrooms are running low and orders by place (ORD-2). On the
   // shelf, B sees penne is already ordered ×2 (ORD-3) and leaves it. In the fridge, B orders
   // mushrooms.
-  await openStorage(b);
+  await openOrder(b);
   await choosePlace(b, shelf);
   await expectOrdered(b, penne, 2);
   await choosePlace(b, fridge);
@@ -178,7 +189,7 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   // Goal 3: shopping trips, ticking off, and both ways a trip finishes.
 
   // Member A starts a trip in front of Aldi (SHO-1) and sees everything that's ordered.
-  await openShopping(a);
+  await openBuy(a);
   await startTrip(a);
   for (const item of [penne, soyCream, onions, mushrooms]) {
     await expect(a.getByRole('checkbox', { name: item })).toBeVisible();
@@ -209,7 +220,7 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   }).toPass({ timeout: 15_000 });
 
   // Member B starts a trip, buys the rest and confirms the whole list at once (SHO-5).
-  await openShopping(b);
+  await openBuy(b);
   await startTrip(b);
   await expect(b.getByRole('checkbox', { name: soyCream })).toBeVisible();
   await expect(b.getByRole('checkbox', { name: mushrooms })).toBeVisible();

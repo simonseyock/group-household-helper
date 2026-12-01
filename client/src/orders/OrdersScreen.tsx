@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { ActivityIndicator, Appbar, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
+import { ActivityIndicator, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
 
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
@@ -56,10 +56,6 @@ export function OrdersScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
-      <Appbar.Header elevated>
-        <Appbar.Content title="Group Household Helper" />
-      </Appbar.Header>
-
       <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
         <Text variant="titleLarge" accessibilityRole="header">
           Open orders
