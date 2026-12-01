@@ -3,7 +3,7 @@ import { userEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
 // The app's real routes and root layout.
-const appDir = path.resolve(__dirname, '../../app');
+const appDir = path.resolve(__dirname, '../app');
 
 const safeAreaMetrics = {
   frame: { x: 0, y: 0, width: 400, height: 800 },
