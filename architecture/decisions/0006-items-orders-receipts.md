@@ -1,4 +1,4 @@
-# 0006 — Domain model: desired items, orders and receipts
+# 0006 — Domain model: storage, orders and receipts
 
 ## Status
 
@@ -6,15 +6,19 @@ Accepted
 
 ## Context
 
-The first concept from the #15 design discussion: items, and the orders and receipts they connect. Concepts and relations only, not tables or sync. Forces from [MISSION.md](../../MISSION.md): households of 5 to 25 people ordering and shopping independently, seamless recording (only ask what's worth asking, never what's known), buyers paying with their own money from receipts that mix household and private items, and offline use ([0003](0003-offline-first-sync.md)).
+The first concept from the #15 design discussion: items, and the orders and receipts they connect. Concepts and relations only, not tables or sync. Forces from [MISSION.md](../../MISSION.md) and the user stories in [requirements/](../../requirements/): households of 5 to 25 people ordering and shopping independently, seamless recording (only ask what's worth asking, never what's known), buyers paying with their own money from receipts that mix household and private items, and offline use ([0003](0003-offline-first-sync.md)).
 
 ## Decision
 
-**Desired items:** a household list of things it wants regularly, editable by anyone. Each has a name, optional details and an optional count that prefills the order amount. Amounts are plain numbers, without units for now. Items can be broad ("Penne") or specific ("Barilla Penne 500g from Lidl"), and a specific purchase fulfils a broad item.
+**Storage places:** anyone can create, rename and delete them (shelf, fridge). When a place is deleted, the person deleting it decides what happens to its items: move them to another place, delete them, or leave them without a place.
 
-**Orders:** refer to a desired item (recurring) or free text (one-time). They have an amount and a status: open, fulfilled or closed by hand. The app doesn't work out substitutes. There's no ticking off in the shop: there, the app only shows open orders.
+**Desired items:** a household list of things it wants regularly, editable by anyone. Each has a name, optional details, a target amount and at most one place. The target amount is only a guide and plays no part in ordering. Amounts are plain numbers, without units for now. Items can be broad ("Penne") or specific ("Barilla Penne 500g from Lidl"), and a specific purchase fulfils a broad item.
 
-**Receipts:** the buyer photographs the receipt, which always works offline. Analysis runs on the server ([0009](0009-storage-pot-events.md)). A receipt is **captured** or **analysed**. Once analysed, it has the area of its line-item list and its lines. A **line** has text, price, quantity, position on the photo, and a state:
+**Orders:** refer to a desired item (recurring) or free text (one-time), with an amount and a status: open, fulfilled or closed by hand. An item has at most one open order. Ordering an item that's already ordered, or tapping it again, raises that order's amount. Each item shows whether it's ordered and how many, and an item whose order was fulfilled today (until midnight, household local time) shows as *just bought*. The app doesn't work out substitutes.
+
+**Shopping trips and ticks:** see [0011](0011-shopping-trips.md). A tick fulfils an order like a receipt line does.
+
+**Receipts:** the buyer photographs the receipt, which always works offline. A receipt can be linked to a shopping trip. Analysis may run on the phone or the server. A receipt is **captured** or **analysed**. Once analysed, it has the area of its line-item list and its lines. A **line** has text, price, quantity, position on the photo, and a state:
 
 - **imported** (green): clearly matches an open order and closes it
 - **unclear** (blue): anything else. Not charged to the pot until resolved, because it may be private.
@@ -27,24 +31,26 @@ A line fulfils at most one order.
 **Matching:** a person confirms every match the app isn't sure of. The suggestion method is pluggable. The app learns receipt texts only when a line fulfils an order for a desired item. Nothing else is learned.
 
 ```
-DesiredItem   name · details? · count?
-Order         DesiredItem or free text · amount · status (open / fulfilled / closed by hand)
-Receipt       photo · buyer · taken at · status (captured / analysed) · list area · lines
+StoragePlace  name
+DesiredItem   name · details? · target amount · place?
+Order         DesiredItem or free text · amount · status (open / fulfilled / closed by hand) · fulfilled at?
+Receipt       photo · buyer · taken at · trip? · status (captured / analysed) · list area · lines
 ReceiptLine   text · price · quantity · position · state · fulfils: Order?
 ```
 
 ## Rationale
 
-- **Count on the item:** ordering is one tap in the usual case.
-- **Shared list plus free text:** no ten spellings of "Penne", and one-time needs don't require editing the list.
-- **People confirm matches:** no rule can tell a household pack of penne from a private one, so rough suggestions are enough.
-- **No ticking off in the shop:** hands are full, and a tick would only sync at home anyway. The receipt already carries the information.
+- **One open order per item:** no duplicate orders, and the amount shown on the item is the whole need.
+- **Places are optional on an item:** deleting a place never forces a decision about every item in it.
+- **People confirm receipt matches:** no rule can tell a household pack of penne from a private one, so rough suggestions are enough.
 - **Clear matches close orders automatically:** a wrong close is harmless (re-order or over-fulfil).
 - **Unclear lines aren't charged on a guess:** a wrong guess costs real money.
 - **Learning only through orders:** every green line traces back to an order someone created.
 
 ## Consequences
 
+- *Just bought* needs the household's time zone.
+- On-phone analysis matches against a stale copy of the orders. Double closes are harmless, and orders created after leaving home stay blue.
 - Receipt recognition needs its own ADR. It must find the list area and line positions.
 - Unresolved lines at balancing belong to the pot ADR.
 - Regular unordered purchases cost a tap each time unless added to the list.
@@ -54,4 +60,4 @@ ReceiptLine   text · price · quantity · position · state · fulfils: Order?
 ## Changelog
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
-- 2026-11-19: Analysis runs only on the server (was: on the phone or the server). See 0009. (#52)
+- 2026-12-01: Storage places. One open order per item; tapping again raises it, and items show *ordered ×n* and *just bought* (was: the count on the item prefills the order, ordering is one tap). Ticking off in the shop moves to 0011 (was: no ticking off in the shop). Receipts can be linked to a trip. (#43)
