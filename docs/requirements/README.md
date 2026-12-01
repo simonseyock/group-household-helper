@@ -1,6 +1,6 @@
 # Requirements
 
-This folder holds the project's user stories: who wants what, and why. They are written together with the user, in the user's words, and are the starting point of every milestone (see [AGENTS.md](../AGENTS.md), Milestones).
+This folder holds the project's user stories: who wants what, and why. They are written together with the user, in the user's words, and are the starting point of every milestone (see [AGENTS.md](../../AGENTS.md), Milestones).
 
 ## Convention
 

@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-From the milestone 1 user stories (SHO-1–3, SHO-5, SHO-7 in [requirements/shopping.md](../../requirements/shopping.md)) and [MISSION.md](../../MISSION.md): members tick off items in the shop, several at the same time, and a shopping trip must finish without anyone having to remember it. Builds on the orders of [0006](0006-items-orders-receipts.md). Ticks carry no money: the pot is only charged through receipts, and only if the buyer wants that.
+From the milestone 1 user stories (SHO-1–3, SHO-5, SHO-7 in [requirements/shopping.md](../../requirements/shopping.md)) and [MISSION.md](../../../MISSION.md): members tick off items in the shop, several at the same time, and a shopping trip must finish without anyone having to remember it. Builds on the orders of [0006](0006-items-orders-receipts.md). Ticks carry no money: the pot is only charged through receipts, and only if the buyer wants that.
 
 ## Decision
 
