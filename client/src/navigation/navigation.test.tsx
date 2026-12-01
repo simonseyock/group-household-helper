@@ -20,15 +20,6 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-// The icon font does not load in Jest, and Paper warns about every icon. Icons are not under test.
-const warn = console.warn;
-beforeAll(() => {
-  jest.spyOn(console, 'warn').mockImplementation((message, ...rest) => {
-    if (typeof message === 'string' && message.includes('icon libraries')) return;
-    warn(message, ...rest);
-  });
-});
-
 test('the app opens on the start screen with a button for each sub-app', async () => {
   const router = await renderRouter(appDir);
 
