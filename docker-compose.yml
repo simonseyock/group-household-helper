@@ -25,6 +25,8 @@ services:
       DB_USER: ${DB_USER:-household}
       DB_PASSWORD: ${DB_PASSWORD:-household}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      # Only the end-to-end tests turn this on (e2e/stack.ts).
+      TEST_CLOCK: ${TEST_CLOCK:-false}
     depends_on:
       db:
         condition: service_healthy
