@@ -4,8 +4,10 @@ test('an order created in the web UI is stored and listed', async ({ page, reque
   // Unique per run, in case the test runs against an existing stack (E2E_BASE_URL).
   const item = `Penne ${Date.now()}`;
 
-  // 1. Open the web UI through the web container (nginx).
+  // 1. Open the web UI through the web container (nginx), and the Order sub-app from the start
+  //    screen.
   await page.goto('/');
+  await page.getByRole('link', { name: 'Order' }).click();
   await expect(page.getByRole('heading', { name: 'Open orders' })).toBeVisible();
 
   // 2. Create the order "Penne × 2".
