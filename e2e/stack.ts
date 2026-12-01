@@ -21,7 +21,8 @@ function freePort(): Promise<number> {
 function compose(project: string, port: number, args: string[]) {
   execFileSync('docker', ['compose', '-p', project, ...args], {
     cwd: repoRoot,
-    env: { ...process.env, WEB_PORT: String(port) },
+    // The test clock lets tests move the server's time forward (POST /api/test/clock/advance).
+    env: { ...process.env, WEB_PORT: String(port), TEST_CLOCK: 'true' },
     stdio: 'inherit',
   });
 }

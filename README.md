@@ -127,7 +127,9 @@ npm test   # downloads Chromium on first run, then builds and starts the stack a
 
 This builds and starts the real Compose stack (`db`, `server`, `web`) under its own project name (`ghh-e2e-<pid>`), on a free port and with a fresh database. It doesn't touch a stack you already have running. Playwright then drives the web UI through nginx in Chromium: it creates an order, reloads, and checks the order through `/api/orders`. Afterwards the stack's containers, volume and built images are removed, whether the test passed or not.
 
-To run the test against a stack that is already up instead, set its address: `E2E_BASE_URL=http://localhost:8080 npm test`. That stack is left running.
+The e2e stack runs with the **test clock** enabled (`TEST_CLOCK=true`), so tests can move the server's time forward with `POST /api/test/clock/advance` (`{"minutes": 30}`) instead of waiting. The endpoint doesn't exist in any other stack. Never enable it for a real household.
+
+To run the test against a stack that is already up instead, set its address: `E2E_BASE_URL=http://localhost:8080 npm test`. That stack is left running. Start it with `TEST_CLOCK=true` for the tests that move the clock.
 
 If Chromium fails to start on Linux because of missing system libraries, install them once with `sudo npx playwright install-deps chromium`.
 

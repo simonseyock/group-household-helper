@@ -4,7 +4,9 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.time.Clock;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,20 +22,23 @@ class OrderRepository {
             rs.getObject("created_at", OffsetDateTime.class).toInstant());
 
     private final JdbcClient jdbc;
+    private final Clock clock;
 
-    OrderRepository(JdbcClient jdbc) {
+    OrderRepository(JdbcClient jdbc, Clock clock) {
         this.jdbc = jdbc;
+        this.clock = clock;
     }
 
     Order create(String item, int amount) {
         return jdbc.sql("""
-                        INSERT INTO orders (id, item, amount)
-                        VALUES (:id, :item, :amount)
+                        INSERT INTO orders (id, item, amount, created_at)
+                        VALUES (:id, :item, :amount, :createdAt)
                         RETURNING id, item, amount, status, created_at
                         """)
                 .param("id", UUID.randomUUID())
                 .param("item", item.trim())
                 .param("amount", amount)
+                .param("createdAt", clock.instant().atOffset(ZoneOffset.UTC))
                 .query(ROW_MAPPER)
                 .single();
     }
