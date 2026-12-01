@@ -4,9 +4,10 @@
 
 **Milestone:** 1. Storage and shopping
 
-As a member, I want to set up storage places (shelf, fridge) and put each item into exactly one place, so that I can find items where they're kept.
+As a member, I want to set up storage places (shelf, fridge) and put each item into one place, so that I can find items where they're kept.
 
-- Anyone can set up places.
+- Anyone can set up, rename and delete places.
+- When a place is deleted, the person deleting it decides for its items: move them to another place, delete them, or leave them without a place. So an item is in at most one place.
 
 ## STO-2 · Add items to the storage list
 

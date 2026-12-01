@@ -72,8 +72,9 @@ Two [C4](https://c4model.com/) diagrams show the system from outside. They are p
 | [0003](decisions/0003-offline-first-sync.md) | Offline-first Android app that syncs at home | Accepted |
 | [0004](decisions/0004-tech-stack.md) | Tech stack: Spring Boot + PostgreSQL backend, Expo client for Android and web | Accepted |
 | [0005](decisions/0005-ui-theme.md) | UI theme: React Native Paper (Material Design 3) with generated light and dark color schemes | Accepted |
-| [0006](decisions/0006-items-orders-receipts.md) | Domain model: desired items, orders and receipts | Accepted |
+| [0006](decisions/0006-items-orders-receipts.md) | Domain model: storage, orders and receipts | Accepted |
 | [0007](decisions/0007-members-devices-admins.md) | Domain model: members, devices and admins | Accepted |
 | [0008](decisions/0008-pot-cycles-settlement.md) | Domain model: pot, cycles and settlement | Accepted |
 | [0009](decisions/0009-storage-pot-events.md) | Storage: pot bookings as events, plain state for the rest | Accepted |
 | [0010](decisions/0010-settlement.md) | Settlement: its own model, for the pot and other payments | Accepted |
+| [0011](decisions/0011-shopping-trips.md) | Domain model: shopping trips and ticks | Accepted |

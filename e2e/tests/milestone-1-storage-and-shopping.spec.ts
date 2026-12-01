@@ -1,7 +1,7 @@
 // Acceptance test for milestone 1, "Storage and shopping" (#43).
 //
 // It walks through the milestone's goals with two members in two browser sessions, following the
-// user stories in requirements/ (STO-*, ORD-*, SHO-*). It is marked test.fail() until the milestone
+// user stories in docs/requirements/ (STO-*, ORD-*, SHO-*). It is marked test.fail() until the milestone
 // is reached: CI stays green while it fails, and flags the moment it starts passing. Then remove
 // test.fail().
 //

@@ -33,7 +33,7 @@ Party            Member, Pot or CashBox
 SettingsChange   setting · old · new · by: admin · at
 ```
 
-Code: [`Booking`](../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Booking.java), with [`Party`](../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Party.java), [`Cause`](../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Cause.java) and [`Actor`](../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Actor.java). Amounts are plain `long` cents, split with [`Split`](../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Split.java).
+Code: [`Booking`](../../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Booking.java), with [`Party`](../../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Party.java), [`Cause`](../../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Cause.java) and [`Actor`](../../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Actor.java). Amounts are plain `long` cents, split with [`Split`](../../../server/src/main/java/io/github/simonseyock/grouphouseholdhelper/pot/Split.java).
 
 ## Rationale
 

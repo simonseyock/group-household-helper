@@ -41,3 +41,13 @@ As a shopper, I want to confirm the whole shopping list at once at the end, so t
 As a shopper without a connection in the shop, I want to start a trip and tick off items anyway, so that the ticks reach the others once my phone is back online.
 
 - From MISSION.md. "Offline later."
+
+## SHO-7 · Undo ticks
+
+**Milestone:** 1. Storage and shopping
+
+As a shopper whose payment failed or who made a mistake, I want to undo a single tick or all ticks of my trip, so that the orders are open again.
+
+- Possible at any time, also after the trip has finished.
+- Everything goes back to what it was. If the item was ordered again in the meantime, the amounts are added to that one open order (×2 undone + ×1 ordered again → ×3).
+- A trip whose ticks are all undone is not kept.

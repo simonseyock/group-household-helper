@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The second concept from #15: who uses the app, how they join, log in and leave, and who can do what. Households of 5 to 25 people change over time ([MISSION.md](../../MISSION.md)), login must not add friction, and every purchase and payment belongs to a member. The server is local ([0001](0001-local-server.md)), the app works offline ([0003](0003-offline-first-sync.md)), and members without Android use the web UI on their phones.
+The second concept from #15: who uses the app, how they join, log in and leave, and who can do what. Households of 5 to 25 people change over time ([MISSION.md](../../../MISSION.md)), login must not add friction, and every purchase and payment belongs to a member. The server is local ([0001](0001-local-server.md)), the app works offline ([0003](0003-offline-first-sync.md)), and members without Android use the web UI on their phones.
 
 ## Decision
 
