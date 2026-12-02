@@ -113,6 +113,7 @@ First check that the PR branch has the Android build (`android:build` in `client
 
    ```bash
    cd client
+   npm ci
    EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:<preview port>/api ANDROID_ABIS=x86_64 npm run android:build
    npm run android:emulator
    ```
