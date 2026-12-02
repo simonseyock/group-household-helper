@@ -18,7 +18,7 @@ The full stack and its rationale are in [docs/architecture/decisions/0004-tech-s
 | Docker with the Compose plugin | Running the full stack (`db`, `server`, `web`, `backup`) |
 | JDK 25 | Building and running the Spring Boot server (`server/`) outside Docker |
 | Node.js (current LTS) with npm | The Expo client (`client/`) |
-| Android SDK (for example via Android Studio) | Building the Android APK locally |
+| Android SDK (command-line tools or Android Studio), see [Android app](#android-app) | Building the Android APK locally and running it on the emulator |
 
 ### Repository layout
 
@@ -111,6 +111,77 @@ The UI uses React Native Paper (Material Design 3). See [ADR 0005](docs/architec
   ```bash
   npm run theme:colors
   ```
+
+### Android app
+
+The Android app is built from the same Expo code as the web UI, locally and without EAS ([ADR 0004](docs/architecture/decisions/0004-tech-stack.md)). `npx expo prebuild` generates the native project in `client/android/`, which isn't committed, and Gradle builds a release APK with the JavaScript bundled in, so it runs without the Expo dev server. The APK is signed with the debug key, which is fine for installing it by hand.
+
+#### One-time setup: SDK and emulator
+
+1. Download the [Android command-line tools](https://developer.android.com/studio#command-line-tools-only) and unpack them so that `~/Android/Sdk/cmdline-tools/latest/bin/` exists. Android Studio installs the SDK in the same place.
+2. Install the packages the build and the emulator need (you'll be asked to accept the SDK licenses):
+
+   ```bash
+   ~/Android/Sdk/cmdline-tools/latest/bin/android sdk install --sdk=$HOME/Android/Sdk \
+     platform-tools platforms/android-37.0 build-tools/37.0.0 \
+     ndk/27.1.12297006 cmake/3.30.5 \
+     emulator system-images/android-36/google_apis/x86_64
+   ```
+
+3. Create a virtual device:
+
+   ```bash
+   ~/Android/Sdk/cmdline-tools/latest/bin/avdmanager create avd -n ghh_api36 \
+     -k "system-images;android-36;google_apis;x86_64" -d pixel_7
+   ```
+
+   Then let it take typing from your computer's keyboard: set `hw.keyboard=yes` in `~/.android/avd/ghh_api36.avd/config.ini` (avdmanager writes `no`). The change applies on the next cold boot (`emulator -avd ghh_api36 -no-snapshot-load`).
+
+   If the emulator keeps suggesting a stylus when you tap a text field, turn stylus handwriting off while it runs: `adb shell settings put secure stylus_handwriting_enabled 0`.
+
+4. Optionally, add the SDK to your shell profile. The scripts below find `~/Android/Sdk` without it.
+
+   ```bash
+   export ANDROID_HOME="$HOME/Android/Sdk"
+   export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+   ```
+
+The emulator needs hardware acceleration (KVM on Linux). JDK 25 is enough for the Gradle build.
+
+#### Build and run on the emulator
+
+```bash
+docker compose up -d --build   # the stack the app talks to, on port 8080
+cd client
+npm run android:build          # builds client/android/app/build/outputs/apk/release/app-release.apk
+npm run android:emulator       # starts the emulator, installs the APK on it and opens the app
+```
+
+- `android:emulator` installs the latest built APK every time it runs. If an emulator is already running, it uses that one. It starts the first virtual device it finds, or the one named in `ANDROID_AVD`. Add `-- --headless` to run it without a window.
+- The server address is fixed at build time for now (#88 makes it a setting in the app). By default it is `http://10.0.2.2:8080/api`, which is the host's port 8080 as seen from the emulator. For a stack on another port or a real phone, set it when building, for example `EXPO_PUBLIC_API_BASE_URL=http://192.168.1.20:8080/api npm run android:build`. The app may use plain HTTP, because the household server runs on the local network without TLS.
+- The first build takes 20 minutes or more, mostly native code for four CPU architectures. Later builds reuse the Gradle cache. For the emulator alone, `ANDROID_ABIS=x86_64 npm run android:build` is much faster, but that APK won't install on most phones.
+- After changing `app.json` or adding a native dependency, regenerate the native project with `npm run android:build -- --clean`.
+
+#### Run on a real phone
+
+The phone must be on the same network as the computer running the stack.
+
+1. Find the computer's address on the local network, for example with `hostname -I` (the first address, such as `192.168.1.20`).
+2. Start the stack (`docker compose up -d --build`) and check from the phone's browser that `http://<address>:8080/` opens the web UI. Ports published by Docker are reachable from the network even with `ufw` active.
+3. Build an APK for all CPU architectures with that address. Don't set `ANDROID_ABIS`.
+
+   ```bash
+   cd client
+   EXPO_PUBLIC_API_BASE_URL=http://<address>:8080/api npm run android:build
+   ```
+
+4. Install it, in one of these ways:
+   - **USB:** on the phone, open *Settings → About phone* and tap *Build number* seven times to turn on the developer options. Then turn on *Settings → System → Developer options → USB debugging*. Connect the phone with a cable, allow the computer when the phone asks, check that `adb devices` lists it, and run `adb install -r android/app/build/outputs/apk/release/app-release.apk`.
+   - **Wi-Fi (Android 11 and newer):** turn on the developer options as above, then *Wireless debugging*. Under *Pair device with pairing code*, run `adb pair <ip>:<port>` with the code shown, then `adb connect <ip>:<port>` with the address shown on the *Wireless debugging* screen, and install with `adb install -r …` as above.
+   - **Without adb:** copy `app-release.apk` to the phone (cable, cloud drive or messenger), open it in the file manager, and allow that app to install unknown apps when Android asks.
+5. Open *Group Household Helper* on the phone.
+
+The APK is signed with the debug key. A later APK signed with another key won't install over it, and you'd have to uninstall the old one first.
 
 ### Test
 
