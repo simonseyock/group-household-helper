@@ -40,7 +40,7 @@ git worktree add ../group-household-helper-worktrees/<branch> -b <branch> origin
   ```
 
   Tear it down with `docker compose -p ghh-<branch> down -v` when you're done, except for the preview stack of an open PR (see below).
-- Once the PR is open, its code review is done and any fixes are pushed (see below), remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
+- After the branch is pushed, the PR is open and its review is posted, remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
 
 ## Commits and pull requests
 
@@ -51,18 +51,31 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
 5. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
-6. Run a code review on the PR, without asking first (details below). Rebuild the preview after pushing review fixes.
+6. Post a code review on the PR, without asking first. Its findings wait for the user's decisions (details below).
 
-### Code review after opening a PR
+### Code review: findings as PR comments, the user decides
 
-Every PR gets one review right after it is opened, docs-only PRs included. In Claude Code, run `/code-review high <PR number>`. It runs locally and posts nothing to GitHub. Other agents review the PR's full diff (`gh pr diff <N>`) for correctness bugs and for breaks of the rules in this file and in `docs/architecture/decisions/`.
+Every PR gets a review, docs-only PRs included. The review posts its findings on the PR. The user decides on them there, and the agent acts on those decisions only when the user asks it to.
 
-- Fix each finding you agree with in a follow-up commit on the same branch, verified like any slice, and push it. If a fix would go beyond the slice, open a new issue for it instead.
-- Don't fix a finding you disagree with. Note it with a one-line reason.
-- Don't fix findings that would change domain types, the architecture or an ADR on your own. Those are design decisions for the user: list them and ask.
-- After the fix commits, review once more if the fixes changed behavior (not for docs or typo fixes). Don't loop: list whatever that second review finds in the PR comment instead of reviewing again.
-- Report the outcome in your reply and as a PR comment: what was fixed, what was left and why, or that the review found nothing.
-- Later commits pushed to the PR in a new task (for example after the user's review) get the same treatment: one review, fixes, at most one more review.
+**1. Post the review.** Right after opening the PR and starting its preview, run `/code-review high <PR number> --comment` in Claude Code, without asking first. It posts each finding as an inline review comment. Other agents review the PR's full diff (`gh pr diff <N>`) for correctness bugs and for breaks of the rules in this file and in `docs/architecture/decisions/`, and post each finding as an inline review comment. Fix nothing at this point. In your reply, say how many findings were posted.
+
+**2. The user decides on GitHub,** on each finding:
+
+- 👍: fix it as suggested.
+- 👎: don't fix it.
+- A reply: do what the reply says. It can change the fix, ask a question or reject the finding.
+- The user can also add their own findings as review comments. Those are to be fixed as written, without a 👍.
+
+**3. Resolve the review when the user asks** ("resolve the review on #N"). In a fresh worktree of the PR branch, go through every unresolved review thread on the PR, with its comments and reactions (GraphQL `pullRequest.reviewThreads`):
+
+- **To fix** (👍, a reply asking for a change, or the user's own finding): fix it in a commit verified like any slice. Reply in the thread with what changed and the commit, then resolve the thread.
+- **Rejected** (👎 or a reply saying so): reply "Won't fix" and resolve the thread.
+- **A question:** answer it in the thread and leave the thread open.
+- **No decision yet** (a review finding with no reaction and no reply): leave it alone and list it in your reply.
+- **Too big for this PR:** open a new issue, link it in the thread and resolve the thread.
+- If 👍 and a reply disagree, follow the reply.
+
+Then push, rebuild the preview, and report in your reply what was fixed, rejected, answered, moved to an issue or is still undecided. Don't start another review on your own; the user asks for one if they want it.
 
 ### Preview stack for every PR
 
