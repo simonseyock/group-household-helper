@@ -78,7 +78,9 @@ EXPO_PUBLIC_API_BASE_URL=http://localhost:8080/api npm run web
 
 #### Client structure
 
-- `app/`: the routes (Expo Router, [ADR 0012](docs/architecture/decisions/0012-client-navigation.md)). The file path is the URL: `app/index.tsx` is the start screen at `/`, and `app/storage/index.tsx` is the Storage sub-app at `/storage`. `app/_layout.tsx` holds the providers and the stack. Route files only re-export a screen from `src/`.
+All client code is under `client/src/`:
+
+- `src/app/`: the routes (Expo Router, [ADR 0012](docs/architecture/decisions/0012-client-navigation.md)). Every file in it becomes a URL: `src/app/index.tsx` is the start screen at `/`, and `src/app/storage/index.tsx` is the Storage sub-app at `/storage`. `src/app/_layout.tsx` holds the providers and the stack. Route files only re-export a screen from a feature folder, so put nothing else in `src/app/`.
 - `src/start/`: the start screen, with one button per sub-app
 - `src/buy/`, `src/storage/`: the Buy and Storage sub-apps (placeholders for now)
 - `src/navigation/`: the app bar and the navigation theme

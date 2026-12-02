@@ -6,11 +6,11 @@ import { useColorScheme } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { RepositoriesProvider, type Repositories } from '../src/data/RepositoriesContext';
-import { AppHeader } from '../src/navigation/AppHeader';
-import { NavigationThemeProvider } from '../src/navigation/NavigationThemeProvider';
-import { apiOrdersRepository } from '../src/orders/apiOrdersRepository';
-import { themeFor } from '../src/theme';
+import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
+import { AppHeader } from '../navigation/AppHeader';
+import { NavigationThemeProvider } from '../navigation/NavigationThemeProvider';
+import { apiOrdersRepository } from '../orders/apiOrdersRepository';
+import { themeFor } from '../theme';
 
 // A sub-app opened by URL (a reload or deep link on the web) still gets the start screen below it,
 // so back leads there.
