@@ -50,7 +50,17 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 2. Commit and push to that branch.
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
-5. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
+5. Run a code review on the PR straight away, without asking first (details below).
+6. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
+
+### Code review after opening a PR
+
+As soon as the PR is open, run `/code-review high <PR number>` in Claude Code (other agents: the closest equivalent review at the same depth). It runs locally and posts nothing to GitHub.
+
+- Fix each finding you agree with in a follow-up commit on the same branch, verified like any slice, and push it. If a fix would go beyond the slice, open a new issue for it instead.
+- Don't fix a finding you disagree with. Note it with a one-line reason.
+- Report the outcome in your reply and as a PR comment: what was fixed, what was left and why, or that the review found nothing.
+- Run the review again after pushing further commits that change behavior. Not needed for docs-only or typo fixes.
 
 ### Preview stack for every PR
 
