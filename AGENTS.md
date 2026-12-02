@@ -95,6 +95,37 @@ WEB_PORT=<free port> docker compose -p ghh-<branch> up -d --build
 - The preview gets its own empty database. Don't copy the user's data into it.
 - Tear it down (`docker compose -p ghh-<branch> down -v`) once the PR is merged or closed, or when the user asks you to. The cleanup at the start of every session (see "Work in your own worktree") removes leftover previews of PRs that are already merged or closed.
 
+### Emulator for a preview, on request
+
+When the user says **"please start emulator for review"**, run the PR's Android app on the emulator, talking to the same server as that PR's preview stack. Do it only on that request, never on your own. It is about the PR this session is working on; if that's unclear, ask which one.
+
+First check that the PR branch has the Android build (`android:build` in `client/package.json`). If it doesn't, say so and stop.
+
+1. The preview stack must be running (start it as above if not). Note its port.
+2. Work in the PR branch's worktree. If it no longer exists, create it from the PR branch (not from `main`):
+
+   ```bash
+   git fetch origin <branch>
+   git worktree add ../group-household-helper-worktrees/<branch> <branch>
+   ```
+
+3. Build the APK against the preview's server, for the emulator's CPU only, check that it really uses the preview's port, and install it, in one chain. Gradle may keep an earlier JavaScript bundle when only the server address changed:
+
+   ```bash
+   cd client
+   npm ci && \
+   EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:<preview port>/api ANDROID_ABIS=x86_64 npm run android:build && \
+   unzip -o -q android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle -d android/build/apk-check && \
+   grep -aq "10.0.2.2:<preview port>/api" android/build/apk-check/assets/index.android.bundle && \
+   npm run android:emulator
+   ```
+
+   `10.0.2.2` is the host as seen from the emulator. The chain installs nothing if a step fails. If only the check failed, build again with `npm run android:build -- --clean` and the same variables, then run the rest of the chain.
+4. `npm run android:emulator` starts the emulator with a window, or uses the one already running, and installs the APK. The emulator is shared by all sessions and worktrees, and only one version of the app fits on it: installing replaces another PR's app. If the app is already on a running emulator, uninstall it first (`adb uninstall io.github.simonseyock.grouphouseholdhelper`), so no data from another build stays.
+5. A first build in a worktree takes a while. Run it in the background and tell the user it has started.
+6. Once the app is open, tell the user which PR, which commit and which server it is connected to. The emulator stays running until the user closes it.
+7. After pushing new commits to the PR, rebuild the preview as usual. If the emulator has this PR's app, also rebuild and reinstall the APK the same way, or tell the user it now runs an older commit than the preview.
+
 ### PR size limit: 1200 lines
 
 A PR changes at most **1200 lines of code and configuration**, counting added plus removed lines. Files nobody reviews line by line don't count: lockfiles (`package-lock.json`), SVGs and other images, binaries (for example the Gradle wrapper JAR), generated files (for example `client/src/theme/colors.ts` and the generated API client `*.gen.ts`), exports such as `client/openapi.json`, build output and prose docs (`*.md`). Check the count before opening a PR:
