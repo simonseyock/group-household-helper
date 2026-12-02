@@ -43,7 +43,10 @@ async function addItem(page: Page, item: string, place: string, target: number) 
   await page.getByRole('button', { name: 'Save item' }).click();
 }
 
-/** An item in the storage views. Its accessible name starts with the item's name. */
+/**
+ * An item in the Order sub-app, the only place that shows *ordered ×n* and *just bought* (ORD-3,
+ * ORD-5). Its accessible name starts with the item's name.
+ */
 function itemEntry(page: Page, item: string) {
   return page.getByRole('listitem').filter({ hasText: item });
 }
@@ -199,9 +202,9 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
   await tick(a, onions);
   await tick(a, penne);
 
-  // At the same time, member B sees in storage that onions and penne are no longer ordered, but
+  // At the same time, member B sees in Order that onions and penne are no longer ordered, but
   // just bought (ORD-5), so B doesn't order them again while they're on their way home.
-  await openStorage(b);
+  await openOrder(b);
   await expectNotOrdered(b, onions);
   await expectNotOrdered(b, penne);
   await expectJustBought(b, onions);
@@ -230,7 +233,7 @@ test('milestone 1: two members set up storage, order, and shop at the same time'
 
   // Nothing is ordered any more, for either member, and everything shows as just bought.
   for (const page of [a, b]) {
-    await openStorage(page);
+    await openOrder(page);
     for (const item of [penne, soyCream, onions, mushrooms]) {
       await expectNotOrdered(page, item);
       await expectJustBought(page, item);
