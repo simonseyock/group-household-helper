@@ -109,17 +109,18 @@ First check that the PR branch has the Android build (`android:build` in `client
    git worktree add ../group-household-helper-worktrees/<branch> <branch>
    ```
 
-3. Build the APK against the preview's server, for the emulator's CPU only, and check that it really uses the preview's port. Gradle may keep an earlier JavaScript bundle when only the server address changed:
+3. Build the APK against the preview's server, for the emulator's CPU only, check that it really uses the preview's port, and install it, in one chain. Gradle may keep an earlier JavaScript bundle when only the server address changed:
 
    ```bash
    cd client
    npm ci && \
    EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:<preview port>/api ANDROID_ABIS=x86_64 npm run android:build && \
-   unzip -p android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle | grep -q "10.0.2.2:<preview port>/api"
+   unzip -p android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle | grep -q "10.0.2.2:<preview port>/api" && \
+   npm run android:emulator
    ```
 
-   `10.0.2.2` is the host as seen from the emulator. If the check fails, build again with `npm run android:build -- --clean` and the same variables.
-4. Install it with `npm run android:emulator`, only after the build and the check passed. It starts the emulator with a window, or uses the one already running. The emulator is shared by all sessions and worktrees, and only one version of the app fits on it: installing replaces another PR's app. If the app is already on a running emulator, uninstall it first (`adb uninstall io.github.simonseyock.grouphouseholdhelper`), so no data from another build stays.
+   `10.0.2.2` is the host as seen from the emulator. The chain installs nothing if a step fails. If only the check failed, build again with `npm run android:build -- --clean` and the same variables, then run the rest of the chain.
+4. `npm run android:emulator` starts the emulator with a window, or uses the one already running, and installs the APK. The emulator is shared by all sessions and worktrees, and only one version of the app fits on it: installing replaces another PR's app. If the app is already on a running emulator, uninstall it first (`adb uninstall io.github.simonseyock.grouphouseholdhelper`), so no data from another build stays.
 5. A first build in a worktree takes a while. Run it in the background and tell the user it has started.
 6. Once the app is open, tell the user which PR, which commit and which server it is connected to. The emulator stays running until the user closes it.
 7. After pushing new commits to the PR, rebuild the preview as usual. If the emulator has this PR's app, also rebuild and reinstall the APK the same way, or tell the user it now runs an older commit than the preview.
