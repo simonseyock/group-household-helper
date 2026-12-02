@@ -115,7 +115,8 @@ First check that the PR branch has the Android build (`android:build` in `client
    cd client
    npm ci && \
    EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:<preview port>/api ANDROID_ABIS=x86_64 npm run android:build && \
-   unzip -p android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle | grep -q "10.0.2.2:<preview port>/api" && \
+   unzip -o -q android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle -d android/build/apk-check && \
+   grep -aq "10.0.2.2:<preview port>/api" android/build/apk-check/assets/index.android.bundle && \
    npm run android:emulator
    ```
 
