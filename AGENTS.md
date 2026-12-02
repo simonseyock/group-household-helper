@@ -102,7 +102,14 @@ When the user says **"please start emulator for review"**, run the PR's Android 
 First check that the PR branch has the Android build (`android:build` in `client/package.json`). If it doesn't, say so and stop.
 
 1. The preview stack must be running (start it as above if not). Note its port.
-2. In the PR branch's worktree (use it if it still exists, otherwise create one for that branch), build the APK against the preview's server, for the emulator's CPU only:
+2. In the PR branch's worktree, build the APK against the preview's server, for the emulator's CPU only:
+
+   If the worktree no longer exists, create it from the PR branch (not from `main`):
+
+   ```bash
+   git fetch origin <branch>
+   git worktree add ../group-household-helper-worktrees/<branch> <branch>
+   ```
 
    ```bash
    cd client
