@@ -40,7 +40,8 @@ git worktree add ../group-household-helper-worktrees/<branch> -b <branch> origin
   ```
 
   Tear it down with `docker compose -p ghh-<branch> down -v` when you're done, except for the preview stack of an open PR (see below).
-- After the branch is pushed, the PR is open and its review is posted, remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
+- Keep the worktree while its PR is open, so follow-up commits (for example when resolving the review) can reuse it.
+- **Clean up at the start of every session.** Before other work, check each worktree under `../group-household-helper-worktrees/`: if its branch's PR is merged or closed (`gh pr list --head <branch> --state all`), tear down its preview stack (see below) and remove the worktree (`git worktree remove <path>`), keeping the branch. Leave a worktree with uncommitted or unpushed changes alone and mention it to the user.
 
 ## Commits and pull requests
 
@@ -87,12 +88,12 @@ When you open a PR, or push new commits to one, run the branch's full stack loca
 WEB_PORT=<free port> docker compose -p ghh-<branch> up -d --build
 ```
 
-- Build it from the pushed commit, before you remove the worktree. The containers keep running after the worktree is gone.
+- Build it from the pushed commit.
 - Pick a port nobody is using (check with `ss -ltn`), and keep the same port when you rebuild after follow-up commits.
 - Wait until `http://localhost:<port>/` and `http://localhost:<port>/api/orders` respond before posting the link.
 - End your reply with the link, for example `Preview: http://localhost:18080/`. Use the same link in the PR description's test instructions, next to the commands for running the stack themselves.
 - The preview gets its own empty database. Don't copy the user's data into it.
-- Tear it down (`docker compose -p ghh-<branch> down -v`) once the PR is merged or closed, or when the user asks you to. When you start new work, remove leftover previews of PRs that are already merged or closed.
+- Tear it down (`docker compose -p ghh-<branch> down -v`) once the PR is merged or closed, or when the user asks you to. The cleanup at the start of every session (see "Work in your own worktree") removes leftover previews of PRs that are already merged or closed.
 
 ### PR size limit: 1200 lines
 
