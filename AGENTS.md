@@ -120,7 +120,8 @@ First check that the PR branch has the Android build (`android:build` in `client
    `10.0.2.2` is the host as seen from the emulator. Gradle may keep an earlier JavaScript bundle when only the server address changed, so check that the APK really uses the preview's port before reporting it: `unzip -p android/app/build/outputs/apk/release/app-release.apk assets/index.android.bundle | grep -c "10.0.2.2:<preview port>/api"` must not print `0`. If it does, build again with `npm run android:build -- --clean` (same environment variables) and install with `npm run android:emulator`. `android:emulator` starts the emulator with a window, or uses the one already running, and installs the APK.
    The emulator is shared by all sessions and worktrees, and only one version of the app fits on it: installing replaces another PR's app. If the app is already on a running emulator, uninstall it first (`adb uninstall io.github.simonseyock.grouphouseholdhelper`), so no data from another build stays.
 3. A first build in a worktree takes a while. Run it in the background and tell the user it has started.
-4. Once the app is open, tell the user which PR and which server it is connected to. The emulator stays running until the user closes it.
+4. Once the app is open, tell the user which PR, which commit and which server it is connected to. The emulator stays running until the user closes it.
+5. After pushing new commits to the PR, rebuild the preview as usual. If the emulator has this PR's app, also rebuild and reinstall the APK the same way, or tell the user it now runs an older commit than the preview.
 
 ### PR size limit: 1200 lines
 
