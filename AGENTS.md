@@ -68,7 +68,7 @@ Every PR gets a review, docs-only PRs included. The review posts its findings on
 - A reply: do what the reply says. It can change the fix, ask a question or reject the finding.
 - The user can also add their own findings as review comments, without the `AI AGENT:` prefix. Those are to be fixed as written, without a 👍.
 
-**3. Resolve the review when the user asks** ("resolve the review on #N"). In a fresh worktree of the PR branch, go through every unresolved review thread on the PR, with its comments and reactions (GraphQL `pullRequest.reviewThreads`):
+**3. Resolve the review when the user asks** ("resolve the review on #N"). Work in the worktree of the PR branch: use it if it still exists, otherwise create one for that branch. Go through every unresolved review thread on the PR, with its comments and reactions (GraphQL `pullRequest.reviewThreads`):
 
 - **To fix** (👍, a reply asking for a change, or the user's own finding): fix it in a commit verified like any slice. Reply in the thread with what changed and the commit, then resolve the thread.
 - **Rejected** (👎 or a reply saying so): reply "Won't fix" and resolve the thread.
