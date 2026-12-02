@@ -2,7 +2,7 @@ import { act, render, screen, userEvent } from '@testing-library/react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { RepositoriesProvider } from '../data/RepositoriesContext';
+import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
 import { lightTheme } from '../theme';
 import type { Order, OrdersRepository } from './OrdersRepository';
 import { OrdersScreen } from './OrdersScreen';
@@ -39,7 +39,8 @@ async function renderScreen(orders: OrdersRepository) {
   await render(
     <SafeAreaProvider initialMetrics={safeAreaMetrics}>
       <PaperProvider theme={lightTheme}>
-        <RepositoriesProvider value={{ orders }}>
+        {/* The orders screen uses only the orders repository. */}
+        <RepositoriesProvider value={{ orders } as Repositories}>
           <OrdersScreen />
         </RepositoriesProvider>
       </PaperProvider>
