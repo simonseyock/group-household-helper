@@ -99,6 +99,8 @@ WEB_PORT=<free port> docker compose -p ghh-<branch> up -d --build
 
 When the user says **"please start emulator for review"**, run the PR's Android app on the emulator, talking to the same server as that PR's preview stack. Do it only on that request, never on your own. It is about the PR this session is working on; if that's unclear, ask which one.
 
+First check that the PR branch has the Android build (`android:build` in `client/package.json`). If it doesn't, say so and stop.
+
 1. The preview stack must be running (start it as above if not). Note its port.
 2. In the PR branch's worktree (use it if it still exists, otherwise create one for that branch), build the APK against the preview's server, for the emulator's CPU only:
 
@@ -111,8 +113,6 @@ When the user says **"please start emulator for review"**, run the PR's Android 
    `10.0.2.2` is the host as seen from the emulator. `android:emulator` starts the emulator with a window, or uses the one already running, and installs the APK, replacing whatever version of the app was on it.
 3. A first build in a worktree takes 15–20 minutes. Run it in the background and tell the user it has started.
 4. Once the app is open, tell the user which PR and which server it is connected to. The emulator stays running until the user closes it.
-
-If the PR branch doesn't have `npm run android:build` yet, say so instead of building.
 
 ### PR size limit: 1200 lines
 
