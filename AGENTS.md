@@ -95,6 +95,25 @@ WEB_PORT=<free port> docker compose -p ghh-<branch> up -d --build
 - The preview gets its own empty database. Don't copy the user's data into it.
 - Tear it down (`docker compose -p ghh-<branch> down -v`) once the PR is merged or closed, or when the user asks you to. The cleanup at the start of every session (see "Work in your own worktree") removes leftover previews of PRs that are already merged or closed.
 
+### Emulator for a preview, on request
+
+When the user says **"please start emulator for review"**, run the PR's Android app on the emulator, talking to the same server as that PR's preview stack. Do it only on that request, never on your own. It is about the PR this session is working on; if that's unclear, ask which one.
+
+1. The preview stack must be running (start it as above if not). Note its port.
+2. In the PR branch's worktree (use it if it still exists, otherwise create one for that branch), build the APK against the preview's server, for the emulator's CPU only:
+
+   ```bash
+   cd client
+   EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:<preview port>/api ANDROID_ABIS=x86_64 npm run android:build
+   npm run android:emulator
+   ```
+
+   `10.0.2.2` is the host as seen from the emulator. `android:emulator` starts the emulator with a window, or uses the one already running, and installs the APK, replacing whatever version of the app was on it.
+3. A first build in a worktree takes 15–20 minutes. Run it in the background and tell the user it has started.
+4. Once the app is open, tell the user which PR and which server it is connected to. The emulator stays running until the user closes it.
+
+If the PR branch doesn't have `npm run android:build` yet, say so instead of building.
+
 ### PR size limit: 1200 lines
 
 A PR changes at most **1200 lines of code and configuration**, counting added plus removed lines. Files nobody reviews line by line don't count: lockfiles (`package-lock.json`), SVGs and other images, binaries (for example the Gradle wrapper JAR), generated files (for example `client/src/theme/colors.ts` and the generated API client `*.gen.ts`), exports such as `client/openapi.json`, build output and prose docs (`*.md`). Check the count before opening a PR:
