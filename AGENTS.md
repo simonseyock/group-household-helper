@@ -40,7 +40,7 @@ git worktree add ../group-household-helper-worktrees/<branch> -b <branch> origin
   ```
 
   Tear it down with `docker compose -p ghh-<branch> down -v` when you're done, except for the preview stack of an open PR (see below).
-- After the branch is pushed and the PR is open, remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
+- Once the PR is open, its code review is done and any fixes are pushed (see below), remove the worktree (`git worktree remove <path>`) and keep the branch, so follow-up commits can go into a fresh worktree of it.
 
 ## Commits and pull requests
 
@@ -50,17 +50,19 @@ Commit each finished, verified slice without pausing to ask. Never push straight
 2. Commit and push to that branch.
 3. Open a PR against `main` that references the issue (`Closes #N`).
 4. Leave the PR open for the user to review and merge. Don't self-merge.
-5. Run a code review on the PR straight away, without asking first (details below).
-6. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
+5. Start a preview stack of the PR branch so the user can look at it straight away (details below), and put its link in your reply.
+6. Run a code review on the PR, without asking first (details below). Rebuild the preview after pushing review fixes.
 
 ### Code review after opening a PR
 
-As soon as the PR is open, run `/code-review high <PR number>` in Claude Code (other agents: the closest equivalent review at the same depth). It runs locally and posts nothing to GitHub.
+Every PR gets one review right after it is opened, docs-only PRs included. In Claude Code, run `/code-review high <PR number>`. It runs locally and posts nothing to GitHub. Other agents review the PR's full diff (`gh pr diff <N>`) for correctness bugs and for breaks of the rules in this file and in `docs/architecture/decisions/`.
 
 - Fix each finding you agree with in a follow-up commit on the same branch, verified like any slice, and push it. If a fix would go beyond the slice, open a new issue for it instead.
 - Don't fix a finding you disagree with. Note it with a one-line reason.
+- Don't fix findings that would change domain types, the architecture or an ADR on your own. Those are design decisions for the user: list them and ask.
+- After the fix commits, review once more if the fixes changed behavior (not for docs or typo fixes). Don't loop: list whatever that second review finds in the PR comment instead of reviewing again.
 - Report the outcome in your reply and as a PR comment: what was fixed, what was left and why, or that the review found nothing.
-- Run the review again after pushing further commits that change behavior. Not needed for docs-only or typo fixes.
+- Later commits pushed to the PR in a new task (for example after the user's review) get the same treatment: one review, fixes, at most one more review.
 
 ### Preview stack for every PR
 
