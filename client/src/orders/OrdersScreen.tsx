@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
 
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
 import type { Order } from './OrdersRepository';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 
 export function OrdersScreen() {
   const { orders } = useRepositories();
   const { colors, spacing } = useAppTheme();
-  const { t } = useTranslation();
+  const { t } = useAppTranslation();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');
   const [amount, setAmount] = useState('1');

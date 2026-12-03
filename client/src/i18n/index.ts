@@ -5,9 +5,9 @@ import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import de from './locales/de.json';
-import en from './locales/en.json';
-import es from './locales/es.json';
+import { de } from './locales/de';
+import { en } from './locales/en';
+import { es } from './locales/es';
 
 export const languages = ['en', 'de', 'es'] as const;
 export type Language = (typeof languages)[number];
@@ -19,12 +19,6 @@ export const languageNames: Record<Language, string> = { en: 'English', de: 'Deu
 const STORAGE_KEY = 'language';
 
 const i18n = createInstance();
-
-declare module 'i18next' {
-  interface CustomTypeOptions {
-    resources: { translation: typeof en };
-  }
-}
 
 export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (languages as readonly string[]).includes(value);

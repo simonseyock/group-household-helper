@@ -3,7 +3,6 @@
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useColorScheme } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -15,6 +14,7 @@ import { NavigationThemeProvider } from '../navigation/NavigationThemeProvider';
 import { apiOrdersRepository } from '../orders/apiOrdersRepository';
 import { apiStoragePlacesRepository } from '../storage/apiStoragePlacesRepository';
 import { themeFor } from '../theme';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 
 // A sub-app opened by URL (a reload or deep link on the web) still gets the start screen below it,
 // so back leads there.
@@ -27,7 +27,7 @@ const repositories: Repositories = {
 
 export default function RootLayout() {
   const theme = themeFor(useColorScheme());
-  const { t } = useTranslation();
+  const { t } = useAppTranslation();
   useEffect(() => {
     restoreLanguage();
   }, []);

@@ -1,16 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import i18n, { chooseLanguage, detectLanguage, restoreLanguage } from '.';
-import de from './locales/de.json';
-import en from './locales/en.json';
-import es from './locales/es.json';
-
-/** All keys of a locale file, e.g. "storage.addPlace". */
-function keys(messages: object, prefix = ''): string[] {
-  return Object.entries(messages).flatMap(([key, value]) =>
-    typeof value === 'object' ? keys(value, `${prefix}${key}.`) : [`${prefix}${key}`],
-  );
-}
+import { de } from './locales/de';
+import { en } from './locales/en';
+import { es } from './locales/es';
 
 /** The {{placeholders}} in every text, so translations keep them. */
 function placeholders(messages: object): Record<string, string[]> {
@@ -39,8 +32,8 @@ test.each([
 test.each([
   ['de', de],
   ['es', es],
-])('%s has exactly the English keys and placeholders', (_, messages) => {
-  expect(keys(messages).sort()).toEqual(keys(en).sort());
+])('%s keeps the English placeholders in every text', (_, messages) => {
+  // Missing or extra keys are compile errors (Messages); placeholders inside a text are checked here.
   expect(placeholders(messages)).toEqual(placeholders(en));
 });
 

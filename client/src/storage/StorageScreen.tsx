@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import {
   ActivityIndicator,
@@ -16,6 +15,7 @@ import {
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
 import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlace } from './StoragePlacesRepository';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 
 /**
  * Which form is open: one for a new place, or one for an existing place. Only one edit is possible at a
@@ -27,7 +27,7 @@ type Editing = { kind: 'new' } | { kind: 'existing'; place: StoragePlace } | nul
 export function StorageScreen() {
   const { storagePlaces } = useRepositories();
   const { colors, spacing } = useAppTheme();
-  const { t } = useTranslation();
+  const { t } = useAppTranslation();
   const [places, setPlaces] = useState<StoragePlace[]>([]);
   const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
   // Problems with the list itself, shown above it. Form errors are shown in the form.
@@ -172,7 +172,7 @@ function PlaceForm({
   onCancel: () => void;
 }) {
   const { spacing } = useAppTheme();
-  const { t } = useTranslation();
+  const { t } = useAppTranslation();
   const [name, setName] = useState(initialName);
   const [busy, setBusy] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);

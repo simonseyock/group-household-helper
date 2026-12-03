@@ -86,7 +86,7 @@ All client code is under `client/src/`:
 - `src/storage/`: the Storage sub-app: storage places (screen, plus the `StoragePlacesRepository` interface it uses for data access)
 - `src/navigation/`: the app bar and the navigation theme
 - `src/orders/`: the orders feature (screen, plus the `OrdersRepository` interface it uses for data access)
-- `src/i18n/`: the app's languages ([ADR 0013](docs/architecture/decisions/0013-client-languages.md)). `locales/en.json` holds every text; `de.json` and `es.json` must have the same keys. Screens get texts with `useTranslation()`.
+- `src/i18n/`: the app's languages ([ADR 0013](docs/architecture/decisions/0013-client-languages.md)). `locales/en.ts` holds every text, and `de.ts` and `es.ts` are typed to have the same keys. Screens get texts with the typed `useAppTranslation()`, never with react-i18next directly.
 - `src/data/RepositoriesContext.tsx`: provides the repositories to all features. Each platform or test supplies its own implementations (ADR 0004).
 - `src/api/`: the API client. `generated/` is generated code, so don't edit it by hand.
 

@@ -1,13 +1,13 @@
 import type { ComponentProps } from 'react';
 import { Link, type Href } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Icon, Surface, Text } from 'react-native-paper';
 
 import { useAppTheme } from '../theme';
+import { useAppTranslation, type MessageKey } from '../i18n/useAppTranslation';
 
 type SubApp = {
-  titleKey: 'subApps.buy' | 'subApps.order' | 'subApps.storage';
+  titleKey: Extract<MessageKey, `subApps.${string}`>;
   href: Href;
   icon: ComponentProps<typeof Icon>['source'];
 };
@@ -22,7 +22,7 @@ const subApps: SubApp[] = [
 /** The screen the app opens on: big buttons, one for each sub-app. */
 export function StartScreen() {
   const { colors, spacing } = useAppTheme();
-  const { t } = useTranslation();
+  const { t } = useAppTranslation();
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}

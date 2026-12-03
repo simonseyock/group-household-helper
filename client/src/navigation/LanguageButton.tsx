@@ -1,19 +1,18 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useWindowDimensions } from 'react-native';
 import { Button, Dialog, List, Menu, Portal } from 'react-native-paper';
 
-import { chooseLanguage, isLanguage, languageNames, languages, type Language } from '../i18n';
+import { chooseLanguage, languageNames, languages, type Language } from '../i18n';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 
 /** From this window width on (Material's medium width), the languages open as a dropdown, below as a dialog. */
 const DROPDOWN_MIN_WIDTH_DP = 600;
 
 /** A small button in the app bar showing the current language, to switch it (ADR 0013). */
 export function LanguageButton() {
-  const { t, i18n } = useTranslation();
+  const { t, language: current } = useAppTranslation();
   const { width } = useWindowDimensions();
   const [open, setOpen] = useState(false);
-  const current = isLanguage(i18n.language) ? i18n.language : 'en';
 
   const choose = (language: Language) => {
     setOpen(false);
