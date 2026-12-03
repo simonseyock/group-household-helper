@@ -5,18 +5,17 @@
 // Usage: npm run android:build
 //        npm run android:build -- --clean     regenerate android/ from scratch (after changing app.json or native dependencies)
 //
+// The server address isn't part of the build: the app asks for it on first launch (#88).
+//
 // Environment:
-//   EXPO_PUBLIC_API_BASE_URL  server API the app talks to, fixed at build time (default: the host's
-//                             port 8080 as seen from the emulator, http://10.0.2.2:8080/api)
-//   ANDROID_ABIS              CPU architectures to build, comma-separated (default: all four).
-//                             `x86_64` is enough for the emulator and builds much faster.
+//   ANDROID_ABIS  CPU architectures to build, comma-separated (default: all four).
+//                 `x86_64` is enough for the emulator and builds much faster.
 import { androidDir, androidHome, apkPath, clientDir, run } from './android-sdk.mjs';
 
 const clean = process.argv.includes('--clean');
 const env = {
   ...process.env,
   ANDROID_HOME: androidHome(),
-  EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://10.0.2.2:8080/api',
   CI: '1', // keeps `expo prebuild` from asking questions
 };
 
@@ -31,4 +30,4 @@ if (process.env.ANDROID_ABIS) {
 }
 run('./gradlew', gradleArgs, { cwd: androidDir, env });
 
-console.log(`\nBuilt ${apkPath}\nServer API: ${env.EXPO_PUBLIC_API_BASE_URL}`);
+console.log(`\nBuilt ${apkPath}`);
