@@ -109,6 +109,18 @@ class StoragePlacesApiIntegrationTest {
     }
 
     @Test
+    void unicodeSpacesCountAsBlankAndAreTrimmed() throws Exception {
+        create("\u00a0\u2003").andExpect(status().isBadRequest());
+        create("\u00a0Shelf\u2003").andExpect(status().isCreated()).andExpect(jsonPath("$.name").value("Shelf"));
+    }
+
+    @Test
+    void rejectsANameLongerThan100Characters() throws Exception {
+        create("x".repeat(101)).andExpect(status().isBadRequest());
+        create("x".repeat(100)).andExpect(status().isCreated());
+    }
+
+    @Test
     void unknownPlaceIsNotFound() throws Exception {
         String unknown = UUID.randomUUID().toString();
 

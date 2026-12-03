@@ -44,24 +44,10 @@
             }
           },
           "404": {
-            "description": "No such place",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/StoragePlace"
-                }
-              }
-            }
+            "description": "No such place"
           },
           "409": {
-            "description": "Another place already has this name, ignoring case",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/StoragePlace"
-                }
-              }
-            }
+            "description": "Another place already has this name, ignoring case"
           }
         }
       },
@@ -141,14 +127,7 @@
             }
           },
           "409": {
-            "description": "Another place already has this name, ignoring case",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/StoragePlace"
-                }
-              }
-            }
+            "description": "Another place already has this name, ignoring case"
           }
         }
       }
@@ -257,7 +236,9 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "(?sU).*\\S.*"
           }
         },
         "required": [

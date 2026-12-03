@@ -64,14 +64,12 @@ export type RenameStoragePlaceErrors = {
     /**
      * No such place
      */
-    404: StoragePlace;
+    404: unknown;
     /**
      * Another place already has this name, ignoring case
      */
-    409: StoragePlace;
+    409: unknown;
 };
-
-export type RenameStoragePlaceError = RenameStoragePlaceErrors[keyof RenameStoragePlaceErrors];
 
 export type RenameStoragePlaceResponses = {
     /**
@@ -109,10 +107,8 @@ export type CreateStoragePlaceErrors = {
     /**
      * Another place already has this name, ignoring case
      */
-    409: StoragePlace;
+    409: unknown;
 };
-
-export type CreateStoragePlaceError = CreateStoragePlaceErrors[keyof CreateStoragePlaceErrors];
 
 export type CreateStoragePlaceResponses = {
     /**

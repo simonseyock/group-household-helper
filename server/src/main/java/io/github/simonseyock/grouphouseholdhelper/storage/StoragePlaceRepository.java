@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Storage places as plain state (ADR 0009). A name that another place already has, ignoring case, makes
+ * Storage places as plain state (ADR 0009). Names come trimmed from {@link StoragePlaceRequest#trimmedName()}. A name that another place already has, ignoring case, makes
  * {@link #create} and {@link #rename} throw {@link org.springframework.dao.DuplicateKeyException}.
  */
 @Repository
@@ -37,7 +37,7 @@ class StoragePlaceRepository {
                         RETURNING id, name
                         """)
                 .param("id", UuidV7.next())
-                .param("name", name.trim())
+                .param("name", name)
                 .param("createdAt", clock.instant().atOffset(ZoneOffset.UTC))
                 .query(ROW_MAPPER)
                 .single();
@@ -46,7 +46,7 @@ class StoragePlaceRepository {
     Optional<StoragePlace> rename(UUID id, String name) {
         return jdbc.sql("UPDATE storage_places SET name = :name WHERE id = :id RETURNING id, name")
                 .param("id", id)
-                .param("name", name.trim())
+                .param("name", name)
                 .query(ROW_MAPPER)
                 .optional();
     }
