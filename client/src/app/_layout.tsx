@@ -10,6 +10,7 @@ import { RepositoriesProvider, type Repositories } from '../data/RepositoriesCon
 import { AppHeader } from '../navigation/AppHeader';
 import { NavigationThemeProvider } from '../navigation/NavigationThemeProvider';
 import { apiOrdersRepository } from '../orders/apiOrdersRepository';
+import { apiStoragePlacesRepository } from '../storage/apiStoragePlacesRepository';
 import { themeFor } from '../theme';
 
 // A sub-app opened by URL (a reload or deep link on the web) still gets the start screen below it,
@@ -18,6 +19,7 @@ export const unstable_settings = { anchor: 'index' };
 
 const repositories: Repositories = {
   orders: apiOrdersRepository,
+  storagePlaces: apiStoragePlacesRepository,
 };
 
 export default function RootLayout() {

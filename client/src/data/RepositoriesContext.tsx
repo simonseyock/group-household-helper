@@ -1,9 +1,11 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { OrdersRepository } from '../orders/OrdersRepository';
+import type { StoragePlacesRepository } from '../storage/StoragePlacesRepository';
 
 /** All data access the features use. Each platform (or a test) provides its own implementations. */
 export interface Repositories {
   orders: OrdersRepository;
+  storagePlaces: StoragePlacesRepository;
 }
 
 const RepositoriesContext = createContext<Repositories | null>(null);

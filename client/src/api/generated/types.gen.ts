@@ -4,6 +4,15 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type StoragePlaceRequest = {
+    name: string;
+};
+
+export type StoragePlace = {
+    id: string;
+    name: string;
+};
+
 export type CreateOrderRequest = {
     item: string;
     amount: number;
@@ -16,6 +25,99 @@ export type Order = {
     status: 'open' | 'fulfilled';
     createdAt: string;
 };
+
+export type DeleteStoragePlaceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/storage-places/{id}';
+};
+
+export type DeleteStoragePlaceErrors = {
+    /**
+     * No such place
+     */
+    404: unknown;
+};
+
+export type DeleteStoragePlaceResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteStoragePlaceResponse = DeleteStoragePlaceResponses[keyof DeleteStoragePlaceResponses];
+
+export type RenameStoragePlaceData = {
+    body: StoragePlaceRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/storage-places/{id}';
+};
+
+export type RenameStoragePlaceErrors = {
+    /**
+     * No such place
+     */
+    404: unknown;
+    /**
+     * Another place already has this name, ignoring case
+     */
+    409: unknown;
+};
+
+export type RenameStoragePlaceResponses = {
+    /**
+     * Renamed
+     */
+    200: StoragePlace;
+};
+
+export type RenameStoragePlaceResponse = RenameStoragePlaceResponses[keyof RenameStoragePlaceResponses];
+
+export type ListStoragePlacesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/storage-places';
+};
+
+export type ListStoragePlacesResponses = {
+    /**
+     * OK
+     */
+    200: Array<StoragePlace>;
+};
+
+export type ListStoragePlacesResponse = ListStoragePlacesResponses[keyof ListStoragePlacesResponses];
+
+export type CreateStoragePlaceData = {
+    body: StoragePlaceRequest;
+    path?: never;
+    query?: never;
+    url: '/storage-places';
+};
+
+export type CreateStoragePlaceErrors = {
+    /**
+     * Another place already has this name, ignoring case
+     */
+    409: unknown;
+};
+
+export type CreateStoragePlaceResponses = {
+    /**
+     * Created
+     */
+    201: StoragePlace;
+};
+
+export type CreateStoragePlaceResponse = CreateStoragePlaceResponses[keyof CreateStoragePlaceResponses];
 
 export type ListOrdersData = {
     body?: never;

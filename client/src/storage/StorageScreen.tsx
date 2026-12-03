@@ -1,6 +1,248 @@
-import { Placeholder } from '../navigation/Placeholder';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Button,
+  Dialog,
+  Divider,
+  HelperText,
+  List,
+  Portal,
+  Text,
+  TextInput,
+} from 'react-native-paper';
 
-/** The Storage sub-app: storage places and the items in them. Filled by #79. */
+import { useRepositories } from '../data/RepositoriesContext';
+import { useAppTheme } from '../theme';
+import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlace } from './StoragePlacesRepository';
+
+/**
+ * Which form is open: one for a new place, or one for an existing place. Only one edit is possible at a
+ * time: while a form is open, "Add place" and the other places are disabled.
+ */
+type Editing = { kind: 'new' } | { kind: 'existing'; place: StoragePlace } | null;
+
+/** The Storage sub-app: anyone can set up, rename and delete storage places (STO-1). */
 export function StorageScreen() {
-  return <Placeholder text="Storage places and their items will be here." />;
+  const { storagePlaces } = useRepositories();
+  const { colors, spacing } = useAppTheme();
+  const [places, setPlaces] = useState<StoragePlace[]>([]);
+  const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
+  // Problems with the list itself, shown above it. Form errors are shown in the form.
+  const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Editing>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  // Only the latest load may update the list, so a slow older response can't overwrite a newer one.
+  const latestLoad = useRef(0);
+
+  const load = useCallback(async () => {
+    const thisLoad = ++latestLoad.current;
+    try {
+      const loaded = await storagePlaces.list();
+      if (thisLoad !== latestLoad.current) return;
+      setPlaces(loaded);
+      setListState('loaded');
+    } catch {
+      if (thisLoad !== latestLoad.current) return;
+      setListState((state) => (state === 'loaded' ? state : 'failed'));
+      setNotice('Could not load the storage places.');
+    }
+  }, [storagePlaces]);
+
+  useEffect(() => {
+    // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load();
+  }, [load]);
+
+  const open = (next: Editing) => {
+    setEditing(next);
+    setFormError(null);
+  };
+
+  /** Runs a change, then closes the form and reloads. On failure the form stays open with the error. */
+  const change = async (action: () => Promise<unknown>, failure: string) => {
+    try {
+      await action();
+      open(null);
+      setNotice(null);
+      await load();
+    } catch (e) {
+      if (e instanceof PlaceNotFoundError) {
+        // Someone else deleted the place: there is nothing left to edit.
+        open(null);
+        setNotice(e.message);
+        await load();
+      } else {
+        setFormError(e instanceof PlaceNameTakenError ? e.message : failure);
+      }
+    }
+  };
+
+  const retry = () => {
+    setNotice(null);
+    setListState('loading');
+    load();
+  };
+
+  return (
+    <View style={[styles.fill, { backgroundColor: colors.background }]}>
+      <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
+        {editing?.kind === 'new' ? (
+          <PlaceForm
+            error={formError}
+            onSave={(name) => change(() => storagePlaces.create(name), 'Could not save the place.')}
+            onCancel={() => open(null)}
+          />
+        ) : (
+          <Button
+            mode="contained"
+            icon="plus"
+            style={styles.addButton}
+            disabled={editing !== null}
+            onPress={() => open({ kind: 'new' })}
+          >
+            Add place
+          </Button>
+        )}
+
+        <HelperText type="error" visible={notice !== null} accessibilityRole="alert">
+          {notice}
+        </HelperText>
+
+        <FlatList
+          data={places}
+          keyExtractor={(place) => place.id}
+          ItemSeparatorComponent={Divider}
+          ListEmptyComponent={
+            listState === 'loading' ? (
+              <ActivityIndicator accessibilityLabel="Loading storage places" style={{ padding: spacing.md }} />
+            ) : listState === 'loaded' ? (
+              <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
+                No storage places yet.
+              </Text>
+            ) : (
+              <Button mode="outlined" icon="refresh" style={styles.addButton} onPress={retry}>
+                Try again
+              </Button>
+            )
+          }
+          renderItem={({ item: place }) =>
+            editing?.kind === 'existing' && editing.place.id === place.id ? (
+              <PlaceForm
+                initialName={place.name}
+                error={formError}
+                onSave={(name) => change(() => storagePlaces.rename(place.id, name), 'Could not rename the place.')}
+                onDelete={() => change(() => storagePlaces.delete(place.id), 'Could not delete the place.')}
+                onCancel={() => open(null)}
+              />
+            ) : (
+              <List.Item
+                title={place.name}
+                accessibilityRole="button"
+                accessibilityLabel={place.name}
+                accessibilityHint="Rename or delete this place"
+                disabled={editing !== null}
+                left={(props) => <List.Icon {...props} icon="archive-outline" />}
+                right={(props) => <List.Icon {...props} icon="pencil-outline" />}
+                onPress={() => open({ kind: 'existing', place })}
+              />
+            )
+          }
+        />
+      </View>
+    </View>
+  );
 }
+
+/** Name field with save and cancel, plus delete (after a confirmation) for an existing place. */
+function PlaceForm({
+  initialName = '',
+  error,
+  onSave,
+  onDelete,
+  onCancel,
+}: {
+  initialName?: string;
+  error: string | null;
+  onSave: (name: string) => Promise<void>;
+  onDelete?: () => Promise<void>;
+  onCancel: () => void;
+}) {
+  const { spacing } = useAppTheme();
+  const [name, setName] = useState(initialName);
+  const [busy, setBusy] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const canSave = name.trim().length > 0 && !busy;
+
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await action();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const save = () => {
+    if (canSave) run(() => onSave(name.trim()));
+  };
+
+  const confirmDelete = () => {
+    setConfirmingDelete(false);
+    if (onDelete) run(onDelete);
+  };
+
+  return (
+    <View style={{ gap: spacing.sm, paddingVertical: spacing.sm }}>
+      <View>
+        <TextInput
+          mode="outlined"
+          label="Place"
+          placeholder="e.g. Fridge"
+          accessibilityLabel="Place"
+          autoFocus
+          maxLength={100}
+          value={name}
+          onChangeText={setName}
+          onSubmitEditing={save}
+        />
+        <HelperText type="error" visible={error !== null} accessibilityRole="alert">
+          {error}
+        </HelperText>
+      </View>
+      <View style={[styles.formButtons, { gap: spacing.sm }]}>
+        <Button mode="contained" onPress={save} disabled={!canSave} loading={busy}>
+          Save place
+        </Button>
+        <Button mode="text" onPress={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        {onDelete ? (
+          <Button mode="text" icon="delete-outline" onPress={() => setConfirmingDelete(true)} disabled={busy}>
+            Delete place
+          </Button>
+        ) : null}
+      </View>
+      <Portal>
+        <Dialog visible={confirmingDelete} onDismiss={() => setConfirmingDelete(false)}>
+          <Dialog.Title>Delete {initialName}?</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">The place is deleted for the whole household.</Text>
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={() => setConfirmingDelete(false)}>Keep</Button>
+            <Button onPress={confirmDelete}>Delete</Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  content: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  addButton: { alignSelf: 'flex-start' },
+  formButtons: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+});

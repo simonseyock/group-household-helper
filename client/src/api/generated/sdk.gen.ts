@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateOrderData, CreateOrderResponses, GetOrderData, GetOrderResponses, ListOrdersData, ListOrdersResponses } from './types.gen';
+import type { CreateOrderData, CreateOrderResponses, CreateStoragePlaceData, CreateStoragePlaceErrors, CreateStoragePlaceResponses, DeleteStoragePlaceData, DeleteStoragePlaceErrors, DeleteStoragePlaceResponses, GetOrderData, GetOrderResponses, ListOrdersData, ListOrdersResponses, ListStoragePlacesData, ListStoragePlacesResponses, RenameStoragePlaceData, RenameStoragePlaceErrors, RenameStoragePlaceResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,31 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+export const deleteStoragePlace = <ThrowOnError extends boolean = false>(options: Options<DeleteStoragePlaceData, ThrowOnError>): RequestResult<DeleteStoragePlaceResponses, DeleteStoragePlaceErrors, ThrowOnError> => (options.client ?? client).delete<DeleteStoragePlaceResponses, DeleteStoragePlaceErrors, ThrowOnError>({ url: '/storage-places/{id}', ...options });
+
+export const renameStoragePlace = <ThrowOnError extends boolean = false>(options: Options<RenameStoragePlaceData, ThrowOnError>): RequestResult<RenameStoragePlaceResponses, RenameStoragePlaceErrors, ThrowOnError> => (options.client ?? client).put<RenameStoragePlaceResponses, RenameStoragePlaceErrors, ThrowOnError>({
+    url: '/storage-places/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * All storage places, sorted by name
+ */
+export const listStoragePlaces = <ThrowOnError extends boolean = false>(options?: Options<ListStoragePlacesData, ThrowOnError>): RequestResult<ListStoragePlacesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListStoragePlacesResponses, unknown, ThrowOnError>({ url: '/storage-places', ...options });
+
+export const createStoragePlace = <ThrowOnError extends boolean = false>(options: Options<CreateStoragePlaceData, ThrowOnError>): RequestResult<CreateStoragePlaceResponses, CreateStoragePlaceErrors, ThrowOnError> => (options.client ?? client).post<CreateStoragePlaceResponses, CreateStoragePlaceErrors, ThrowOnError>({
+    url: '/storage-places',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const listOrders = <ThrowOnError extends boolean = false>(options?: Options<ListOrdersData, ThrowOnError>): RequestResult<ListOrdersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListOrdersResponses, unknown, ThrowOnError>({ url: '/orders', ...options });
 

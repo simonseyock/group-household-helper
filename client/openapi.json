@@ -5,6 +5,133 @@
     "version": "v0"
   },
   "paths": {
+    "/storage-places/{id}": {
+      "put": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "renameStoragePlace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoragePlaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Renamed",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoragePlace"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such place"
+          },
+          "409": {
+            "description": "Another place already has this name, ignoring case"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "deleteStoragePlace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "No such place"
+          }
+        }
+      }
+    },
+    "/storage-places": {
+      "get": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "All storage places, sorted by name",
+        "operationId": "listStoragePlaces",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StoragePlace"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "createStoragePlace",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoragePlaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoragePlace"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another place already has this name, ignoring case"
+          }
+        }
+      }
+    },
     "/orders": {
       "get": {
         "tags": [
@@ -104,6 +231,36 @@
   },
   "components": {
     "schemas": {
+      "StoragePlaceRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "(?sU).*\\S.*"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "StoragePlace": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
       "CreateOrderRequest": {
         "type": "object",
         "properties": {
