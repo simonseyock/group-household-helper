@@ -5,13 +5,14 @@ import {
   listStoragePlaces,
   renameStoragePlace,
 } from '../api/generated';
-import { PlaceNameTakenError, type StoragePlacesRepository } from './StoragePlacesRepository';
+import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlacesRepository } from './StoragePlacesRepository';
 
 type Result<T> = { data?: T; error?: unknown; response?: Response };
 
-/** The data of a successful call. A 409 means the name is taken; any other error is thrown as is. */
+/** The data of a successful call. 409 and 404 become their own errors; any other error is thrown as is. */
 function unwrap<T>(result: Result<T>, name: string): T {
   if (result.response?.status === 409) throw new PlaceNameTakenError(name);
+  if (result.response?.status === 404) throw new PlaceNotFoundError();
   if (result.error !== undefined || !result.response?.ok) {
     throw new Error(`Storage places API failed with status ${result.response?.status}`);
   }
@@ -34,6 +35,9 @@ export const apiStoragePlacesRepository: StoragePlacesRepository = {
   },
 
   async delete(id) {
-    await deleteStoragePlace({ path: { id }, throwOnError: true });
+    const result = await deleteStoragePlace({ path: { id } });
+    // 404: someone else already deleted it, which is what this member wanted too.
+    if (result.response?.status === 404) return;
+    unwrap(result, '');
   },
 };
