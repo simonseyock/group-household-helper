@@ -51,3 +51,22 @@ test('a language chosen by hand overrides the browser language and survives a re
   await expect(page.getByRole('heading', { name: 'Storage' })).toBeVisible();
   await page.context().close();
 });
+
+test('on a wide screen the languages open as a dropdown, on a phone as a dialog', async ({ browser }) => {
+  for (const { width, dialog } of [
+    { width: 1280, dialog: false },
+    { width: 390, dialog: true },
+  ]) {
+    const context = await browser.newContext({ locale: 'en-US', viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await page.goto('/');
+    // Tapped straight after loading, which once left Paper's dropdown closed.
+    await page.getByRole('button', { name: 'Language: English' }).click();
+
+    await expect(page.getByRole('menuitem', { name: 'Deutsch' })).toBeVisible();
+    await expect(page.getByText('Language', { exact: true })).toHaveCount(dialog ? 1 : 0);
+    await page.getByRole('menuitem', { name: 'Deutsch' }).click();
+    await expect(page.getByRole('link', { name: 'Einkaufen' })).toBeVisible();
+    await context.close();
+  }
+});

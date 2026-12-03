@@ -12,7 +12,7 @@ The app should be multilingual: at least English, German and Spanish (#85). Hous
 
 - **Languages:** English, German and Spanish. **English is the default** and the fallback for any key or language that's missing.
 - **Detection:** the app follows the device language on Android and the browser's preferred languages on the web (`expo-localization`). It takes the first preferred language it supports, so a browser set to French, then German, shows German. If none is supported, it shows English.
-- **Manual switch:** a small language button in the app bar of every screen, which opens a dialog listing the languages, each in its own language. A manual choice overrides detection and is **remembered on the device** (AsyncStorage, which is `localStorage` on the web). Remembering it with the member's profile may come once accounts exist ([0007](0007-members-devices-admins.md)).
+- **Manual switch:** a small language button in the app bar of every screen. It opens a dropdown on wide screens (600 dp and more) and a dialog on phones, listing the languages, each in its own language. A manual choice overrides detection and is **remembered on the device** (AsyncStorage, which is `localStorage` on the web). Remembering it with the member's profile may come once accounts exist ([0007](0007-members-devices-admins.md)).
 - **What's translated:** only the app's own texts. User data, such as places and items, stays as typed.
 - **Library:** `i18next` with `react-i18next`. One JSON file per language in `client/src/i18n/locales/`, the English file being the source. Screens use the `useTranslation()` hook.
 - **Texts:** the agent drafts German and Spanish, and the user checks them in the PR.
