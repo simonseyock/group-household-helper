@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Button, Divider, HelperText, List, Text, TextInput } from 'react-native-paper';
 
@@ -9,6 +10,7 @@ import type { Order } from './OrdersRepository';
 export function OrdersScreen() {
   const { orders } = useRepositories();
   const { colors, spacing } = useAppTheme();
+  const { t } = useTranslation();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');
   const [amount, setAmount] = useState('1');
@@ -26,9 +28,9 @@ export function OrdersScreen() {
     } catch {
       // A failed reload keeps the list that was already shown.
       setListState((state) => (state === 'loaded' ? state : 'failed'));
-      setError('Could not load orders.');
+      setError(t('orders.loadFailed'));
     }
-  }, [orders]);
+  }, [orders, t]);
 
   useEffect(() => {
     // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
@@ -48,7 +50,7 @@ export function OrdersScreen() {
       setAmount('1');
       await load();
     } catch {
-      setError('Could not create the order.');
+      setError(t('orders.createFailed'));
     } finally {
       setSaving(false);
     }
@@ -58,15 +60,15 @@ export function OrdersScreen() {
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
         <Text variant="titleLarge" accessibilityRole="header">
-          Open orders
+          {t('orders.heading')}
         </Text>
 
         <View style={[styles.form, { gap: spacing.sm }]}>
           <TextInput
             mode="outlined"
-            label="Item"
-            placeholder="e.g. Penne"
-            accessibilityLabel="Item"
+            label={t('orders.item')}
+            placeholder={t('orders.itemPlaceholder')}
+            accessibilityLabel={t('orders.item')}
             style={styles.itemInput}
             value={item}
             onChangeText={setItem}
@@ -74,8 +76,8 @@ export function OrdersScreen() {
           />
           <TextInput
             mode="outlined"
-            label="Amount"
-            accessibilityLabel="Amount"
+            label={t('orders.amount')}
+            accessibilityLabel={t('orders.amount')}
             keyboardType="number-pad"
             style={styles.amountInput}
             value={amount}
@@ -83,7 +85,7 @@ export function OrdersScreen() {
             onSubmitEditing={submit}
           />
           <Button mode="contained" icon="plus" onPress={submit} disabled={!canSubmit} loading={saving}>
-            Add order
+            {t('orders.add')}
           </Button>
         </View>
 
@@ -97,10 +99,10 @@ export function OrdersScreen() {
           ItemSeparatorComponent={Divider}
           ListEmptyComponent={
             listState === 'loading' ? (
-              <ActivityIndicator accessibilityLabel="Loading orders" style={{ padding: spacing.md }} />
+              <ActivityIndicator accessibilityLabel={t('orders.loading')} style={{ padding: spacing.md }} />
             ) : listState === 'loaded' ? (
               <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
-                Nothing to buy right now.
+                {t('orders.empty')}
               </Text>
             ) : undefined
           }

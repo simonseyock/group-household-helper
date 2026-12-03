@@ -54,3 +54,19 @@ test('a sub-app opened by its URL has the start screen to go back to', async () 
 
   expect(router.getPathname()).toBe('/');
 });
+
+test('the language button switches every text, including the app bar', async () => {
+  const user = userEvent.setup();
+  await renderRouter(appDir);
+
+  await user.press(screen.getByLabelText('Language: English'));
+  await user.press(await screen.findByText('Deutsch'));
+
+  for (const name of ['Einkaufen', 'Bestellen', 'Vorrat']) {
+    expect(await screen.findByRole('link', { name })).toBeOnTheScreen();
+  }
+  await user.press(screen.getByRole('link', { name: 'Vorrat' }));
+  expect(await screen.findByRole('header', { name: 'Vorrat' })).toBeOnTheScreen();
+  expect(screen.getByLabelText('Zurück')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Sprache: Deutsch')).toBeOnTheScreen();
+});
