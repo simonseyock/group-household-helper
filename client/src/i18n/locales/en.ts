@@ -42,6 +42,17 @@ export const en = {
     saveAnyway: 'Save anyway',
     connect: 'Connect',
   },
+  connect: {
+    title: 'Connect to server',
+    connecting: 'Connecting to {{serverAddress}} …',
+    checking: 'Checking the server',
+    invalidLink: 'This link does not contain a valid server address.',
+    enterByHand: 'Enter the address by hand',
+    replaceQuestion: 'This link connects the app to {{serverAddress}}. It is connected to {{currentServerAddress}} now. Switch to the new server?',
+    replace: 'Switch server',
+    keep: 'Keep current server',
+    tryAgain: 'Try again',
+  },
   storage: {
     addPlace: 'Add place',
     place: 'Place',
