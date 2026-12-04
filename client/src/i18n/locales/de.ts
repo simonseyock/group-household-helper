@@ -31,6 +31,18 @@ export const de: Messages = {
     loadFailed: 'Die Bestellungen konnten nicht geladen werden.',
     createFailed: 'Die Bestellung konnte nicht angelegt werden.',
   },
+  server: {
+    title: 'Serveradresse',
+    change: 'Serveradresse ändern',
+    intro: 'Gib die Adresse des Servers eures Haushalts ein: die, unter der sich die Webseite des Haushalts im Browser öffnet.',
+    address: 'Serveradresse',
+    addressPlaceholder: 'z. B. 192.168.1.10:8080',
+    invalid: 'Das ist keine gültige Adresse, zum Beispiel 192.168.1.10:8080.',
+    unreachable: 'Unter {{serverAddress}} antwortet kein Haushaltsserver.',
+    saveFailed: 'Die Adresse konnte nicht gespeichert werden.',
+    saveAnyway: 'Trotzdem speichern',
+    connect: 'Verbinden',
+  },
   storage: {
     addPlace: 'Ort hinzufügen',
     place: 'Ort',

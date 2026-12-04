@@ -1,28 +1,20 @@
 import path from 'node:path';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { userEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
 // The app's real routes and root layout.
 const appDir = path.resolve(__dirname, '../app');
 
-const safeAreaMetrics = {
-  frame: { x: 0, y: 0, width: 400, height: 800 },
-  insets: { top: 0, left: 0, right: 0, bottom: 0 },
-};
-
-jest.mock('react-native-safe-area-context', () => {
-  const actual = jest.requireActual('react-native-safe-area-context');
-  const { createElement } = jest.requireActual('react');
-  return {
-    ...actual,
-    SafeAreaProvider: (props: object) =>
-      createElement(actual.SafeAreaProvider, { initialMetrics: safeAreaMetrics, ...props }),
-  };
+beforeEach(async () => {
+  // The Android app only shows the sub-apps once its server address is set (#88).
+  await AsyncStorage.setItem('serverAddress', 'http://10.0.2.2:8080');
 });
 
 test('the app opens on the start screen with a button for each sub-app', async () => {
   const router = await renderRouter(appDir);
 
+  expect(await screen.findByRole('link', { name: 'Buy' })).toBeOnTheScreen();
   expect(router.getPathname()).toBe('/');
   for (const name of ['Buy', 'Order', 'Storage']) {
     expect(screen.getByRole('link', { name })).toBeOnTheScreen();
@@ -33,7 +25,7 @@ test('a button opens its sub-app, and back leads to the start screen', async () 
   const user = userEvent.setup();
   const router = await renderRouter(appDir);
 
-  await user.press(screen.getByRole('link', { name: 'Storage' }));
+  await user.press(await screen.findByRole('link', { name: 'Storage' }));
 
   expect(router.getPathname()).toBe('/storage');
   expect(await screen.findByRole('header', { name: 'Storage' })).toBeOnTheScreen();

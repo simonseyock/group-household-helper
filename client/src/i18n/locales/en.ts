@@ -30,6 +30,18 @@ export const en = {
     loadFailed: 'Could not load orders.',
     createFailed: 'Could not create the order.',
   },
+  server: {
+    title: 'Server address',
+    change: 'Change server address',
+    intro: "Enter the address of your household's server: the one that opens the household's web page in a browser.",
+    address: 'Server address',
+    addressPlaceholder: 'e.g. 192.168.1.10:8080',
+    invalid: 'That is not a valid address, for example 192.168.1.10:8080.',
+    unreachable: 'No household server answers at {{serverAddress}}.',
+    saveFailed: 'Could not save the address.',
+    saveAnyway: 'Save anyway',
+    connect: 'Connect',
+  },
   storage: {
     addPlace: 'Add place',
     place: 'Place',

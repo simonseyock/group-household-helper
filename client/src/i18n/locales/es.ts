@@ -31,6 +31,18 @@ export const es: Messages = {
     loadFailed: 'No se pudieron cargar los pedidos.',
     createFailed: 'No se pudo crear el pedido.',
   },
+  server: {
+    title: 'Dirección del servidor',
+    change: 'Cambiar la dirección del servidor',
+    intro: 'Introduce la dirección del servidor de tu casa: la que abre la página web de la casa en el navegador.',
+    address: 'Dirección del servidor',
+    addressPlaceholder: 'p. ej. 192.168.1.10:8080',
+    invalid: 'Esa dirección no es válida. Un ejemplo: 192.168.1.10:8080.',
+    unreachable: 'Ningún servidor de la casa responde en {{serverAddress}}.',
+    saveFailed: 'No se pudo guardar la dirección.',
+    saveAnyway: 'Guardar de todos modos',
+    connect: 'Conectar',
+  },
   storage: {
     addPlace: 'Añadir lugar',
     place: 'Lugar',
