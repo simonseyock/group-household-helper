@@ -15,7 +15,7 @@ import {
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
 import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlace } from './StoragePlacesRepository';
-import { useAppTranslation } from '../i18n/useAppTranslation';
+import { message, useAppTranslation, type Message } from '../i18n/useAppTranslation';
 
 /**
  * Which form is open: one for a new place, or one for an existing place. Only one edit is possible at a
@@ -27,13 +27,13 @@ type Editing = { kind: 'new' } | { kind: 'existing'; place: StoragePlace } | nul
 export function StorageScreen() {
   const { storagePlaces } = useRepositories();
   const { colors, spacing } = useAppTheme();
-  const { t } = useAppTranslation();
+  const { t, translate } = useAppTranslation();
   const [places, setPlaces] = useState<StoragePlace[]>([]);
   const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
   // Problems with the list itself, shown above it. Form errors are shown in the form.
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Message | null>(null);
   const [editing, setEditing] = useState<Editing>(null);
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<Message | null>(null);
   // Only the latest load may update the list, so a slow older response can't overwrite a newer one.
   const latestLoad = useRef(0);
 
@@ -47,9 +47,9 @@ export function StorageScreen() {
     } catch {
       if (thisLoad !== latestLoad.current) return;
       setListState((state) => (state === 'loaded' ? state : 'failed'));
-      setNotice(t('storage.loadFailed'));
+      setNotice(message('storage.loadFailed'));
     }
-  }, [storagePlaces, t]);
+  }, [storagePlaces]);
 
   useEffect(() => {
     // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
@@ -63,7 +63,7 @@ export function StorageScreen() {
   };
 
   /** Runs a change, then closes the form and reloads. On failure the form stays open with the error. */
-  const change = async (action: () => Promise<unknown>, failure: string) => {
+  const change = async (action: () => Promise<unknown>, failure: Message) => {
     try {
       await action();
       open(null);
@@ -73,10 +73,10 @@ export function StorageScreen() {
       if (e instanceof PlaceNotFoundError) {
         // Someone else deleted the place: there is nothing left to edit.
         open(null);
-        setNotice(t('storage.placeGone'));
+        setNotice(message('storage.placeGone'));
         await load();
       } else {
-        setFormError(e instanceof PlaceNameTakenError ? t('storage.nameTaken', { name: e.placeName }) : failure);
+        setFormError(e instanceof PlaceNameTakenError ? message('storage.nameTaken', { name: e.placeName }) : failure);
       }
     }
   };
@@ -92,8 +92,8 @@ export function StorageScreen() {
       <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
         {editing?.kind === 'new' ? (
           <PlaceForm
-            error={formError}
-            onSave={(name) => change(() => storagePlaces.create(name), t('storage.saveFailed'))}
+            error={formError && translate(formError)}
+            onSave={(name) => change(() => storagePlaces.create(name), message('storage.saveFailed'))}
             onCancel={() => open(null)}
           />
         ) : (
@@ -109,7 +109,7 @@ export function StorageScreen() {
         )}
 
         <HelperText type="error" visible={notice !== null} accessibilityRole="alert">
-          {notice}
+          {notice && translate(notice)}
         </HelperText>
 
         <FlatList
@@ -133,9 +133,9 @@ export function StorageScreen() {
             editing?.kind === 'existing' && editing.place.id === place.id ? (
               <PlaceForm
                 initialName={place.name}
-                error={formError}
-                onSave={(name) => change(() => storagePlaces.rename(place.id, name), t('storage.renameFailed'))}
-                onDelete={() => change(() => storagePlaces.delete(place.id), t('storage.deleteFailed'))}
+                error={formError && translate(formError)}
+                onSave={(name) => change(() => storagePlaces.rename(place.id, name), message('storage.renameFailed'))}
+                onDelete={() => change(() => storagePlaces.delete(place.id), message('storage.deleteFailed'))}
                 onCancel={() => open(null)}
               />
             ) : (

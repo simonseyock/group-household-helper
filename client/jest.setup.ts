@@ -1,5 +1,7 @@
 // Tests find elements by their English names (ADR 0013), whatever the machine's language.
-import i18n from './src/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import i18n, { resetLanguageChoiceForTests } from './src/i18n';
 
 // Native modules Jest can't load get their official in-memory mocks.
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -22,5 +24,9 @@ jest.mock('react-native-safe-area-context', () => {
 });
 
 beforeEach(async () => {
+  // The AsyncStorage mock keeps its data across the tests in a file, so a language saved by one test
+  // would switch the next one. Clear it so tests don't depend on their order.
+  await AsyncStorage.clear();
+  resetLanguageChoiceForTests();
   await i18n.changeLanguage('en');
 });
