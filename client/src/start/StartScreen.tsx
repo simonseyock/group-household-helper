@@ -4,31 +4,33 @@ import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Icon, Surface, Text } from 'react-native-paper';
 
 import { useAppTheme } from '../theme';
+import { useAppTranslation, type MessageKey } from '../i18n/useAppTranslation';
 
 type SubApp = {
-  title: string;
+  titleKey: Extract<MessageKey, `subApps.${string}`>;
   href: Href;
   icon: ComponentProps<typeof Icon>['source'];
 };
 
 /** One button per sub-app, in the order they appear on the start screen. */
 const subApps: SubApp[] = [
-  { title: 'Buy', href: '/buy', icon: 'cart-outline' },
-  { title: 'Order', href: '/order', icon: 'playlist-plus' },
-  { title: 'Storage', href: '/storage', icon: 'fridge-outline' },
+  { titleKey: 'subApps.buy', href: '/buy', icon: 'cart-outline' },
+  { titleKey: 'subApps.order', href: '/order', icon: 'playlist-plus' },
+  { titleKey: 'subApps.storage', href: '/storage', icon: 'fridge-outline' },
 ];
 
 /** The screen the app opens on: big buttons, one for each sub-app. */
 export function StartScreen() {
   const { colors, spacing } = useAppTheme();
+  const { t } = useAppTranslation();
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.content, { padding: spacing.md, gap: spacing.md }]}
     >
       {subApps.map((subApp) => (
-        <Link key={subApp.title} href={subApp.href} asChild>
-          <Pressable accessibilityLabel={subApp.title} style={styles.button}>
+        <Link key={subApp.titleKey} href={subApp.href} asChild>
+          <Pressable accessibilityLabel={t(subApp.titleKey)} style={styles.button}>
             {({ pressed }) => (
               <Surface
                 elevation={pressed ? 1 : 2}
@@ -39,7 +41,7 @@ export function StartScreen() {
               >
                 <Icon source={subApp.icon} size={48} color={colors.onPrimaryContainer} />
                 <Text variant="headlineMedium" style={{ color: colors.onPrimaryContainer }}>
-                  {subApp.title}
+                  {t(subApp.titleKey)}
                 </Text>
               </Surface>
             )}
