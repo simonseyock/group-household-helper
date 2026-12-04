@@ -43,6 +43,17 @@ export const de: Messages = {
     saveAnyway: 'Trotzdem speichern',
     connect: 'Verbinden',
   },
+  connect: {
+    title: 'Mit Server verbinden',
+    connecting: 'Verbinde mit {{serverAddress}} …',
+    checking: 'Server wird geprüft',
+    invalidLink: 'Dieser Link enthält keine gültige Serveradresse.',
+    enterByHand: 'Adresse selbst eingeben',
+    replaceQuestion: 'Dieser Link verbindet die App mit {{serverAddress}}. Gerade ist sie mit {{currentServerAddress}} verbunden. Zum neuen Server wechseln?',
+    replace: 'Server wechseln',
+    keep: 'Aktuellen Server behalten',
+    tryAgain: 'Erneut versuchen',
+  },
   storage: {
     addPlace: 'Ort hinzufügen',
     place: 'Ort',

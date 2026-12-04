@@ -5,11 +5,9 @@ import { Button, HelperText, Text, TextInput } from 'react-native-paper';
 
 import { useAppTranslation } from '../i18n/useAppTranslation';
 import { useAppTheme } from '../theme';
-import { checkServer } from './checkServer';
 import { useServerAddress } from './ServerAddressContext';
 import { parseServerAddress } from './serverAddress';
-
-type Problem = { kind: 'invalid' } | { kind: 'unreachable'; serverAddress: string } | { kind: 'saveFailed' };
+import { useServerConnection } from './useServerConnection';
 
 /**
  * Where the Android app's server address is set (#88): on first launch before anything else, and
@@ -20,46 +18,33 @@ export function ServerAddressScreen() {
   const { colors, spacing } = useAppTheme();
   const { t } = useAppTranslation();
   const router = useRouter();
-  const { state, save } = useServerAddress();
+  const { state } = useServerAddress();
   const current = state.status === 'loaded' ? state.serverAddress : null;
   const [input, setInput] = useState(current ?? '');
-  const [checking, setChecking] = useState(false);
-  const [problem, setProblem] = useState<Problem | null>(null);
-
-  const finish = async (serverAddress: string) => {
-    try {
-      await save(serverAddress);
-    } catch {
-      setProblem({ kind: 'saveFailed' });
-      return;
-    }
+  const [invalid, setInvalid] = useState(false);
+  const { checking, problem: connectionProblem, connect, saveAnyway, clearProblem } = useServerConnection(() => {
     if (router.canGoBack()) {
       router.back();
     } else {
       router.replace('/');
     }
-  };
+  });
+  const problem = invalid ? ({ kind: 'invalid' } as const) : connectionProblem;
 
-  const connect = async () => {
+  const submit = () => {
     const serverAddress = parseServerAddress(input);
+    setInvalid(serverAddress === null);
     if (serverAddress === null) {
-      setProblem({ kind: 'invalid' });
-      return;
-    }
-    setProblem(null);
-    setChecking(true);
-    const answers = await checkServer(serverAddress);
-    setChecking(false);
-    if (answers) {
-      await finish(serverAddress);
+      clearProblem();
     } else {
-      setProblem({ kind: 'unreachable', serverAddress });
+      connect(serverAddress);
     }
   };
 
   const changeInput = (text: string) => {
     setInput(text);
-    setProblem(null);
+    setInvalid(false);
+    clearProblem();
   };
 
   return (
@@ -79,7 +64,7 @@ export function ServerAddressScreen() {
         keyboardType="url"
         value={input}
         onChangeText={changeInput}
-        onSubmitEditing={connect}
+        onSubmitEditing={submit}
       />
       <HelperText type="error" visible={problem !== null} accessibilityRole="alert">
         {problem?.kind === 'invalid' && t('server.invalid')}
@@ -88,11 +73,11 @@ export function ServerAddressScreen() {
       </HelperText>
       <View style={[styles.actions, { gap: spacing.sm }]}>
         {problem?.kind === 'unreachable' ? (
-          <Button mode="outlined" onPress={() => finish(problem.serverAddress)}>
+          <Button mode="outlined" onPress={() => saveAnyway(problem.serverAddress)}>
             {t('server.saveAnyway')}
           </Button>
         ) : null}
-        <Button mode="contained" onPress={connect} loading={checking} disabled={checking || input.trim() === ''}>
+        <Button mode="contained" onPress={submit} loading={checking} disabled={checking || input.trim() === ''}>
           {t('server.connect')}
         </Button>
       </View>
