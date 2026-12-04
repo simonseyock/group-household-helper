@@ -4,6 +4,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
 import { lightTheme } from '../theme';
+import {
+  ItemNameTakenError,
+  type DesiredItem,
+  type DesiredItemFields,
+  type DesiredItemsRepository,
+} from './DesiredItemsRepository';
 import { StorageScreen } from './StorageScreen';
 import {
   PlaceNameTakenError,
@@ -49,12 +55,43 @@ const safeAreaMetrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-async function renderScreen(storagePlaces: StoragePlacesRepository) {
+/** In-memory DesiredItemsRepository standing in for the API, with unique names like the server. */
+function fakeDesiredItemsRepository(initial: Omit<DesiredItem, 'id'>[] = []) {
+  let nextId = 1;
+  let items: DesiredItem[] = initial.map((item) => ({ id: `item-${nextId++}`, ...item }));
+  const taken = (name: string, exceptId?: string) =>
+    items.some((item) => item.id !== exceptId && item.name.toLowerCase() === name.toLowerCase());
+
+  const repository: DesiredItemsRepository = {
+    list: jest.fn(async () => [...items].sort((a, b) => a.name.localeCompare(b.name))),
+    create: jest.fn(async (fields: DesiredItemFields) => {
+      if (taken(fields.name)) throw new ItemNameTakenError(fields.name);
+      const item = { id: `item-${nextId++}`, ...fields };
+      items.push(item);
+      return item;
+    }),
+    update: jest.fn(async (id: string, fields: DesiredItemFields) => {
+      if (taken(fields.name, id)) throw new ItemNameTakenError(fields.name);
+      const item = { id, ...fields };
+      items = items.map((existing) => (existing.id === id ? item : existing));
+      return item;
+    }),
+    delete: jest.fn(async (id: string) => {
+      items = items.filter((item) => item.id !== id);
+    }),
+  };
+  return repository;
+}
+
+async function renderScreen(
+  storagePlaces: StoragePlacesRepository,
+  desiredItems: DesiredItemsRepository = fakeDesiredItemsRepository(),
+) {
   await render(
     <SafeAreaProvider initialMetrics={safeAreaMetrics}>
       <PaperProvider theme={lightTheme}>
-        {/* The storage screen uses only the storage places repository. */}
-        <RepositoriesProvider value={{ storagePlaces } as Repositories}>
+        {/* The storage screen uses only the storage repositories. */}
+        <RepositoriesProvider value={{ storagePlaces, desiredItems } as Repositories}>
           <StorageScreen />
         </RepositoriesProvider>
       </PaperProvider>
@@ -216,4 +253,121 @@ test('a slow older load does not overwrite a newer one', async () => {
   await act(async () => finishFirstLoad([]));
 
   expect(screen.getByRole('button', { name: 'Fridge' })).toBeOnTheScreen();
+});
+
+// --- Desired items (STO-2) ----------------------------------------------------------------------
+
+test('lists each place with its items, then the items without a place', async () => {
+  const places = fakeStoragePlacesRepository(['Shelf', 'Fridge']);
+  await renderScreen(
+    places,
+    fakeDesiredItemsRepository([
+      { name: 'Penne', details: '500 g', targetAmount: 2, storagePlaceId: 'place-1' },
+      { name: 'Soy cream', storagePlaceId: 'place-2' },
+      { name: 'Candles' },
+    ]),
+  );
+
+  const names = async () =>
+    (await screen.findAllByRole('button', { name: /^(Shelf|Fridge|Penne|Soy cream|Candles)$/ })).map(
+      (element) => element.props.accessibilityLabel,
+    );
+  expect(await names()).toEqual(['Fridge', 'Soy cream', 'Shelf', 'Penne', 'Candles']);
+  expect(screen.getByText('Without a place')).toBeOnTheScreen();
+  expect(screen.getByText('500 g')).toBeOnTheScreen();
+  expect(screen.getByText('Target: 2')).toBeOnTheScreen();
+});
+
+test('adds an item in a place, with a target amount and details', async () => {
+  const items = fakeDesiredItemsRepository();
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(['Shelf', 'Fridge']), items);
+
+  await user.press(await screen.findByRole('button', { name: /add item/i }));
+  await user.type(screen.getByLabelText('Item'), ' Penne ');
+  await user.press(screen.getByRole('combobox', { name: 'Place' }));
+  await user.press(await screen.findByRole('option', { name: 'Shelf' }));
+  await user.type(screen.getByLabelText('Target amount'), '2');
+  await user.type(screen.getByLabelText('Details'), '500 g');
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(items.create).toHaveBeenCalledWith({
+    name: 'Penne',
+    details: '500 g',
+    targetAmount: 2,
+    storagePlaceId: 'place-1',
+  });
+  expect(await screen.findByRole('button', { name: 'Penne' })).toBeOnTheScreen();
+  expect(screen.queryByLabelText('Item')).not.toBeOnTheScreen();
+});
+
+test('only the name of an item is required', async () => {
+  const items = fakeDesiredItemsRepository();
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(['Shelf']), items);
+
+  await user.press(await screen.findByRole('button', { name: /add item/i }));
+  await user.type(screen.getByLabelText('Item'), 'Candles');
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(items.create).toHaveBeenCalledWith({ name: 'Candles' });
+  expect(await screen.findByText('Without a place')).toBeOnTheScreen();
+});
+
+test.each(['0', '1.5', '-1', 'two'])('a target amount of %j cannot be saved', async (target) => {
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository());
+
+  await user.press(await screen.findByRole('button', { name: /add item/i }));
+  await user.type(screen.getByLabelText('Item'), 'Penne');
+  await user.type(screen.getByLabelText('Target amount'), target);
+
+  expect(screen.getByText('Enter a whole number greater than 0, or leave it empty.')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Save item' })).toBeDisabled();
+});
+
+test('edits an item, and can take it out of its place', async () => {
+  const items = fakeDesiredItemsRepository([{ name: 'Penne', targetAmount: 2, storagePlaceId: 'place-1' }]);
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(['Shelf']), items);
+
+  await user.press(await screen.findByRole('button', { name: 'Penne' }));
+  expect(screen.getByLabelText('Target amount')).toHaveDisplayValue('2');
+  await user.clear(screen.getByLabelText('Item'));
+  await user.type(screen.getByLabelText('Item'), 'Fusilli');
+  await user.clear(screen.getByLabelText('Target amount'));
+  await user.press(screen.getByRole('combobox', { name: 'Place' }));
+  await user.press(await screen.findByRole('option', { name: 'No place' }));
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(items.update).toHaveBeenCalledWith('item-1', { name: 'Fusilli' });
+  expect(await screen.findByRole('button', { name: 'Fusilli' })).toBeOnTheScreen();
+  expect(screen.getByText('Without a place')).toBeOnTheScreen();
+});
+
+test('deletes an item after confirming', async () => {
+  const items = fakeDesiredItemsRepository([{ name: 'Penne' }, { name: 'Rice' }]);
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(), items);
+
+  await user.press(await screen.findByRole('button', { name: 'Penne' }));
+  await user.press(screen.getByRole('button', { name: /delete item/i }));
+  expect(items.delete).not.toHaveBeenCalled();
+  await user.press(await screen.findByRole('button', { name: 'Delete' }));
+
+  expect(items.delete).toHaveBeenCalledWith('item-1');
+  expect(await screen.findByRole('button', { name: 'Rice' })).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: 'Penne' })).not.toBeOnTheScreen();
+});
+
+test('explains a taken item name and keeps the form open', async () => {
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(), fakeDesiredItemsRepository([{ name: 'Penne' }]));
+
+  await user.press(await screen.findByRole('button', { name: /add item/i }));
+  await user.type(screen.getByLabelText('Item'), 'penne');
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(await screen.findByText('Another item is already called "penne".')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Item')).toHaveDisplayValue('penne');
 });

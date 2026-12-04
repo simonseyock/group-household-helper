@@ -14,21 +14,58 @@ import {
 
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
+import {
+  ChosenPlaceNotFoundError,
+  ItemNameTakenError,
+  ItemNotFoundError,
+  type DesiredItem,
+} from './DesiredItemsRepository';
+import { ItemForm } from './ItemForm';
 import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlace } from './StoragePlacesRepository';
 import { useAppTranslation } from '../i18n/useAppTranslation';
 
 /**
- * Which form is open: one for a new place, or one for an existing place. Only one edit is possible at a
- * time: while a form is open, "Add place" and the other places are disabled.
+ * Which form is open. Only one edit is possible at a time: while a form is open, the add buttons and every
+ * place and item in the list are disabled.
  */
-type Editing = { kind: 'new' } | { kind: 'existing'; place: StoragePlace } | null;
+type Editing =
+  | { kind: 'newPlace' }
+  | { kind: 'place'; place: StoragePlace }
+  | { kind: 'newItem' }
+  | { kind: 'item'; item: DesiredItem }
+  | null;
 
-/** The Storage sub-app: anyone can set up, rename and delete storage places (STO-1). */
+/** The list shows each place followed by its items, then the items without a place. */
+type Row =
+  | { kind: 'place'; place: StoragePlace }
+  | { kind: 'item'; item: DesiredItem }
+  | { kind: 'withoutPlace' };
+
+function rowsOf(places: StoragePlace[], items: DesiredItem[]): Row[] {
+  const placeIds = new Set(places.map((place) => place.id));
+  const rows: Row[] = [];
+  for (const place of places) {
+    rows.push({ kind: 'place', place });
+    for (const item of items) if (item.storagePlaceId === place.id) rows.push({ kind: 'item', item });
+  }
+  const withoutPlace = items.filter((item) => !item.storagePlaceId || !placeIds.has(item.storagePlaceId));
+  if (withoutPlace.length > 0) {
+    rows.push({ kind: 'withoutPlace' });
+    for (const item of withoutPlace) rows.push({ kind: 'item', item });
+  }
+  return rows;
+}
+
+/**
+ * The Storage sub-app: anyone can set up, rename and delete storage places (STO-1), and add, edit and
+ * delete the household's desired items in them (STO-2).
+ */
 export function StorageScreen() {
-  const { storagePlaces } = useRepositories();
+  const { storagePlaces, desiredItems } = useRepositories();
   const { colors, spacing } = useAppTheme();
   const { t } = useAppTranslation();
   const [places, setPlaces] = useState<StoragePlace[]>([]);
+  const [items, setItems] = useState<DesiredItem[]>([]);
   const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
   // Problems with the list itself, shown above it. Form errors are shown in the form.
   const [notice, setNotice] = useState<string | null>(null);
@@ -40,16 +77,17 @@ export function StorageScreen() {
   const load = useCallback(async () => {
     const thisLoad = ++latestLoad.current;
     try {
-      const loaded = await storagePlaces.list();
+      const [loadedPlaces, loadedItems] = await Promise.all([storagePlaces.list(), desiredItems.list()]);
       if (thisLoad !== latestLoad.current) return;
-      setPlaces(loaded);
+      setPlaces(loadedPlaces);
+      setItems(loadedItems);
       setListState('loaded');
     } catch {
       if (thisLoad !== latestLoad.current) return;
       setListState((state) => (state === 'loaded' ? state : 'failed'));
       setNotice(t('storage.loadFailed'));
     }
-  }, [storagePlaces, t]);
+  }, [storagePlaces, desiredItems, t]);
 
   useEffect(() => {
     // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
@@ -70,13 +108,21 @@ export function StorageScreen() {
       setNotice(null);
       await load();
     } catch (e) {
-      if (e instanceof PlaceNotFoundError) {
-        // Someone else deleted the place: there is nothing left to edit.
+      if (e instanceof PlaceNotFoundError || e instanceof ItemNotFoundError) {
+        // Someone else deleted it: there is nothing left to edit.
         open(null);
-        setNotice(t('storage.placeGone'));
+        setNotice(t(e instanceof PlaceNotFoundError ? 'storage.placeGone' : 'storage.itemGone'));
         await load();
+      } else if (e instanceof ChosenPlaceNotFoundError) {
+        // Someone else deleted the chosen place: reload, so the form offers only places that exist.
+        setFormError(t('storage.chosenPlaceGone'));
+        await load();
+      } else if (e instanceof PlaceNameTakenError) {
+        setFormError(t('storage.nameTaken', { name: e.placeName }));
+      } else if (e instanceof ItemNameTakenError) {
+        setFormError(t('storage.itemNameTaken', { name: e.itemName }));
       } else {
-        setFormError(e instanceof PlaceNameTakenError ? t('storage.nameTaken', { name: e.placeName }) : failure);
+        setFormError(failure);
       }
     }
   };
@@ -87,25 +133,97 @@ export function StorageScreen() {
     load();
   };
 
+  const renderRow = (row: Row) => {
+    switch (row.kind) {
+      case 'place': {
+        const { place } = row;
+        return editing?.kind === 'place' && editing.place.id === place.id ? (
+          <PlaceForm
+            initialName={place.name}
+            error={formError}
+            onSave={(name) => change(() => storagePlaces.rename(place.id, name), t('storage.renameFailed'))}
+            onDelete={() => change(() => storagePlaces.delete(place.id), t('storage.deleteFailed'))}
+            onCancel={() => open(null)}
+          />
+        ) : (
+          <List.Item
+            title={place.name}
+            titleStyle={styles.placeTitle}
+            accessibilityRole="button"
+            accessibilityLabel={place.name}
+            accessibilityHint={t('storage.placeHint')}
+            disabled={editing !== null}
+            left={(props) => <List.Icon {...props} icon="archive-outline" />}
+            right={(props) => <List.Icon {...props} icon="pencil-outline" />}
+            onPress={() => open({ kind: 'place', place })}
+          />
+        );
+      }
+      case 'withoutPlace':
+        return (
+          <List.Subheader accessibilityRole="header" style={styles.placeTitle}>
+            {t('storage.withoutPlace')}
+          </List.Subheader>
+        );
+      case 'item': {
+        const { item } = row;
+        return editing?.kind === 'item' && editing.item.id === item.id ? (
+          <ItemForm
+            item={item}
+            places={places}
+            error={formError}
+            onSave={(fields) => change(() => desiredItems.update(item.id, fields), t('storage.itemSaveFailed'))}
+            onDelete={() => change(() => desiredItems.delete(item.id), t('storage.itemDeleteFailed'))}
+            onCancel={() => open(null)}
+          />
+        ) : (
+          <List.Item
+            title={item.name}
+            description={item.details ?? undefined}
+            style={{ paddingLeft: spacing.xl }}
+            accessibilityRole="button"
+            accessibilityLabel={item.name}
+            accessibilityHint={t('storage.itemHint')}
+            disabled={editing !== null}
+            right={() =>
+              item.targetAmount != null ? (
+                <Text variant="bodyMedium" style={[styles.target, { color: colors.onSurfaceVariant }]}>
+                  {t('storage.target', { amount: item.targetAmount })}
+                </Text>
+              ) : null
+            }
+            onPress={() => open({ kind: 'item', item })}
+          />
+        );
+      }
+    }
+  };
+
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
-        {editing?.kind === 'new' ? (
+        {editing?.kind === 'newPlace' ? (
           <PlaceForm
             error={formError}
             onSave={(name) => change(() => storagePlaces.create(name), t('storage.saveFailed'))}
             onCancel={() => open(null)}
           />
+        ) : editing?.kind === 'newItem' ? (
+          <ItemForm
+            places={places}
+            error={formError}
+            onSave={(fields) => change(() => desiredItems.create(fields), t('storage.itemSaveFailed'))}
+            onCancel={() => open(null)}
+          />
         ) : (
-          <Button
-            mode="contained"
-            icon="plus"
-            style={styles.addButton}
-            disabled={editing !== null}
-            onPress={() => open({ kind: 'new' })}
-          >
-            {t('storage.addPlace')}
-          </Button>
+          <View style={[styles.addButtons, { gap: spacing.sm }]}>
+            <Button mode="contained" icon="plus" disabled={editing !== null} onPress={() => open({ kind: 'newPlace' })}>
+              {t('storage.addPlace')}
+            </Button>
+            <Button mode="contained-tonal" icon="plus" disabled={editing !== null} onPress={() => open({ kind: 'newItem' })}>
+              {t('storage.addItem')}
+            </Button>
+          </View>
         )}
 
         <HelperText type="error" visible={notice !== null} accessibilityRole="alert">
@@ -113,8 +231,10 @@ export function StorageScreen() {
         </HelperText>
 
         <FlatList
-          data={places}
-          keyExtractor={(place) => place.id}
+          data={rowsOf(places, items)}
+          keyExtractor={(row) =>
+            row.kind === 'place' ? `place-${row.place.id}` : row.kind === 'item' ? `item-${row.item.id}` : 'without-place'
+          }
           ItemSeparatorComponent={Divider}
           ListEmptyComponent={
             listState === 'loading' ? (
@@ -129,28 +249,7 @@ export function StorageScreen() {
               </Button>
             )
           }
-          renderItem={({ item: place }) =>
-            editing?.kind === 'existing' && editing.place.id === place.id ? (
-              <PlaceForm
-                initialName={place.name}
-                error={formError}
-                onSave={(name) => change(() => storagePlaces.rename(place.id, name), t('storage.renameFailed'))}
-                onDelete={() => change(() => storagePlaces.delete(place.id), t('storage.deleteFailed'))}
-                onCancel={() => open(null)}
-              />
-            ) : (
-              <List.Item
-                title={place.name}
-                accessibilityRole="button"
-                accessibilityLabel={place.name}
-                accessibilityHint={t('storage.placeHint')}
-                disabled={editing !== null}
-                left={(props) => <List.Icon {...props} icon="archive-outline" />}
-                right={(props) => <List.Icon {...props} icon="pencil-outline" />}
-                onPress={() => open({ kind: 'existing', place })}
-              />
-            )
-          }
+          renderItem={({ item: row }) => renderRow(row)}
         />
       </View>
     </View>
@@ -247,5 +346,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   addButton: { alignSelf: 'flex-start' },
+  addButtons: { flexDirection: 'row', flexWrap: 'wrap' },
+  placeTitle: { fontWeight: 'bold' },
+  target: { alignSelf: 'center' },
   formButtons: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
 });

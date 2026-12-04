@@ -40,6 +40,7 @@ class StoragePlacesApiIntegrationTest {
 
     @BeforeEach
     void emptyPlaces() {
+        jdbc.sql("DELETE FROM desired_items").update();
         jdbc.sql("DELETE FROM storage_places").update();
     }
 

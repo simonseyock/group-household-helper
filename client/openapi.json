@@ -77,6 +77,81 @@
         }
       }
     },
+    "/desired-items/{id}": {
+      "put": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "updateDesiredItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesiredItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesiredItem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such item"
+          },
+          "409": {
+            "description": "Another item already has this name, ignoring case"
+          },
+          "422": {
+            "description": "No such storage place"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "deleteDesiredItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "No such item"
+          }
+        }
+      }
+    },
     "/storage-places": {
       "get": {
         "tags": [
@@ -197,6 +272,64 @@
         }
       }
     },
+    "/desired-items": {
+      "get": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "All desired items, sorted by name",
+        "operationId": "listDesiredItems",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DesiredItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "storage"
+        ],
+        "operationId": "createDesiredItem",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesiredItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesiredItem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another item already has this name, ignoring case"
+          },
+          "422": {
+            "description": "No such storage place"
+          }
+        }
+      }
+    },
     "/orders/{id}": {
       "get": {
         "tags": [
@@ -254,6 +387,71 @@
           },
           "name": {
             "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "DesiredItemRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "(?sU).*\\S.*"
+          },
+          "details": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "targetAmount": {
+            "type": "integer",
+            "format": "int32",
+            "exclusiveMinimum": 0
+          },
+          "storagePlaceId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "DesiredItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targetAmount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "storagePlaceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The place the item is kept in, if any"
           }
         },
         "required": [
