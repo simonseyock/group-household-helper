@@ -3,6 +3,7 @@ import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
+import i18n from '../i18n';
 import { lightTheme } from '../theme';
 import type { Order, OrdersRepository } from './OrdersRepository';
 import { OrdersScreen } from './OrdersScreen';
@@ -117,4 +118,18 @@ test('does not show the empty state when the orders cannot be loaded', async () 
   expect(await screen.findByText('Could not load orders.')).toBeOnTheScreen();
   expect(screen.queryByText('Nothing to buy right now.')).not.toBeOnTheScreen();
   expect(screen.queryByLabelText('Loading orders')).not.toBeOnTheScreen();
+});
+
+test('switching the language translates an error already shown, without reloading the orders', async () => {
+  const orders = fakeOrdersRepository();
+  jest.mocked(orders.listOpen).mockRejectedValue(new Error('offline'));
+  await renderScreen(orders);
+  expect(await screen.findByText('Could not load orders.')).toBeOnTheScreen();
+
+  await act(async () => {
+    await i18n.changeLanguage('de');
+  });
+
+  expect(screen.getByText('Die Bestellungen konnten nicht geladen werden.')).toBeOnTheScreen();
+  expect(orders.listOpen).toHaveBeenCalledTimes(1);
 });

@@ -1,5 +1,6 @@
 // Root of the app's routes (ADR 0012). Every sub-app is a route below the start screen in one
 // stack, so back always leads towards the start screen.
+import { useLocales } from 'expo-localization';
 import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
@@ -8,7 +9,7 @@ import { Platform, useColorScheme } from 'react-native';
 import { Appbar, PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { restoreLanguage } from '../i18n';
+import { followDeviceLanguage, restoreLanguage } from '../i18n';
 import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
 import { AppHeader } from '../navigation/AppHeader';
 import { NavigationThemeProvider } from '../navigation/NavigationThemeProvider';
@@ -76,6 +77,13 @@ export default function RootLayout() {
   useEffect(() => {
     restoreLanguage();
   }, []);
+  // The device language can change while the app runs (Android keeps the app alive across it).
+  const preferredLanguages = useLocales()
+    .map((locale) => locale.languageCode)
+    .join(',');
+  useEffect(() => {
+    followDeviceLanguage(preferredLanguages.split(','));
+  }, [preferredLanguages]);
   return (
     <SafeAreaProvider>
       <PaperProvider theme={theme}>

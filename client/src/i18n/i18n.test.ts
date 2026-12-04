@@ -1,6 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import i18n, { chooseLanguage, detectLanguage, restoreLanguage } from '.';
+import i18n, {
+  chooseLanguage,
+  detectLanguage,
+  followDeviceLanguage,
+  resetLanguageChoiceForTests,
+  restoreLanguage,
+} from '.';
 import { de } from './locales/de';
 import { en } from './locales/en';
 import { es } from './locales/es';
@@ -43,7 +49,76 @@ test('a chosen language is applied and remembered on the device', async () => {
   expect(i18n.t('storage.addPlace')).toBe('Añadir lugar');
   expect(await AsyncStorage.getItem('language')).toBe('es');
 
+  // The next start of the app.
+  resetLanguageChoiceForTests();
   await i18n.changeLanguage('en');
   await restoreLanguage();
   expect(i18n.language).toBe('es');
+});
+
+test('a language chosen while the saved one is still being read is not undone', async () => {
+  await AsyncStorage.setItem('language', 'de');
+
+  const restoring = restoreLanguage();
+  await chooseLanguage('es');
+  await restoring;
+
+  expect(i18n.language).toBe('es');
+  expect(await AsyncStorage.getItem('language')).toBe('es');
+});
+
+test('storage failures leave the language usable', async () => {
+  jest.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('storage broken'));
+  await expect(restoreLanguage()).resolves.toBeUndefined();
+  expect(i18n.language).toBe('en');
+
+  jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('storage broken'));
+  await expect(chooseLanguage('de')).resolves.toBeUndefined();
+  expect(i18n.language).toBe('de');
+});
+
+test('a device language change is followed unless a language was chosen by hand', async () => {
+  await followDeviceLanguage(['fr', 'de']);
+  expect(i18n.language).toBe('de');
+
+  await chooseLanguage('es');
+  await followDeviceLanguage(['en']);
+  expect(i18n.language).toBe('es');
+});
+
+test('a language chosen by hand in an earlier session also wins over the device language', async () => {
+  await AsyncStorage.setItem('language', 'es');
+  await restoreLanguage();
+
+  await followDeviceLanguage(['de']);
+
+  expect(i18n.language).toBe('es');
+});
+
+describe('on the web with site data blocked', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+
+  beforeEach(() => {
+    // Chrome with "Block all cookies": even reading the global throws.
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new Error('SecurityError: Access is denied for this document.');
+      },
+    });
+  });
+
+  afterEach(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+  });
+
+  test('the app still starts, in the detected language', () => {
+    jest.isolateModules(() => {
+      // A fresh copy of the module, loaded while localStorage throws. Jest can't run import() here.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const isolated: typeof import('.') = require('.');
+      expect(isolated.default.language).toBe(isolated.detectLanguage());
+    });
+  });
 });

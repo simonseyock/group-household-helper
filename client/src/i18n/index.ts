@@ -29,34 +29,73 @@ export function detectLanguage(preferred: (string | null)[] = getLocales().map((
   return preferred.find(isLanguage) ?? 'en';
 }
 
-/** On the web the choice can be read synchronously, so the page doesn't flash in another language. */
+/**
+ * On the web the choice can be read synchronously, so the page doesn't flash in another language.
+ * Where site data is blocked, even touching `localStorage` throws, and then there is no saved choice.
+ */
 function savedLanguageOnWeb(): Language | null {
-  const saved = typeof localStorage === 'undefined' ? null : localStorage.getItem(STORAGE_KEY);
-  return isLanguage(saved) ? saved : null;
+  try {
+    const saved = typeof localStorage === 'undefined' ? null : localStorage.getItem(STORAGE_KEY);
+    return isLanguage(saved) ? saved : null;
+  } catch {
+    return null;
+  }
 }
+
+/** Whether a language chosen by hand is in effect, so the device language isn't followed. */
+let manualChoice = false;
+/** Whether the member chose a language in this session, which a later restore must not undo. */
+let chosenThisSession = false;
 
 i18n.on('languageChanged', (language) => {
   if (typeof document !== 'undefined') document.documentElement.lang = language;
 });
 
+const savedOnWeb = savedLanguageOnWeb();
+manualChoice = savedOnWeb !== null;
+
 i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, de: { translation: de }, es: { translation: es } },
-  lng: savedLanguageOnWeb() ?? detectLanguage(),
+  lng: savedOnWeb ?? detectLanguage(),
   fallbackLng: 'en',
   supportedLngs: languages,
   interpolation: { escapeValue: false },
 });
 
-/** Applies a language chosen by hand earlier on this device, if any (needed on Android). */
+/**
+ * Applies a language chosen by hand earlier on this device, if any (needed on Android). A choice made
+ * in this session wins over it, even if it came while the stored one was still being read.
+ */
 export async function restoreLanguage(): Promise<void> {
-  const saved = await AsyncStorage.getItem(STORAGE_KEY);
-  if (isLanguage(saved) && saved !== i18n.language) await i18n.changeLanguage(saved);
+  if (chosenThisSession) return;
+  const saved = await AsyncStorage.getItem(STORAGE_KEY).catch(() => null);
+  if (chosenThisSession || !isLanguage(saved)) return;
+  manualChoice = true;
+  if (saved !== i18n.language) await i18n.changeLanguage(saved);
 }
 
-/** Switches the language and remembers the choice on this device. */
+/** Switches the language and remembers the choice on this device, if the device lets it. */
 export async function chooseLanguage(language: Language): Promise<void> {
+  chosenThisSession = true;
+  manualChoice = true;
   await i18n.changeLanguage(language);
-  await AsyncStorage.setItem(STORAGE_KEY, language);
+  await AsyncStorage.setItem(STORAGE_KEY, language).catch(() => {});
+}
+
+/**
+ * Follows the device or browser languages (most preferred first) when they change while the app runs,
+ * unless a language was chosen by hand.
+ */
+export async function followDeviceLanguage(preferred: (string | null)[]): Promise<void> {
+  if (manualChoice) return;
+  const detected = detectLanguage(preferred);
+  if (detected !== i18n.language) await i18n.changeLanguage(detected);
+}
+
+/** Forgets the choices of this session. For tests only, which share the module between them. */
+export function resetLanguageChoiceForTests(): void {
+  manualChoice = false;
+  chosenThisSession = false;
 }
 
 export default i18n;
