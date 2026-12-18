@@ -77,7 +77,7 @@ export function ConnectScreen() {
   } else {
     body = (
       <>
-        <Text variant="bodyLarge">{t('connect.connecting', { serverAddress })}</Text>
+        {problem === null ? <Text variant="bodyLarge">{t('connect.connecting', { serverAddress })}</Text> : null}
         {checking ? <ActivityIndicator accessibilityLabel={t('connect.checking')} /> : null}
         <HelperText type="error" visible={problem !== null} accessibilityRole="alert">
           {problem?.kind === 'unreachable' && t('server.unreachable', { serverAddress: problem.serverAddress })}

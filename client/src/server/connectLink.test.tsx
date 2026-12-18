@@ -89,6 +89,8 @@ test('if no household server answers, the link offers to try again or save anywa
   const router = await renderRouter(appDir, { initialUrl: connectLink('http://192.168.1.20:8080') });
 
   expect(await screen.findByText('No household server answers at http://192.168.1.20:8080.')).toBeOnTheScreen();
+  // The check is over, so the screen no longer says it is connecting.
+  expect(screen.queryByText('Connecting to http://192.168.1.20:8080 …')).not.toBeOnTheScreen();
   expect(await AsyncStorage.getItem('serverAddress')).toBeNull();
 
   householdServerAt('http://192.168.1.20:8080');
