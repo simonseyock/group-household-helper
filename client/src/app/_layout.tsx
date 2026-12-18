@@ -60,6 +60,7 @@ function AppStack({ hasServerAddress }: { hasServerAddress: boolean }) {
       </Stack.Protected>
       <Stack.Protected guard={needsServerAddress}>
         <Stack.Screen name="server" options={{ title: t('server.title') }} />
+        <Stack.Screen name="connect" options={{ title: t('connect.title') }} />
       </Stack.Protected>
     </Stack>
   );

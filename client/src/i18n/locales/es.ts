@@ -43,6 +43,17 @@ export const es: Messages = {
     saveAnyway: 'Guardar de todos modos',
     connect: 'Conectar',
   },
+  connect: {
+    title: 'Conectar con el servidor',
+    connecting: 'Conectando con {{serverAddress}} …',
+    checking: 'Comprobando el servidor',
+    invalidLink: 'Este enlace no contiene una dirección de servidor válida.',
+    enterByHand: 'Introducir la dirección a mano',
+    replaceQuestion: 'Este enlace conecta la app con {{serverAddress}}. Ahora está conectada con {{currentServerAddress}}. ¿Cambiar al nuevo servidor?',
+    replace: 'Cambiar de servidor',
+    keep: 'Mantener el servidor actual',
+    tryAgain: 'Reintentar',
+  },
   storage: {
     addPlace: 'Añadir lugar',
     place: 'Lugar',
