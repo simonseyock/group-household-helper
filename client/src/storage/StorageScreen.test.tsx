@@ -3,6 +3,7 @@ import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { RepositoriesProvider, type Repositories } from '../data/RepositoriesContext';
+import i18n from '../i18n';
 import { lightTheme } from '../theme';
 import {
   ItemNameTakenError,
@@ -370,4 +371,38 @@ test('explains a taken item name and keeps the form open', async () => {
 
   expect(await screen.findByText('Another item is already called "penne".')).toBeOnTheScreen();
   expect(screen.getByLabelText('Item')).toHaveDisplayValue('penne');
+});
+
+test('switching the language translates a notice already shown, without reloading the list', async () => {
+  const places = fakeStoragePlacesRepository(['Shelf']);
+  jest.mocked(places.list).mockRejectedValueOnce(new Error('offline'));
+  await renderScreen(places);
+  expect(await screen.findByText('Could not load the storage places.')).toBeOnTheScreen();
+
+  await act(async () => {
+    await i18n.changeLanguage('de');
+  });
+
+  expect(screen.getByText('Die Orte konnten nicht geladen werden.')).toBeOnTheScreen();
+  expect(places.list).toHaveBeenCalledTimes(1);
+});
+
+test('switching the language keeps an open form and its error', async () => {
+  const places = fakeStoragePlacesRepository(['Shelf', 'Fridge']);
+  const user = userEvent.setup();
+  await renderScreen(places);
+
+  await user.press(await screen.findByRole('button', { name: 'Shelf' }));
+  await user.clear(screen.getByLabelText('Place'));
+  await user.type(screen.getByLabelText('Place'), 'Fridge');
+  await user.press(screen.getByRole('button', { name: 'Save place' }));
+  expect(await screen.findByText('Another place is already called "Fridge".')).toBeOnTheScreen();
+
+  await act(async () => {
+    await i18n.changeLanguage('de');
+  });
+
+  expect(screen.getByText('Es gibt schon einen Ort namens „Fridge“.')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Ort')).toHaveDisplayValue('Fridge');
+  expect(places.list).toHaveBeenCalledTimes(1);
 });

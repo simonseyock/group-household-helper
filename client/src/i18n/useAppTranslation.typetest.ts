@@ -2,7 +2,7 @@
 // fails the typecheck if the line it marks ever compiles. Nothing imports this file.
 import { de } from './locales/de';
 import type { Messages } from './locales/messages';
-import type { Translate } from './useAppTranslation';
+import { message, type Message, type Translate } from './useAppTranslation';
 
 declare const t: Translate;
 
@@ -17,3 +17,10 @@ t('storage.nameTaken');
 t('storage.nameTaken', { place: 'Fridge' });
 // @ts-expect-error: a language missing a key
 export const missingKey: Messages = { ...de, storage: { addPlace: 'Ort hinzufügen' } };
+
+message('storage.loadFailed');
+message('storage.nameTaken', { name: 'Fridge' });
+// @ts-expect-error: a message with a placeholder needs its value
+message('storage.nameTaken');
+// @ts-expect-error: a plain string is not a message
+export const notAMessage: Message = { key: 'storage.loadFailed' };

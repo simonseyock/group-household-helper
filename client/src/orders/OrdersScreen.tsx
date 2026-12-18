@@ -5,16 +5,16 @@ import { ActivityIndicator, Button, Divider, HelperText, List, Text, TextInput }
 import { useRepositories } from '../data/RepositoriesContext';
 import { useAppTheme } from '../theme';
 import type { Order } from './OrdersRepository';
-import { useAppTranslation } from '../i18n/useAppTranslation';
+import { message, useAppTranslation, type Message } from '../i18n/useAppTranslation';
 
 export function OrdersScreen() {
   const { orders } = useRepositories();
   const { colors, spacing } = useAppTheme();
-  const { t } = useAppTranslation();
+  const { t, translate } = useAppTranslation();
   const [openOrders, setOpenOrders] = useState<Order[]>([]);
   const [item, setItem] = useState('');
   const [amount, setAmount] = useState('1');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Message | null>(null);
   const [saving, setSaving] = useState(false);
   // Whether the open orders have been fetched yet. Until then an empty list
   // only means "not loaded", not "nothing to buy".
@@ -28,9 +28,9 @@ export function OrdersScreen() {
     } catch {
       // A failed reload keeps the list that was already shown.
       setListState((state) => (state === 'loaded' ? state : 'failed'));
-      setError(t('orders.loadFailed'));
+      setError(message('orders.loadFailed'));
     }
-  }, [orders, t]);
+  }, [orders]);
 
   useEffect(() => {
     // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
@@ -50,7 +50,7 @@ export function OrdersScreen() {
       setAmount('1');
       await load();
     } catch {
-      setError(t('orders.createFailed'));
+      setError(message('orders.createFailed'));
     } finally {
       setSaving(false);
     }
@@ -90,7 +90,7 @@ export function OrdersScreen() {
         </View>
 
         <HelperText type="error" visible={error !== null} accessibilityRole="alert">
-          {error}
+          {error && translate(error)}
         </HelperText>
 
         <FlatList

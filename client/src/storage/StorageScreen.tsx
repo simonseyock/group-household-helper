@@ -22,7 +22,7 @@ import {
 } from './DesiredItemsRepository';
 import { ItemForm } from './ItemForm';
 import { PlaceNameTakenError, PlaceNotFoundError, type StoragePlace } from './StoragePlacesRepository';
-import { useAppTranslation } from '../i18n/useAppTranslation';
+import { message, useAppTranslation, type Message } from '../i18n/useAppTranslation';
 
 /**
  * Which form is open. Only one edit is possible at a time: while a form is open, the add buttons and every
@@ -63,14 +63,14 @@ function rowsOf(places: StoragePlace[], items: DesiredItem[]): Row[] {
 export function StorageScreen() {
   const { storagePlaces, desiredItems } = useRepositories();
   const { colors, spacing } = useAppTheme();
-  const { t } = useAppTranslation();
+  const { t, translate } = useAppTranslation();
   const [places, setPlaces] = useState<StoragePlace[]>([]);
   const [items, setItems] = useState<DesiredItem[]>([]);
   const [listState, setListState] = useState<'loading' | 'loaded' | 'failed'>('loading');
   // Problems with the list itself, shown above it. Form errors are shown in the form.
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Message | null>(null);
   const [editing, setEditing] = useState<Editing>(null);
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<Message | null>(null);
   // Only the latest load may update the list, so a slow older response can't overwrite a newer one.
   const latestLoad = useRef(0);
 
@@ -85,9 +85,9 @@ export function StorageScreen() {
     } catch {
       if (thisLoad !== latestLoad.current) return;
       setListState((state) => (state === 'loaded' ? state : 'failed'));
-      setNotice(t('storage.loadFailed'));
+      setNotice(message('storage.loadFailed'));
     }
-  }, [storagePlaces, desiredItems, t]);
+  }, [storagePlaces, desiredItems]);
 
   useEffect(() => {
     // load() only sets state after awaiting the fetch, so this doesn't render synchronously.
@@ -101,7 +101,7 @@ export function StorageScreen() {
   };
 
   /** Runs a change, then closes the form and reloads. On failure the form stays open with the error. */
-  const change = async (action: () => Promise<unknown>, failure: string) => {
+  const change = async (action: () => Promise<unknown>, failure: Message) => {
     try {
       await action();
       open(null);
@@ -111,16 +111,16 @@ export function StorageScreen() {
       if (e instanceof PlaceNotFoundError || e instanceof ItemNotFoundError) {
         // Someone else deleted it: there is nothing left to edit.
         open(null);
-        setNotice(t(e instanceof PlaceNotFoundError ? 'storage.placeGone' : 'storage.itemGone'));
+        setNotice(message(e instanceof PlaceNotFoundError ? 'storage.placeGone' : 'storage.itemGone'));
         await load();
       } else if (e instanceof ChosenPlaceNotFoundError) {
         // Someone else deleted the chosen place: reload, so the form offers only places that exist.
-        setFormError(t('storage.chosenPlaceGone'));
+        setFormError(message('storage.chosenPlaceGone'));
         await load();
       } else if (e instanceof PlaceNameTakenError) {
-        setFormError(t('storage.nameTaken', { name: e.placeName }));
+        setFormError(message('storage.nameTaken', { name: e.placeName }));
       } else if (e instanceof ItemNameTakenError) {
-        setFormError(t('storage.itemNameTaken', { name: e.itemName }));
+        setFormError(message('storage.itemNameTaken', { name: e.itemName }));
       } else {
         setFormError(failure);
       }
@@ -140,9 +140,9 @@ export function StorageScreen() {
         return editing?.kind === 'place' && editing.place.id === place.id ? (
           <PlaceForm
             initialName={place.name}
-            error={formError}
-            onSave={(name) => change(() => storagePlaces.rename(place.id, name), t('storage.renameFailed'))}
-            onDelete={() => change(() => storagePlaces.delete(place.id), t('storage.deleteFailed'))}
+            error={formError && translate(formError)}
+            onSave={(name) => change(() => storagePlaces.rename(place.id, name), message('storage.renameFailed'))}
+            onDelete={() => change(() => storagePlaces.delete(place.id), message('storage.deleteFailed'))}
             onCancel={() => open(null)}
           />
         ) : (
@@ -171,9 +171,9 @@ export function StorageScreen() {
           <ItemForm
             item={item}
             places={places}
-            error={formError}
-            onSave={(fields) => change(() => desiredItems.update(item.id, fields), t('storage.itemSaveFailed'))}
-            onDelete={() => change(() => desiredItems.delete(item.id), t('storage.itemDeleteFailed'))}
+            error={formError && translate(formError)}
+            onSave={(fields) => change(() => desiredItems.update(item.id, fields), message('storage.itemSaveFailed'))}
+            onDelete={() => change(() => desiredItems.delete(item.id), message('storage.itemDeleteFailed'))}
             onCancel={() => open(null)}
           />
         ) : (
@@ -204,15 +204,15 @@ export function StorageScreen() {
       <View style={[styles.content, { padding: spacing.md, gap: spacing.sm }]}>
         {editing?.kind === 'newPlace' ? (
           <PlaceForm
-            error={formError}
-            onSave={(name) => change(() => storagePlaces.create(name), t('storage.saveFailed'))}
+            error={formError && translate(formError)}
+            onSave={(name) => change(() => storagePlaces.create(name), message('storage.saveFailed'))}
             onCancel={() => open(null)}
           />
         ) : editing?.kind === 'newItem' ? (
           <ItemForm
             places={places}
-            error={formError}
-            onSave={(fields) => change(() => desiredItems.create(fields), t('storage.itemSaveFailed'))}
+            error={formError && translate(formError)}
+            onSave={(fields) => change(() => desiredItems.create(fields), message('storage.itemSaveFailed'))}
             onCancel={() => open(null)}
           />
         ) : (
@@ -227,7 +227,7 @@ export function StorageScreen() {
         )}
 
         <HelperText type="error" visible={notice !== null} accessibilityRole="alert">
-          {notice}
+          {notice && translate(notice)}
         </HelperText>
 
         <FlatList
