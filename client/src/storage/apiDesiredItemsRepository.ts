@@ -9,10 +9,13 @@ import {
 
 type Result<T> = { data?: T; error?: unknown; response?: Response };
 
-/** The data of a successful call. 409, 404 and 422 become their own errors; any other error is thrown as is. */
-function unwrap<T>(result: Result<T>, name: string): T {
+/**
+ * The data of a successful call. 409 and 422 become their own errors, and so does 404 where it means the
+ * item is gone (`notFoundMeansGone`, only for calls on an existing item). Any other error is thrown as is.
+ */
+function unwrap<T>(result: Result<T>, name: string, notFoundMeansGone = false): T {
   if (result.response?.status === 409) throw new ItemNameTakenError(name);
-  if (result.response?.status === 404) throw new ItemNotFoundError();
+  if (notFoundMeansGone && result.response?.status === 404) throw new ItemNotFoundError();
   if (result.response?.status === 422) throw new ChosenPlaceNotFoundError();
   if (result.error !== undefined || !result.response?.ok) {
     throw new Error(`Desired items API failed with status ${result.response?.status}`);
@@ -28,11 +31,12 @@ export const apiDesiredItemsRepository: DesiredItemsRepository = {
   },
 
   async create(fields) {
+    // A 404 here isn't about an item, e.g. a server without this route: it stays a generic error.
     return unwrap(await createDesiredItem({ body: fields }), fields.name);
   },
 
   async update(id, fields) {
-    return unwrap(await updateDesiredItem({ path: { id }, body: fields }), fields.name);
+    return unwrap(await updateDesiredItem({ path: { id }, body: fields }), fields.name, true);
   },
 
   async delete(id) {
