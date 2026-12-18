@@ -68,8 +68,14 @@ Every PR gets a review, docs-only PRs included. The review posts its findings on
 - 👎: don't fix it.
 - A reply: do what the reply says. It can change the fix, ask a question or reject the finding.
 - The user can also add their own findings as review comments, without the `AI AGENT:` prefix. Those are to be fixed as written, without a 👍.
+- The user can also write in the PR's conversation: a general comment on the PR, or the text of a submitted review. Each point in it counts like the user's own finding: a change request is fixed as written, a question is answered.
 
-**3. Resolve the review when the user asks** ("resolve the review on #N"). Work in the worktree of the PR branch: use it if it still exists, otherwise create one for that branch. Go through every unresolved review thread on the PR, with its comments and reactions (GraphQL `pullRequest.reviewThreads`):
+**3. Resolve the review when the user asks** ("resolve the review on #N"). Work in the worktree of the PR branch: use it if it still exists, otherwise create one for that branch. Go through both of these:
+
+- every unresolved review thread on the PR, with its comments and reactions (GraphQL `pullRequest.reviewThreads`);
+- the owner's comments in the PR's conversation (`gh api repos/<owner>/<repo>/issues/<N>/comments`) and the text of the owner's submitted reviews (`gh api repos/<owner>/<repo>/pulls/<N>/reviews`, non-empty `body`). Such a comment is handled once a later `AI AGENT:` comment in the conversation answers it. Check each comment that has no such answer yet, point by point.
+
+Handle each point like this:
 
 - **To fix** (👍, a reply asking for a change, or the user's own finding): fix it in a commit verified like any slice. Reply in the thread with what changed and the commit, then resolve the thread.
 - **Rejected** (👎 or a reply saying so): reply "Won't fix" and resolve the thread.
@@ -77,6 +83,8 @@ Every PR gets a review, docs-only PRs included. The review posts its findings on
 - **No decision yet** (an `AI AGENT:` finding with no reaction and no reply from the owner): leave it alone and list it in your reply.
 - **Too big for this PR:** open a new issue, link it in the thread and resolve the thread.
 - If 👍 and a reply disagree, follow the reply.
+
+Conversation comments have no thread to resolve. Answer each one with a single `AI AGENT:` comment in the conversation that quotes it and goes through its points, saying for each what was fixed (with the commit), answered or moved to an issue.
 
 Then push, rebuild the preview, and report in your reply what was fixed, rejected, answered, moved to an issue or is still undecided. Don't start another review on your own; the user asks for one if they want it.
 
