@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.web.servlet.MockMvc;
@@ -15,6 +16,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.matchesPattern;
@@ -132,6 +134,14 @@ class DesiredItemsApiIntegrationTest {
     void aPlaceThatDoesNotExistIsRejected() throws Exception {
         createItem("{\"name\": \"Penne\", \"storagePlaceId\": \"%s\"}".formatted(UUID.randomUUID()))
                 .andExpect(status().isUnprocessableContent());
+    }
+
+    @Test
+    void otherDataErrorsAreNotReportedAsAMissingPlace() throws Exception {
+        // PostgreSQL rejects a NUL character in a text, and Spring maps that to DataIntegrityViolationException
+        // too. It isn't about the place, so it must fail as a server error, not answer 422 "No such storage place".
+        assertThatThrownBy(() -> createItem("{\"name\": \"Pen\\u0000ne\"}"))
+                .hasCauseInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test

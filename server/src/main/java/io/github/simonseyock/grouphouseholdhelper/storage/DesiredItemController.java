@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -82,8 +83,20 @@ class DesiredItemController {
         } catch (DuplicateKeyException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Another item already has this name", e);
         } catch (DataIntegrityViolationException e) {
-            // The only other constraint a valid request can break: the place doesn't exist (any more).
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "No such storage place", e);
+            // Only a foreign key violation means the place doesn't exist (any more). Spring maps other data
+            // errors to this exception too, such as a NUL character in a text: those are not about the place.
+            if (isForeignKeyViolation(e)) {
+                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "No such storage place", e);
+            }
+            throw e;
         }
+    }
+
+    /** PostgreSQL's SQLSTATE for a foreign key violation. */
+    private static final String FOREIGN_KEY_VIOLATION = "23503";
+
+    private static boolean isForeignKeyViolation(DataIntegrityViolationException e) {
+        return e.getMostSpecificCause() instanceof SQLException sql
+                && FOREIGN_KEY_VIOLATION.equals(sql.getSQLState());
     }
 }
