@@ -6,6 +6,7 @@ import { RepositoriesProvider, type Repositories } from '../data/RepositoriesCon
 import i18n from '../i18n';
 import { lightTheme } from '../theme';
 import {
+  ChosenPlaceNotFoundError,
   ItemNameTakenError,
   type DesiredItem,
   type DesiredItemFields,
@@ -371,6 +372,29 @@ test('explains a taken item name and keeps the form open', async () => {
 
   expect(await screen.findByText('Another item is already called "penne".')).toBeOnTheScreen();
   expect(screen.getByLabelText('Item')).toHaveDisplayValue('penne');
+});
+
+test('after the chosen place is gone, saving again saves the item without a place', async () => {
+  const places = fakeStoragePlacesRepository(['Shelf', 'Fridge']);
+  const items = fakeDesiredItemsRepository();
+  const user = userEvent.setup();
+  await renderScreen(places, items);
+
+  await user.press(await screen.findByRole('button', { name: /add item/i }));
+  await user.type(screen.getByLabelText('Item'), 'Penne');
+  await user.press(screen.getByRole('combobox', { name: 'Place' }));
+  await user.press(await screen.findByRole('option', { name: 'Shelf' }));
+  places.deleteElsewhere('Shelf');
+  jest.mocked(items.create).mockRejectedValueOnce(new ChosenPlaceNotFoundError());
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(await screen.findByText('The chosen place no longer exists. Choose another one.')).toBeOnTheScreen();
+  expect(screen.getByRole('combobox', { name: 'Place' })).toHaveTextContent(/No place/);
+  await user.press(screen.getByRole('button', { name: 'Save item' }));
+
+  expect(items.create).toHaveBeenLastCalledWith({ name: 'Penne' });
+  expect(await screen.findByText('Without a place')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Penne' })).toBeOnTheScreen();
 });
 
 test('switching the language translates a notice already shown, without reloading the list', async () => {

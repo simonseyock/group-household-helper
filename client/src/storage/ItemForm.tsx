@@ -42,6 +42,9 @@ export function ItemForm({
   const [details, setDetails] = useState(item?.details ?? '');
   const [busy, setBusy] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  // A place deleted meanwhile (the list reloads after "The chosen place no longer exists") counts as no
+  // place, both in the picker and when saving.
+  const placeId = places.some((place) => place.id === storagePlaceId) ? storagePlaceId : undefined;
   const parsedTarget = parseTargetAmount(targetAmount);
   const canSave = name.trim().length > 0 && parsedTarget !== 'invalid' && !busy;
 
@@ -59,7 +62,7 @@ export function ItemForm({
     const fields: DesiredItemFields = { name: name.trim() };
     if (details.trim()) fields.details = details.trim();
     if (parsedTarget !== undefined) fields.targetAmount = parsedTarget;
-    if (storagePlaceId) fields.storagePlaceId = storagePlaceId;
+    if (placeId) fields.storagePlaceId = placeId;
     run(() => onSave(fields));
   };
 
@@ -80,7 +83,7 @@ export function ItemForm({
         value={name}
         onChangeText={setName}
       />
-      <PlacePicker places={places} value={storagePlaceId} onChange={setStoragePlaceId} />
+      <PlacePicker places={places} value={placeId} onChange={setStoragePlaceId} />
       <View>
         <TextInput
           mode="outlined"
