@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateOrderData, CreateOrderResponses, CreateStoragePlaceData, CreateStoragePlaceErrors, CreateStoragePlaceResponses, DeleteStoragePlaceData, DeleteStoragePlaceErrors, DeleteStoragePlaceResponses, GetOrderData, GetOrderResponses, ListOrdersData, ListOrdersResponses, ListStoragePlacesData, ListStoragePlacesResponses, RenameStoragePlaceData, RenameStoragePlaceErrors, RenameStoragePlaceResponses } from './types.gen';
+import type { CreateDesiredItemData, CreateDesiredItemErrors, CreateDesiredItemResponses, CreateOrderData, CreateOrderResponses, CreateStoragePlaceData, CreateStoragePlaceErrors, CreateStoragePlaceResponses, DeleteDesiredItemData, DeleteDesiredItemErrors, DeleteDesiredItemResponses, DeleteStoragePlaceData, DeleteStoragePlaceErrors, DeleteStoragePlaceResponses, GetOrderData, GetOrderResponses, ListDesiredItemsData, ListDesiredItemsResponses, ListOrdersData, ListOrdersResponses, ListStoragePlacesData, ListStoragePlacesResponses, RenameStoragePlaceData, RenameStoragePlaceErrors, RenameStoragePlaceResponses, UpdateDesiredItemData, UpdateDesiredItemErrors, UpdateDesiredItemResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -29,6 +29,17 @@ export const renameStoragePlace = <ThrowOnError extends boolean = false>(options
     }
 });
 
+export const deleteDesiredItem = <ThrowOnError extends boolean = false>(options: Options<DeleteDesiredItemData, ThrowOnError>): RequestResult<DeleteDesiredItemResponses, DeleteDesiredItemErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDesiredItemResponses, DeleteDesiredItemErrors, ThrowOnError>({ url: '/desired-items/{id}', ...options });
+
+export const updateDesiredItem = <ThrowOnError extends boolean = false>(options: Options<UpdateDesiredItemData, ThrowOnError>): RequestResult<UpdateDesiredItemResponses, UpdateDesiredItemErrors, ThrowOnError> => (options.client ?? client).put<UpdateDesiredItemResponses, UpdateDesiredItemErrors, ThrowOnError>({
+    url: '/desired-items/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
 /**
  * All storage places, sorted by name
  */
@@ -47,6 +58,20 @@ export const listOrders = <ThrowOnError extends boolean = false>(options?: Optio
 
 export const createOrder = <ThrowOnError extends boolean = false>(options: Options<CreateOrderData, ThrowOnError>): RequestResult<CreateOrderResponses, unknown, ThrowOnError> => (options.client ?? client).post<CreateOrderResponses, unknown, ThrowOnError>({
     url: '/orders',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * All desired items, sorted by name
+ */
+export const listDesiredItems = <ThrowOnError extends boolean = false>(options?: Options<ListDesiredItemsData, ThrowOnError>): RequestResult<ListDesiredItemsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListDesiredItemsResponses, unknown, ThrowOnError>({ url: '/desired-items', ...options });
+
+export const createDesiredItem = <ThrowOnError extends boolean = false>(options: Options<CreateDesiredItemData, ThrowOnError>): RequestResult<CreateDesiredItemResponses, CreateDesiredItemErrors, ThrowOnError> => (options.client ?? client).post<CreateDesiredItemResponses, CreateDesiredItemErrors, ThrowOnError>({
+    url: '/desired-items',
     ...options,
     headers: {
         'Content-Type': 'application/json',

@@ -16,6 +16,7 @@ import { NavigationThemeProvider } from '../navigation/NavigationThemeProvider';
 import { apiOrdersRepository } from '../orders/apiOrdersRepository';
 import { ServerAddressProvider, useServerAddress } from '../server/ServerAddressContext';
 import { asyncStorageServerAddressStore } from '../server/ServerAddressStore';
+import { apiDesiredItemsRepository } from '../storage/apiDesiredItemsRepository';
 import { apiStoragePlacesRepository } from '../storage/apiStoragePlacesRepository';
 import { themeFor } from '../theme';
 import { useAppTranslation } from '../i18n/useAppTranslation';
@@ -27,6 +28,7 @@ export const unstable_settings = { anchor: 'index' };
 const repositories: Repositories = {
   orders: apiOrdersRepository,
   storagePlaces: apiStoragePlacesRepository,
+  desiredItems: apiDesiredItemsRepository,
 };
 
 /**

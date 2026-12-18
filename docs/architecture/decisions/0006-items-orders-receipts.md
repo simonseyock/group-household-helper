@@ -12,7 +12,7 @@ The first concept from the #15 design discussion: items, and the orders and rece
 
 **Storage places:** anyone can create, rename and delete them (shelf, fridge). When a place is deleted, the person deleting it decides what happens to its items: move them to another place, delete them, or leave them without a place.
 
-**Desired items:** a household list of things it wants regularly, editable by anyone. Each has a name, optional details, a target amount and at most one place. The target amount is only a guide and plays no part in ordering. Amounts are plain numbers, without units for now. Items can be broad ("Penne") or specific ("Barilla Penne 500g from Lidl"), and a specific purchase fulfils a broad item.
+**Desired items:** a household list of things it wants regularly, editable by anyone. Each has a unique name (ignoring case), optional details, an optional target amount (a whole number) and at most one place. The target amount is only a guide and plays no part in ordering. Deleting an item keeps its open order. Amounts are plain numbers, without units for now. Items can be broad ("Penne") or specific ("Barilla Penne 500g from Lidl"), and a specific purchase fulfils a broad item.
 
 **Orders:** refer to a desired item (recurring) or free text (one-time), with an amount and a status: open, fulfilled or closed by hand. An item has at most one open order. Ordering an item that's already ordered, or tapping it again, raises that order's amount. Each item shows whether it's ordered and how many, and an item whose order was fulfilled today (until midnight, household local time) shows as *just bought*. The app doesn't work out substitutes.
 
@@ -32,7 +32,7 @@ A line fulfils at most one order.
 
 ```
 StoragePlace  name
-DesiredItem   name · details? · target amount · place?
+DesiredItem   name (unique) · details? · target amount? · place?
 Order         DesiredItem or free text · amount · status (open / fulfilled / closed by hand) · fulfilled at?
 Receipt       photo · buyer · taken at · trip? · status (captured / analysed) · list area · lines
 ReceiptLine   text · price · quantity · position · state · fulfils: Order?
@@ -61,3 +61,4 @@ ReceiptLine   text · price · quantity · position · state · fulfils: Order?
 
 - 2026-11-18: Distilled to about half the length. No decision changed. (#40)
 - 2026-12-01: Storage places. One open order per item; tapping again raises it, and items show *ordered ×n* and *just bought* (was: the count on the item prefills the order, ordering is one tap). Ticking off in the shop moves to 0011 (was: no ticking off in the shop). Receipts can be linked to a trip. (#43)
+- 2026-12-04: Item names are unique, the target amount is optional, and deleting an item keeps its open order. (#99)

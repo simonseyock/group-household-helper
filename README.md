@@ -83,7 +83,7 @@ All client code is under `client/src/`:
 - `src/app/`: the routes (Expo Router, [ADR 0012](docs/architecture/decisions/0012-client-navigation.md)). Every file in it becomes a URL: `src/app/index.tsx` is the start screen at `/`, and `src/app/storage/index.tsx` is the Storage sub-app at `/storage`. `src/app/_layout.tsx` holds the providers and the stack. Route files only re-export a screen from a feature folder, so put nothing else in `src/app/`.
 - `src/start/`: the start screen, with one button per sub-app
 - `src/buy/`: the Buy sub-app (a placeholder for now)
-- `src/storage/`: the Storage sub-app: storage places (screen, plus the `StoragePlacesRepository` interface it uses for data access)
+- `src/storage/`: the Storage sub-app: storage places and the desired items in them (screen and forms, plus the `StoragePlacesRepository` and `DesiredItemsRepository` interfaces it uses for data access)
 - `src/navigation/`: the app bar and the navigation theme
 - `src/orders/`: the orders feature (screen, plus the `OrdersRepository` interface it uses for data access)
 - `src/i18n/`: the app's languages ([ADR 0013](docs/architecture/decisions/0013-client-languages.md)). `locales/en.ts` holds every text, and `de.ts` and `es.ts` are typed to have the same keys. Screens get texts with the typed `useAppTranslation()`, never with react-i18next directly.

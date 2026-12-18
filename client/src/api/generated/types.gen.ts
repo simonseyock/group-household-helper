@@ -13,6 +13,24 @@ export type StoragePlace = {
     name: string;
 };
 
+export type DesiredItemRequest = {
+    name: string;
+    details?: string;
+    targetAmount?: number;
+    storagePlaceId?: string;
+};
+
+export type DesiredItem = {
+    id: string;
+    name: string;
+    details?: string | null;
+    targetAmount?: number | null;
+    /**
+     * The place the item is kept in, if any
+     */
+    storagePlaceId?: string | null;
+};
+
 export type CreateOrderRequest = {
     item: string;
     amount: number;
@@ -79,6 +97,64 @@ export type RenameStoragePlaceResponses = {
 };
 
 export type RenameStoragePlaceResponse = RenameStoragePlaceResponses[keyof RenameStoragePlaceResponses];
+
+export type DeleteDesiredItemData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/desired-items/{id}';
+};
+
+export type DeleteDesiredItemErrors = {
+    /**
+     * No such item
+     */
+    404: unknown;
+};
+
+export type DeleteDesiredItemResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteDesiredItemResponse = DeleteDesiredItemResponses[keyof DeleteDesiredItemResponses];
+
+export type UpdateDesiredItemData = {
+    body: DesiredItemRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/desired-items/{id}';
+};
+
+export type UpdateDesiredItemErrors = {
+    /**
+     * No such item
+     */
+    404: unknown;
+    /**
+     * Another item already has this name, ignoring case
+     */
+    409: unknown;
+    /**
+     * No such storage place
+     */
+    422: unknown;
+};
+
+export type UpdateDesiredItemResponses = {
+    /**
+     * Updated
+     */
+    200: DesiredItem;
+};
+
+export type UpdateDesiredItemResponse = UpdateDesiredItemResponses[keyof UpdateDesiredItemResponses];
 
 export type ListStoragePlacesData = {
     body?: never;
@@ -152,6 +228,49 @@ export type CreateOrderResponses = {
 };
 
 export type CreateOrderResponse = CreateOrderResponses[keyof CreateOrderResponses];
+
+export type ListDesiredItemsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/desired-items';
+};
+
+export type ListDesiredItemsResponses = {
+    /**
+     * OK
+     */
+    200: Array<DesiredItem>;
+};
+
+export type ListDesiredItemsResponse = ListDesiredItemsResponses[keyof ListDesiredItemsResponses];
+
+export type CreateDesiredItemData = {
+    body: DesiredItemRequest;
+    path?: never;
+    query?: never;
+    url: '/desired-items';
+};
+
+export type CreateDesiredItemErrors = {
+    /**
+     * Another item already has this name, ignoring case
+     */
+    409: unknown;
+    /**
+     * No such storage place
+     */
+    422: unknown;
+};
+
+export type CreateDesiredItemResponses = {
+    /**
+     * Created
+     */
+    201: DesiredItem;
+};
+
+export type CreateDesiredItemResponse = CreateDesiredItemResponses[keyof CreateDesiredItemResponses];
 
 export type GetOrderData = {
     body?: never;
