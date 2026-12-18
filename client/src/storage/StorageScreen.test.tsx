@@ -397,6 +397,31 @@ test('after the chosen place is gone, saving again saves the item without a plac
   expect(screen.getByRole('button', { name: 'Penne' })).toBeOnTheScreen();
 });
 
+test('the places still show when the items could not be loaded, and trying again loads the items', async () => {
+  const items = fakeDesiredItemsRepository([{ name: 'Penne', storagePlaceId: 'place-1' }]);
+  jest.mocked(items.list).mockRejectedValueOnce(new Error('offline'));
+  const user = userEvent.setup();
+  await renderScreen(fakeStoragePlacesRepository(['Shelf']), items);
+
+  expect(await screen.findByText('Could not load the items.')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Shelf' })).toBeOnTheScreen();
+  await user.press(screen.getByRole('button', { name: /try again/i }));
+
+  expect(await screen.findByRole('button', { name: 'Penne' })).toBeOnTheScreen();
+  expect(screen.queryByText('Could not load the items.')).not.toBeOnTheScreen();
+});
+
+test('says so when neither the places nor the items could be loaded', async () => {
+  const places = fakeStoragePlacesRepository(['Shelf']);
+  const items = fakeDesiredItemsRepository();
+  jest.mocked(places.list).mockRejectedValueOnce(new Error('offline'));
+  jest.mocked(items.list).mockRejectedValueOnce(new Error('offline'));
+  await renderScreen(places, items);
+
+  expect(await screen.findByText('Could not load the storage places and items.')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: /try again/i })).toBeOnTheScreen();
+});
+
 test('switching the language translates a notice already shown, without reloading the list', async () => {
   const places = fakeStoragePlacesRepository(['Shelf']);
   jest.mocked(places.list).mockRejectedValueOnce(new Error('offline'));

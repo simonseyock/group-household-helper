@@ -75,6 +75,8 @@ export const de: Messages = {
     empty: 'Noch keine Orte.',
     tryAgain: 'Erneut versuchen',
     loadFailed: 'Die Orte konnten nicht geladen werden.',
+    itemsLoadFailed: 'Die Artikel konnten nicht geladen werden.',
+    loadAllFailed: 'Die Orte und Artikel konnten nicht geladen werden.',
     saveFailed: 'Der Ort konnte nicht gespeichert werden.',
     renameFailed: 'Der Ort konnte nicht umbenannt werden.',
     deleteFailed: 'Der Ort konnte nicht gelöscht werden.',

@@ -75,6 +75,8 @@ export const es: Messages = {
     empty: 'Todavía no hay lugares.',
     tryAgain: 'Reintentar',
     loadFailed: 'No se pudieron cargar los lugares.',
+    itemsLoadFailed: 'No se pudieron cargar los artículos.',
+    loadAllFailed: 'No se pudieron cargar los lugares ni los artículos.',
     saveFailed: 'No se pudo guardar el lugar.',
     renameFailed: 'No se pudo cambiar el nombre del lugar.',
     deleteFailed: 'No se pudo eliminar el lugar.',

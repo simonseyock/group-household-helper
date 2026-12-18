@@ -74,6 +74,8 @@ export const en = {
     empty: 'No storage places yet.',
     tryAgain: 'Try again',
     loadFailed: 'Could not load the storage places.',
+    itemsLoadFailed: 'Could not load the items.',
+    loadAllFailed: 'Could not load the storage places and items.',
     saveFailed: 'Could not save the place.',
     renameFailed: 'Could not rename the place.',
     deleteFailed: 'Could not delete the place.',

@@ -76,17 +76,22 @@ export function StorageScreen() {
 
   const load = useCallback(async () => {
     const thisLoad = ++latestLoad.current;
-    try {
-      const [loadedPlaces, loadedItems] = await Promise.all([storagePlaces.list(), desiredItems.list()]);
-      if (thisLoad !== latestLoad.current) return;
-      setPlaces(loadedPlaces);
-      setItems(loadedItems);
+    // Settled separately, so the places still show when the items fail to load, and the other way round.
+    const [loadedPlaces, loadedItems] = await Promise.allSettled([storagePlaces.list(), desiredItems.list()]);
+    if (thisLoad !== latestLoad.current) return;
+    if (loadedPlaces.status === 'fulfilled') setPlaces(loadedPlaces.value);
+    if (loadedItems.status === 'fulfilled') setItems(loadedItems.value);
+    const placesFailed = loadedPlaces.status === 'rejected';
+    const itemsFailed = loadedItems.status === 'rejected';
+    if (!placesFailed && !itemsFailed) {
       setListState('loaded');
-    } catch {
-      if (thisLoad !== latestLoad.current) return;
-      setListState((state) => (state === 'loaded' ? state : 'failed'));
-      setNotice(message('storage.loadFailed'));
+      return;
     }
+    setListState((state) => (state === 'loaded' ? state : 'failed'));
+    // Say which list failed.
+    setNotice(
+      message(placesFailed && itemsFailed ? 'storage.loadAllFailed' : placesFailed ? 'storage.loadFailed' : 'storage.itemsLoadFailed'),
+    );
   }, [storagePlaces, desiredItems]);
 
   useEffect(() => {
@@ -132,6 +137,8 @@ export function StorageScreen() {
     setListState('loading');
     load();
   };
+
+  const rows = rowsOf(places, items);
 
   const renderRow = (row: Row) => {
     switch (row.kind) {
@@ -229,9 +236,15 @@ export function StorageScreen() {
         <HelperText type="error" visible={notice !== null} accessibilityRole="alert">
           {notice && translate(notice)}
         </HelperText>
+        {listState === 'failed' && rows.length > 0 ? (
+          // Part of the list loaded: it shows, so the retry button in the empty list isn't there.
+          <Button mode="outlined" icon="refresh" style={styles.addButton} onPress={retry}>
+            {t('storage.tryAgain')}
+          </Button>
+        ) : null}
 
         <FlatList
-          data={rowsOf(places, items)}
+          data={rows}
           keyExtractor={(row) =>
             row.kind === 'place' ? `place-${row.place.id}` : row.kind === 'item' ? `item-${row.item.id}` : 'without-place'
           }
